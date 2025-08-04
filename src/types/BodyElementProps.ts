@@ -1,6 +1,8 @@
+import type { TextSize, TextWeight } from '../utils/textStyles';
+
 export type BodyElementProps = {
-  size?: 'sm' | 'base' | 'lg' | 'xl' | '2xl';
-  weight?: 'light' | 'normal' | 'medium' | 'semibold' | 'bold';
+  size?: TextSize;
+  weight?: TextWeight;
   color?: string;
   copy: string;
 };
