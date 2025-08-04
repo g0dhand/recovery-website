@@ -4,6 +4,7 @@ import HeadlineElement from './HeadlineElement.vue';
 import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
 import heroCopy from '../content/heroCopy.json';
+import type { ButtonVariant } from '../types/CallToActionElementProps';
 
 const landed = ref(false);
 
@@ -50,6 +51,7 @@ onMounted(() => {
         :key="`cta-${index}`"
         :href="cta.href"
         :copy="cta.copy"
+        :variant="cta.variant as ButtonVariant"
         :aria-label="`${cta.copy} - ${cta.href ? 'Navigate to ' + cta.href : 'Learn more'}`"
         role="link"
       />
