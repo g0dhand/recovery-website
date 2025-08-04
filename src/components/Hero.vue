@@ -8,7 +8,14 @@ import { useHeroAnimation } from '../composables/useHeroAnimation';
 import { HeroStyleBuilder } from '../utils/heroStyles';
 import { HeroAccessibilityBuilder } from '../utils/heroAccessibility';
 
-const { containerClasses } = useHeroAnimation();
+const {
+  containerClasses,
+  headlineVisible,
+  subheadlineVisible,
+  ctasVisible,
+  backgroundVisible,
+} = useHeroAnimation();
+
 const sectionAttrs = HeroAccessibilityBuilder.getSectionAttributes();
 const headlineAttrs = HeroAccessibilityBuilder.getHeadlineAttributes();
 const subheadlineAttrs = HeroAccessibilityBuilder.getSubheadlineAttributes();
@@ -23,26 +30,40 @@ const navigationClasses = HeroStyleBuilder.getNavigationClasses();
     :aria-describedby="sectionAttrs.describedBy"
     :class="containerClasses"
   >
-    <HeadlineElement
-      :id="headlineAttrs.id"
-      size="5xl"
-      weight="bold"
-      color="text-gray-900"
-      :copy="heroCopy.headline"
-      :role="headlineAttrs.role"
-      :aria-level="headlineAttrs.ariaLevel"
-    />
-    <BodyElement
-      :id="subheadlineAttrs.id"
-      size="xl"
-      weight="normal"
-      color="text-gray-600"
-      :copy="heroCopy.subheadline"
-    />
+    <!-- Animated background -->
+    <div :class="HeroStyleBuilder.getBackgroundClasses(backgroundVisible)" />
+
+    <!-- Animated content -->
+    <div :class="HeroStyleBuilder.getHeadlineClasses(headlineVisible)">
+      <HeadlineElement
+        :id="headlineAttrs.id"
+        as="h1"
+        size="5xl"
+        weight="bold"
+        color="primary"
+        color-variant="dark"
+        :copy="heroCopy.headline"
+        :role="headlineAttrs.role"
+        :aria-level="headlineAttrs.ariaLevel"
+      />
+    </div>
+
+    <div :class="HeroStyleBuilder.getSubheadlineClasses(subheadlineVisible)">
+      <BodyElement
+        :id="subheadlineAttrs.id"
+        as="p"
+        size="xl"
+        weight="normal"
+        color="secondary"
+        color-variant="normal"
+        :copy="heroCopy.subheadline"
+      />
+    </div>
+
     <nav
       :role="navigationAttrs.role"
       :aria-label="navigationAttrs.ariaLabel"
-      :class="navigationClasses"
+      :class="[navigationClasses, HeroStyleBuilder.getCtasClasses(ctasVisible)]"
     >
       <CallToActionElement
         v-for="(cta, index) in heroCopy.ctas"

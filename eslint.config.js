@@ -1,9 +1,16 @@
-import eslintPluginVue from 'eslint-plugin-vue';
-import eslintPluginAstro from 'eslint-plugin-astro';
 import typescriptEslint from '@typescript-eslint/eslint-plugin';
 import typescriptParser from '@typescript-eslint/parser';
+import eslintConfigPrettier from 'eslint-config-prettier';
+import eslintPluginAstro from 'eslint-plugin-astro';
+import eslintPluginImport from 'eslint-plugin-import';
+import eslintPluginPrettier from 'eslint-plugin-prettier';
+import eslintPluginVue from 'eslint-plugin-vue';
 
 export default [
+  // Ignore auto-generated files
+  {
+    ignores: ['.astro/**/*', 'dist/**/*', 'node_modules/**/*'],
+  },
   ...eslintPluginVue.configs['flat/recommended'],
   ...eslintPluginAstro.configs.recommended,
   {
@@ -14,12 +21,54 @@ export default [
         ecmaVersion: 'latest',
         sourceType: 'module',
       },
+      globals: {
+        // Browser globals
+        window: 'readonly',
+        document: 'readonly',
+        console: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+        // Node.js globals for build tools
+        process: 'readonly',
+        Buffer: 'readonly',
+        global: 'readonly',
+      },
     },
     plugins: {
       '@typescript-eslint': typescriptEslint,
+      import: eslintPluginImport,
+      prettier: eslintPluginPrettier,
     },
     rules: {
-      // Add any JavaScript/TypeScript specific rules here
+      // TypeScript-specific rules
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+        },
+      ],
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-non-null-assertion': 'warn',
+      '@typescript-eslint/no-inferrable-types': 'warn',
+      '@typescript-eslint/prefer-as-const': 'error',
+
+      // Import/Export validation
+      'import/no-self-import': 'error',
+      'import/no-useless-path-segments': 'error',
+      'import/no-duplicates': 'error',
+
+      // General code quality
+      'no-unused-vars': 'off', // Turn off base rule as we use TypeScript version
+      'no-undef': 'error', // Catch undefined variables
+      'prefer-const': 'error',
+      'no-var': 'error',
+      'no-console': 'warn',
+
+      // Prettier integration
+      'prettier/prettier': 'error',
     },
   },
   {
@@ -29,8 +78,21 @@ export default [
         parser: '@typescript-eslint/parser',
       },
     },
+    plugins: {
+      prettier: eslintPluginPrettier,
+    },
     rules: {
       'vue/multi-word-component-names': 'off',
+      // Prettier integration for Vue files
+      'prettier/prettier': 'error',
+      // Keep some Vue-specific formatting rules disabled to avoid conflicts
+      'vue/max-attributes-per-line': 'off',
+      'vue/singleline-html-element-content-newline': 'off',
+      'vue/multiline-html-element-content-newline': 'off',
+      'vue/html-self-closing': 'off',
+      'vue/html-indent': 'off',
     },
   },
+  // Prettier config should be last to override any conflicting rules
+  eslintConfigPrettier,
 ];

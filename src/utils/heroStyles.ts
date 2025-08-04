@@ -4,6 +4,28 @@ export interface HeroAnimationConfig {
     visible: string;
     hidden: string;
   };
+  elements: {
+    headline: {
+      base: string;
+      visible: string;
+      hidden: string;
+    };
+    subheadline: {
+      base: string;
+      visible: string;
+      hidden: string;
+    };
+    ctas: {
+      base: string;
+      visible: string;
+      hidden: string;
+    };
+    background: {
+      base: string;
+      visible: string;
+      hidden: string;
+    };
+  };
   timing: {
     delay: number;
     duration: string;
@@ -13,13 +35,35 @@ export interface HeroAnimationConfig {
 export class HeroStyleBuilder {
   private static readonly config: HeroAnimationConfig = {
     container: {
-      base: 'flex flex-col items-center justify-center text-center py-20 bg-gradient-to-b from-blue-50 to-white transition-all ease-out',
-      visible: 'opacity-100 translate-y-0',
-      hidden: 'opacity-0 -translate-y-10',
+      base: 'flex flex-col items-center justify-center text-center py-20 min-h-screen relative overflow-hidden transition-all ease-out',
+      visible: 'opacity-100',
+      hidden: 'opacity-95',
+    },
+    elements: {
+      headline: {
+        base: 'transition-all duration-1000 ease-out transform relative z-10',
+        visible: 'opacity-100 translate-y-0 scale-100',
+        hidden: 'opacity-0 translate-y-8 scale-95',
+      },
+      subheadline: {
+        base: 'transition-all duration-1000 ease-out transform delay-300 relative z-10',
+        visible: 'opacity-100 translate-y-0 scale-100',
+        hidden: 'opacity-0 translate-y-6 scale-98',
+      },
+      ctas: {
+        base: 'transition-all duration-1000 ease-out transform delay-600 relative z-10',
+        visible: 'opacity-100 translate-y-0 scale-100',
+        hidden: 'opacity-0 translate-y-4 scale-95',
+      },
+      background: {
+        base: 'absolute inset-0 transition-all duration-2000 ease-out bg-gradient-to-br from-teal-50 via-blue-50 to-white',
+        visible: 'opacity-100 scale-100',
+        hidden: 'opacity-0 scale-105',
+      },
     },
     timing: {
-      delay: 50,
-      duration: 'duration-700',
+      delay: 100,
+      duration: 'duration-1000',
     },
   };
 
@@ -33,11 +77,41 @@ export class HeroStyleBuilder {
     ];
   }
 
+  static getHeadlineClasses(isVisible: boolean): string[] {
+    const { headline } = this.config.elements;
+
+    return [headline.base, isVisible ? headline.visible : headline.hidden];
+  }
+
+  static getSubheadlineClasses(isVisible: boolean): string[] {
+    const { subheadline } = this.config.elements;
+
+    return [
+      subheadline.base,
+      isVisible ? subheadline.visible : subheadline.hidden,
+    ];
+  }
+
+  static getCtasClasses(isVisible: boolean): string[] {
+    const { ctas } = this.config.elements;
+
+    return [ctas.base, isVisible ? ctas.visible : ctas.hidden];
+  }
+
+  static getBackgroundClasses(isVisible: boolean): string[] {
+    const { background } = this.config.elements;
+
+    return [
+      background.base,
+      isVisible ? background.visible : background.hidden,
+    ];
+  }
+
   static getAnimationDelay(): number {
     return this.config.timing.delay;
   }
 
   static getNavigationClasses(): string {
-    return 'flex flex-wrap gap-4 justify-center mt-6';
+    return 'flex flex-wrap gap-4 justify-center mt-8';
   }
 }

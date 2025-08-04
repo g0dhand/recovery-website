@@ -17,6 +17,16 @@ export type TextWeight =
   | 'bold'
   | 'extrabold'
   | 'black';
+export type HeadlineElement =
+  | 'h1'
+  | 'h2'
+  | 'h3'
+  | 'h4'
+  | 'h5'
+  | 'h6'
+  | 'div'
+  | 'span';
+export type BodyElement = 'p' | 'div' | 'span' | 'section' | 'article';
 
 export interface TextStyleConfig {
   size: Record<TextSize, string>;
@@ -27,12 +37,14 @@ export interface TextStyleConfig {
       weight: TextWeight;
       color: string;
       spacing: string;
+      element: BodyElement;
     };
     headline: {
       size: TextSize;
       weight: TextWeight;
       color: string;
       spacing: string;
+      element: HeadlineElement;
     };
   };
 }
@@ -66,12 +78,14 @@ export class TextStyleBuilder {
         weight: 'normal',
         color: 'text-gray-600',
         spacing: 'mb-8',
+        element: 'p',
       },
       headline: {
         size: '5xl',
         weight: 'bold',
         color: 'text-gray-900',
         spacing: 'mb-4',
+        element: 'h1',
       },
     },
   };
@@ -104,6 +118,14 @@ export class TextStyleBuilder {
       color ?? defaults.color,
       defaults.spacing,
     ];
+  }
+
+  static getDefaultBodyElement(): BodyElement {
+    return this.config.defaults.body.element;
+  }
+
+  static getDefaultHeadlineElement(): HeadlineElement {
+    return this.config.defaults.headline.element;
   }
 
   static getAvailableSizes(): TextSize[] {
