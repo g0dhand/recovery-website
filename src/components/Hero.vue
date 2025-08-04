@@ -33,6 +33,13 @@ onMounted(() => {
       color="text-gray-600"
       :copy="heroCopy.subheadline"
     />
-    <CallToActionElement :href="'#get-started'" :copy="heroCopy.cta" />
+    <div class="flex flex-wrap gap-4 justify-center mt-6">
+      <CallToActionElement
+        v-for="(cta, index) in heroCopy.ctas"
+        :key="index"
+        :href="cta.href"
+        :copy="cta.copy"
+      />
+    </div>
   </section>
 </template>
