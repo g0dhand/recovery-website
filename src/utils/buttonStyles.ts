@@ -5,11 +5,14 @@ export interface ButtonStyleConfig {
   hover: string;
   active: string;
   focus: string;
+  darkBase?: string;
+  darkHover?: string;
+  darkActive?: string;
 }
 
 export class ButtonStyleBuilder {
   private static readonly baseClasses =
-    'px-8 py-3 rounded-lg font-bold transition-all duration-300 ease-out transform cursor-pointer select-none';
+    'px-8 py-4 rounded-lg font-bold transition-all duration-300 ease-out transform cursor-pointer select-none flex items-center justify-center text-center';
   private static readonly focusClasses =
     'focus:outline-none focus:ring-4 focus:ring-teal-300 focus:ring-opacity-50';
   private static readonly interactionClasses =
@@ -20,10 +23,11 @@ export class ButtonStyleBuilder {
     ButtonStyleConfig
   > = {
     primary: {
-      base: 'bg-teal-600 text-white shadow-md',
+      base: 'bg-gradient-to-r from-teal-600 to-blue-600 text-white shadow-lg border-2 border-transparent text-lg font-extrabold',
       hover:
-        'hover:bg-white hover:text-teal-600 hover:border hover:border-teal-600 hover:shadow-lg hover:-translate-y-0.5',
-      active: 'active:translate-y-0 active:shadow-md',
+        'hover:from-teal-700 hover:to-blue-700 hover:shadow-xl hover:-translate-y-1 hover:border-teal-300',
+      active:
+        'active:translate-y-0 active:shadow-lg active:from-teal-800 active:to-blue-800',
       focus: '',
     },
     secondary: {
@@ -39,6 +43,10 @@ export class ButtonStyleBuilder {
         'hover:bg-teal-600 hover:text-white hover:border-teal-600 hover:shadow-md hover:-translate-y-0.5',
       active: 'active:translate-y-0 active:shadow-sm',
       focus: '',
+      darkBase: 'bg-transparent border border-white text-white',
+      darkHover:
+        'hover:bg-white hover:text-teal-600 hover:border-white hover:shadow-md hover:-translate-y-0.5',
+      darkActive: 'active:translate-y-0 active:shadow-sm',
     },
     outline: {
       base: 'bg-transparent border border-teal-600 text-teal-600',
@@ -46,22 +54,34 @@ export class ButtonStyleBuilder {
         'hover:bg-teal-600 hover:text-white hover:shadow-md hover:-translate-y-0.5',
       active: 'active:translate-y-0 active:shadow-sm',
       focus: '',
+      darkBase: 'bg-transparent border border-white text-white',
+      darkHover:
+        'hover:bg-white hover:text-teal-600 hover:border-white hover:shadow-md hover:-translate-y-0.5',
+      darkActive: 'active:translate-y-0 active:shadow-sm',
     },
   };
 
   static buildClasses(
     variant: ButtonVariant = 'primary',
-    customColor?: string
+    customColor?: string,
+    isDarkTheme = false
   ): string[] {
     const config = this.variantConfigs[variant];
+
+    const baseClass =
+      isDarkTheme && config.darkBase ? config.darkBase : config.base;
+    const hoverClass =
+      isDarkTheme && config.darkHover ? config.darkHover : config.hover;
+    const activeClass =
+      isDarkTheme && config.darkActive ? config.darkActive : config.active;
 
     const classes = [
       this.baseClasses,
       this.focusClasses,
       this.interactionClasses,
-      config.base,
-      config.hover,
-      config.active,
+      baseClass,
+      hoverClass,
+      activeClass,
     ];
 
     if (customColor) {

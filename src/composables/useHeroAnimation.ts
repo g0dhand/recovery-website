@@ -1,4 +1,4 @@
-import { ref, onMounted, type Ref } from 'vue';
+import { onMounted, ref, type Ref } from 'vue';
 import { HeroStyleBuilder } from '../utils/heroStyles';
 
 export interface UseHeroAnimationReturn {
@@ -8,6 +8,7 @@ export interface UseHeroAnimationReturn {
   subheadlineVisible: Ref<boolean>;
   ctasVisible: Ref<boolean>;
   backgroundVisible: Ref<boolean>;
+  imageVisible: Ref<boolean>;
 }
 
 export function useHeroAnimation(): UseHeroAnimationReturn {
@@ -16,6 +17,7 @@ export function useHeroAnimation(): UseHeroAnimationReturn {
   const subheadlineVisible = ref(false);
   const ctasVisible = ref(false);
   const backgroundVisible = ref(false);
+  const imageVisible = ref(false);
 
   const containerClasses = ref(
     HeroStyleBuilder.getContainerClasses(isVisible.value)
@@ -37,6 +39,11 @@ export function useHeroAnimation(): UseHeroAnimationReturn {
       subheadlineVisible.value = true;
     }, 600);
 
+    // Image appears between subheadline and CTAs
+    setTimeout(() => {
+      imageVisible.value = true;
+    }, 750);
+
     // CTAs appear last
     setTimeout(() => {
       ctasVisible.value = true;
@@ -56,5 +63,6 @@ export function useHeroAnimation(): UseHeroAnimationReturn {
     subheadlineVisible,
     ctasVisible,
     backgroundVisible,
+    imageVisible,
   };
 }

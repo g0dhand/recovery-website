@@ -25,6 +25,11 @@ export interface HeroAnimationConfig {
       visible: string;
       hidden: string;
     };
+    image: {
+      base: string;
+      visible: string;
+      hidden: string;
+    };
   };
   timing: {
     delay: number;
@@ -41,23 +46,28 @@ export class HeroStyleBuilder {
     },
     elements: {
       headline: {
-        base: 'transition-all duration-1000 ease-out transform relative z-10',
+        base: 'transition-all duration-1000 ease-out transform relative z-20 text-white drop-shadow-2xl',
         visible: 'opacity-100 translate-y-0 scale-100',
         hidden: 'opacity-0 translate-y-8 scale-95',
       },
       subheadline: {
-        base: 'transition-all duration-1000 ease-out transform delay-300 relative z-10',
+        base: 'transition-all duration-1000 ease-out transform delay-300 relative z-20 text-white drop-shadow-xl',
         visible: 'opacity-100 translate-y-0 scale-100',
         hidden: 'opacity-0 translate-y-6 scale-98',
       },
       ctas: {
-        base: 'transition-all duration-1000 ease-out transform delay-600 relative z-10',
+        base: 'transition-all duration-1000 ease-out transform delay-600 relative z-20',
         visible: 'opacity-100 translate-y-0 scale-100',
         hidden: 'opacity-0 translate-y-4 scale-95',
       },
       background: {
-        base: 'absolute inset-0 transition-all duration-2000 ease-out bg-gradient-to-br from-teal-50 via-blue-50 to-white',
+        base: 'absolute inset-0 transition-all duration-2000 ease-out',
         visible: 'opacity-100 scale-100',
+        hidden: 'opacity-0 scale-105',
+      },
+      image: {
+        base: 'absolute inset-0 transition-all duration-1500 ease-out bg-cover bg-center bg-no-repeat',
+        visible: 'opacity-90 scale-100',
         hidden: 'opacity-0 scale-105',
       },
     },
@@ -103,6 +113,7 @@ export class HeroStyleBuilder {
 
     return [
       background.base,
+      'bg-gradient-to-br from-teal-50 via-blue-50 to-white',
       isVisible ? background.visible : background.hidden,
     ];
   }

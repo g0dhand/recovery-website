@@ -1,11 +1,19 @@
-import type { HeadlineElementProps } from './HeadlineElementProps';
-import type { BodyElementProps } from './BodyElementProps';
 import type { CallToActionElementProps } from './CallToActionElementProps';
 
-export type HeroElementProps = {
+export interface HeroImage {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
+export interface HeroElementProps {
   headline: string;
   subheadline: string;
-  ctas: CallToActionElementProps[]; // Array of CTA buttons
-  headlineProps?: Omit<HeadlineElementProps, 'copy'>; // Use HeadlineElementProps for headline styling
-  subheadlineProps?: Omit<BodyElementProps, 'copy'>; // Use BodyElementProps for subheadline
-};
+  image?: HeroImage;
+  ctas: Array<{
+    copy: string;
+    href: string;
+    variant: CallToActionElementProps['variant'];
+  }>;
+}

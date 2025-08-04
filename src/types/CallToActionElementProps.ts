@@ -12,4 +12,5 @@ export type CallToActionElementProps = {
   copy: string;
   color?: string;
   variant?: ButtonVariant;
+  isDarkTheme?: boolean;
 };

@@ -1,12 +1,23 @@
 {
-  "headline": "Welcome to your Recovery Journey",
-  "subheadline": "Empowering you with the tools and support you need to reclaim your life",
+  "headline": "Welcome to Alcoholics Anonymous: Area 11",
+  "subheadline": "Let Connecticut's recovery community empower you with the tools and support you need to reclaim your life.",
+  "image": {
+    "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&h=1080&fit=crop&crop=center&auto=format&q=80",
+    "alt": "Bright forest path with sunlight streaming through trees, representing hope and new beginnings",
+    "width": 1920,
+    "height": 1080
+  },
   "ctas": [
-    { "copy": "Find a meeting", "href": "#get-started", "variant": "primary" },
+    {
+      "copy": "Do you have a drinking problem?",
+      "href": "#drinking-problem",
+      "variant": "primary"
+    },
     {
       "copy": "Talk to an Alcoholic",
       "href": "#learn-more",
-      "variant": "outline"
-    }
+      "variant": "secondary"
+    },
+    { "copy": "Find a meeting", "href": "#get-started", "variant": "ghost" }
   ]
 }

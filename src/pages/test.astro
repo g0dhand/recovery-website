@@ -1,0 +1,51 @@
+---
+import ContentBlock from '../components/ContentBlock.vue';
+import Layout from '../layouts/Layout.astro';
+
+const testImage = {
+  src: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=400&h=300&fit=crop&crop=center&auto=format&q=80',
+  alt: 'Test image',
+  width: 400,
+  height: 300
+};
+---
+
+<Layout title="ContentBlock Layout Test">
+  <main class="bg-red-50">
+    <h1 class="text-center py-8 text-2xl font-bold">Layout Test Page</h1>
+    <p class="text-center text-lg mb-8">Resize your browser to see responsive behavior. Side-by-side layout should appear on wider screens (1280px+)</p>
+    
+    <!-- Force visible layout with smaller image and strong borders -->
+    <ContentBlock
+      client:load
+      headline="Test Image Left"
+      copy="Content on the right side. This text should appear to the right of the image on wide screens."
+      image={testImage}
+      layout="image-left"
+      className="bg-blue-100 border-4 border-blue-500 mb-8"
+    />
+
+    <ContentBlock
+      client:load
+      headline="Test Image Right"
+      copy="Content on the left side. This text should appear to the left of the image on wide screens."
+      image={testImage}
+      layout="image-right"
+      className="bg-green-100 border-4 border-green-500 mb-8"
+    />
+
+    <!-- Debug: Force flex-row at all sizes -->
+    <div class="bg-yellow-100 border-4 border-yellow-500 p-8 mb-8">
+      <h2 class="text-xl font-bold mb-4">Forced Side-by-Side (Debug)</h2>
+      <div class="flex flex-row gap-8 items-center">
+        <div class="flex-1 bg-white p-4 rounded">
+          <h3 class="text-lg font-bold">Content Section</h3>
+          <p>This should always be side-by-side with the image.</p>
+        </div>
+        <div class="flex-1 bg-white p-4 rounded">
+          <img src={testImage.src} alt={testImage.alt} class="w-full h-auto rounded" />
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

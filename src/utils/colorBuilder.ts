@@ -6,7 +6,8 @@ export type SemanticColor =
   | 'success'
   | 'warning'
   | 'error'
-  | 'info';
+  | 'info'
+  | 'white';
 
 export type ColorVariant = 'light' | 'normal' | 'dark';
 
@@ -61,6 +62,11 @@ export class ColorBuilder {
         light: 'text-cyan-400',
         normal: 'text-cyan-600',
         dark: 'text-cyan-800',
+      },
+      white: {
+        light: 'text-white',
+        normal: 'text-white',
+        dark: 'text-white',
       },
     },
     defaults: {
