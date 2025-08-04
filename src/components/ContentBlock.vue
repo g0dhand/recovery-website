@@ -69,11 +69,10 @@ const contentClasses = computed(() => [
 
 const imageClasses = computed(() => [
   'flex-[1.5]', // Give image more space than content
-  'bg-white',
-  'p-2', // Reduced padding to make image larger
   'rounded',
   'relative',
   'z-10',
+  'overflow-hidden', // Ensure image respects rounded corners
 ]);
 </script>
 
