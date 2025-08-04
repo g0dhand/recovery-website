@@ -1,8 +1,21 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import ContentBlock from '../components/ContentBlock.vue';
 import Hero from '../components/Hero.vue';
+import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
   <Hero client:load />
+  <ContentBlock
+    client:load
+    headline="Do you have a drinking problem?"
+    subHeadline="Take our short quiz to find out."
+    copy="If you think you might have a problem with alcohol, you're not alone. Many people struggle with similar issues, and help is available if we're willing to be honest with ourselves. Answer these questions to see if you might benefit from talking to someone about your drinking habits."
+    image={{
+      src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&h=1080&fit=crop&crop=center&auto=format&q=80',
+      alt: 'Bright forest path with sunlight streaming through trees, representing hope and new beginnings',
+      width: 1920,
+      height: 1080
+    }}
+    layout="image-left"/>
 </Layout>

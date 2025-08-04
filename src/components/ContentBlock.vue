@@ -27,6 +27,11 @@ const props = withDefaults(defineProps<ContentBlockProps>(), {
 const containerClasses = computed(() => {
   const baseClasses = ['py-16', 'px-4', 'max-w-7xl', 'mx-auto'];
 
+  // Add negative top margin when image is present to bleed into hero
+  if (props.image) {
+    baseClasses.push('-mt-20');
+  }
+
   if (props.className) {
     baseClasses.push(props.className);
   }
@@ -57,10 +62,19 @@ const contentClasses = computed(() => [
   'flex',
   'flex-col',
   'gap-4',
+  'relative',
+  'z-10',
   props.image ? 'text-left' : 'text-center',
 ]);
 
-const imageClasses = computed(() => ['flex-1', 'bg-white', 'p-4', 'rounded']);
+const imageClasses = computed(() => [
+  'flex-[1.5]', // Give image more space than content
+  'bg-white',
+  'p-2', // Reduced padding to make image larger
+  'rounded',
+  'relative',
+  'z-10',
+]);
 </script>
 
 <template>
