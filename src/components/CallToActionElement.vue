@@ -1,8 +1,5 @@
 <script setup lang="ts">
-type CallToActionElementProps = {
-  href?: string;
-  copy: string;
-};
+import type { CallToActionElementProps } from '../types/CallToActionElementProps';
 
 const props = defineProps<CallToActionElementProps>();
 </script>
