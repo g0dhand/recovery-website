@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import type { ButtonVariant } from '../types/CallToActionElementProps';
 import type { ContentBlockProps } from '../types/ContentBlockProps';
 import BodyElement from './BodyElement.vue';
+import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
 
 const props = withDefaults(defineProps<ContentBlockProps>(), {
@@ -26,11 +28,6 @@ const props = withDefaults(defineProps<ContentBlockProps>(), {
 
 const containerClasses = computed(() => {
   const baseClasses = ['py-16', 'px-4', 'max-w-7xl', 'mx-auto'];
-
-  // Add negative top margin when image is present to bleed into hero
-  if (props.image) {
-    baseClasses.push('-mt-20');
-  }
 
   if (props.className) {
     baseClasses.push(props.className);
@@ -69,10 +66,15 @@ const contentClasses = computed(() => [
 
 const imageClasses = computed(() => [
   'flex-[1.5]', // Give image more space than content
+  'relative', // Position context for the inner image
+]);
+
+const imageInnerClasses = computed(() => [
   'rounded',
+  'overflow-hidden',
   'relative',
   'z-10',
-  'overflow-hidden', // Ensure image respects rounded corners
+  '-translate-y-20', // Move image up without affecting layout
 ]);
 </script>
 
@@ -111,17 +113,34 @@ const imageClasses = computed(() => [
           :color-variant="props.copyColorVariant"
           as="p"
         />
+
+        <!-- CTAs (optional) -->
+        <nav
+          v-if="props.ctas && props.ctas.length > 0"
+          class="flex flex-wrap gap-4 justify-center mt-6"
+          :class="{ 'lg:justify-start': props.image }"
+        >
+          <CallToActionElement
+            v-for="(cta, index) in props.ctas"
+            :key="`cta-${index}`"
+            :href="cta.href"
+            :copy="cta.copy"
+            :variant="cta.variant as ButtonVariant"
+          />
+        </nav>
       </div>
 
       <!-- Image Section (optional) -->
       <div v-if="props.image" :class="imageClasses">
-        <img
-          :src="props.image.src"
-          :alt="props.image.alt"
-          :width="props.image.width"
-          :height="props.image.height"
-          class="w-full h-auto rounded"
-        />
+        <div :class="imageInnerClasses">
+          <img
+            :src="props.image.src"
+            :alt="props.image.alt"
+            :width="props.image.width"
+            :height="props.image.height"
+            class="w-full h-auto rounded"
+          />
+        </div>
       </div>
     </div>
   </section>

@@ -4,12 +4,19 @@ import type {
   TextSize,
   TextWeight,
 } from '../utils/textStyles';
+import type { ButtonVariant } from './CallToActionElementProps';
 
 export interface ContentBlockImage {
   src: string;
   alt: string;
   width?: number;
   height?: number;
+}
+
+export interface ContentBlockCTA {
+  copy: string;
+  href?: string;
+  variant?: ButtonVariant;
 }
 
 export type ContentBlockLayout = 'image-left' | 'image-right';
@@ -33,6 +40,8 @@ export interface ContentBlockProps {
   copyWeight?: TextWeight;
   copyColor?: SemanticColor | string;
   copyColorVariant?: ColorVariant;
+
+  ctas?: ContentBlockCTA[];
 
   image?: ContentBlockImage;
   layout?: ContentBlockLayout;

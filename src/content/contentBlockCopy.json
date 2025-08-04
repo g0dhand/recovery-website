@@ -2,6 +2,18 @@
   "headline": "Do you have a drinking problem?",
   "subHeadline": "Take our short quiz to find out.",
   "copy": "If you think you might have a problem with alcohol, you're not alone. Many people struggle with similar issues, and help is available if we're willing to be honest with ourselves. Answer these questions to see if you might benefit from talking to someone about your drinking habits.",
+  "ctas": [
+    {
+      "copy": "Take the Quiz",
+      "href": "#quiz",
+      "variant": "primary"
+    },
+    {
+      "copy": "Find Resources",
+      "href": "#resources",
+      "variant": "outline"
+    }
+  ],
   "image": {
     "src": "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1200&h=800&fit=crop&crop=center&auto=format&q=80",
     "alt": "Two people having a supportive conversation over coffee, representing hope and connection in recovery",
