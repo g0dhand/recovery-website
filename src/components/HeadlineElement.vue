@@ -12,14 +12,7 @@ const colorClass = computed(() => props.color ?? 'text-gray-900');
 </script>
 
 <template>
-  <div
-    :class="[
-      sizeClass,
-      weightClass,
-      colorClass,
-      'mb-4'
-    ]"
-  >
+  <div :class="[sizeClass, weightClass, colorClass, 'mb-4']">
     {{ props.copy }}
   </div>
 </template>
