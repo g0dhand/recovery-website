@@ -10,6 +10,11 @@ import QuizElement from './QuizElement.vue';
 const props = defineProps<QuizContainerProps>();
 
 const answers = ref<QuizAnswer[]>([]);
+const isModalVisible = ref(false);
+
+const closeModal = () => {
+  isModalVisible.value = false;
+};
 
 const handleAnswer = (questionId: string, answer: boolean) => {
   // Update or add the answer
@@ -24,8 +29,12 @@ const handleAnswer = (questionId: string, answer: boolean) => {
   }
 
   // Check if all questions are answered
-  if (answers.value.length === props.questions.length && props.onComplete) {
-    props.onComplete(answers.value);
+  if (answers.value.length === props.questions.length) {
+    if (props.onComplete) {
+      props.onComplete(answers.value);
+    }
+    // Check for warning modal
+    checkForWarning();
   }
 };
 
@@ -48,6 +57,13 @@ const showWarningMessage = computed(() => {
 const showNormalMessage = computed(() => {
   return isComplete.value && yesCount.value < 4;
 });
+
+// Show modal when warning message should appear
+const checkForWarning = () => {
+  if (showWarningMessage.value) {
+    isModalVisible.value = true;
+  }
+};
 </script>
 
 <template>
@@ -90,47 +106,6 @@ const showNormalMessage = computed(() => {
       />
     </div>
 
-    <!-- Warning Message (4+ Yes answers) -->
-    <div
-      v-if="showWarningMessage"
-      class="mt-8 mx-4 p-6 bg-gradient-to-r from-red-50 to-yellow-50 border-l-4 border-red-400 rounded-lg"
-    >
-      <h3 class="text-xl font-bold text-red-800 mb-4">
-        Did you answer YES four or more times?
-      </h3>
-      <div class="text-gray-800 space-y-4 text-left">
-        <p>
-          If so, you are probably in trouble with alcohol. Why do we say this?
-          Because thousands of people in A.A. have said so for many years. They
-          found out the truth about themselves, the hard way.
-        </p>
-        <p>
-          But again, only you can decide whether you think A.A. is for you. Try
-          to keep an open mind on the subject. If the answer is YES, we will be
-          glad to show you how we stopped drinking ourselves. Just call.
-        </p>
-        <p>
-          A.A. does not promise to solve your life's problems. But we can show
-          you how we are learning to live without drinking "one day at a time."
-          We stay away from that "first drink." If there is no first one, there
-          cannot be a tenth one. And when we got rid of alcohol, we found that
-          life became much more manageable.
-        </p>
-        <div class="mt-6">
-          <h4 class="font-semibold text-gray-900 mb-3">Take the next step</h4>
-          <p class="mb-4">
-            You can call a local A.A. office to ask more questions or talk to an
-            A.A. member. You can attend meetings in person or online.
-          </p>
-          <CallToActionElement
-            copy="Find Meetings"
-            href="/meetings"
-            variant="primary"
-          />
-        </div>
-      </div>
-    </div>
-
     <!-- Normal Completion Message (<4 Yes answers) -->
     <div
       v-if="showNormalMessage"
@@ -138,6 +113,85 @@ const showNormalMessage = computed(() => {
     >
       <p class="text-green-800 font-medium"></p>
     </div>
+
+    <!-- Warning Modal (4+ Yes answers) -->
+    <Transition name="modal">
+      <div
+        v-if="isModalVisible"
+        class="fixed inset-0 z-50 bg-gray-900/50 flex items-center justify-center p-4"
+        @click="closeModal"
+      >
+        <!-- Modal Content -->
+        <div
+          class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+          @click.stop
+        >
+          <!-- Close Button -->
+          <button
+            class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 rounded-full p-2"
+            @click="closeModal"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+
+          <!-- Modal Body -->
+          <div
+            class="p-6 pr-16 bg-gradient-to-r from-red-50 to-yellow-50 border-l-4 border-red-400 rounded-lg"
+          >
+            <h3 class="text-xl font-bold text-red-800 mb-4">
+              Did you answer YES four or more times?
+            </h3>
+            <div class="text-gray-800 space-y-4 text-left">
+              <p>
+                If so, you are probably in trouble with alcohol. Why do we say
+                this? Because thousands of people in A.A. have said so for many
+                years. They found out the truth about themselves, the hard way.
+              </p>
+              <p>
+                But again, only you can decide whether you think A.A. is for
+                you. Try to keep an open mind on the subject. If the answer is
+                YES, we will be glad to show you how we stopped drinking
+                ourselves. Just call.
+              </p>
+              <p>
+                A.A. does not promise to solve your life's problems. But we can
+                show you how we are learning to live without drinking "one day
+                at a time." We stay away from that "first drink." If there is no
+                first one, there cannot be a tenth one. And when we got rid of
+                alcohol, we found that life became much more manageable.
+              </p>
+              <div class="mt-6">
+                <h4 class="font-semibold text-gray-900 mb-3">
+                  Take the next step
+                </h4>
+                <p class="mb-4">
+                  You can call a local A.A. office to ask more questions or talk
+                  to an A.A. member. You can attend meetings in person or
+                  online.
+                </p>
+                <CallToActionElement
+                  copy="Find Meetings"
+                  href="/meetings"
+                  variant="primary"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Transition>
   </div>
 </template>
 
@@ -145,5 +199,28 @@ const showNormalMessage = computed(() => {
 /* Remove default padding since we now handle it in the template */
 .quiz-container {
   padding: 0;
+}
+
+/* Modal transition styles */
+.modal-enter-active,
+.modal-leave-active {
+  transition: all 1.2s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-from .relative,
+.modal-leave-to .relative {
+  transform: scale(0.8) translateY(-30px);
+  opacity: 0;
+}
+
+.modal-enter-to .relative,
+.modal-leave-from .relative {
+  transform: scale(1) translateY(0);
+  opacity: 1;
 }
 </style>
