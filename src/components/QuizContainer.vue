@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useQuizContainer } from '../composables/useQuizContainer';
 import quizContainerCopy from '../content/quizContainerCopy.json';
-import type { QuizContainerProps } from '../types/QuizContainerProps';
 import { QuizContainerAccessibilityBuilder } from '../utils/quizContainerAccessibility';
 import { QuizContainerStyleBuilder } from '../utils/quizContainerStyles';
 import CallToActionElement from './CallToActionElement.vue';
 import QuizElement from './QuizElement.vue';
+import type { QuizContainerProps } from '../types/QuizContainerProps';
 
 const props = defineProps<QuizContainerProps>();
 

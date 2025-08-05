@@ -1,10 +1,10 @@
+import type { ButtonVariant } from './CallToActionElementProps';
 import type { ColorVariant, SemanticColor } from '../utils/colorBuilder';
 import type {
   HeadlineElement,
   TextSize,
   TextWeight,
 } from '../utils/textStyles';
-import type { ButtonVariant } from './CallToActionElementProps';
 
 export interface ContentBlockImage {
   src: string;

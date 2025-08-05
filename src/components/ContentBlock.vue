@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { useContentBlock } from '../composables/useContentBlock';
 import { useScrollAnimation } from '../composables/useScrollAnimation';
-import type { ButtonVariant } from '../types/CallToActionElementProps';
-import type { ContentBlockProps } from '../types/ContentBlockProps';
 import { ContentBlockAccessibilityBuilder } from '../utils/contentBlockAccessibility';
 import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
+import type { ButtonVariant } from '../types/CallToActionElementProps';
+import type { ContentBlockProps } from '../types/ContentBlockProps';
 
 const props = withDefaults(defineProps<ContentBlockProps>(), {
   headlineSize: 'xl',

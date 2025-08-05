@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { useHeroAnimation } from '../composables/useHeroAnimation';
-import type { ButtonVariant } from '../types/CallToActionElementProps';
-import type { HeroElementProps } from '../types/HeroElementProps';
 import { HeroAccessibilityBuilder } from '../utils/heroAccessibility';
 import { HeroStyleBuilder } from '../utils/heroStyles';
 import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
 import HeroImage from './HeroImage.vue';
+import type { ButtonVariant } from '../types/CallToActionElementProps';
+import type { HeroElementProps } from '../types/HeroElementProps';
 
 const props = defineProps<HeroElementProps>();
 

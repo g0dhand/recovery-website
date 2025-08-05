@@ -1,0 +1,12 @@
+[
+  {
+    "key": "shift+alt+o",
+    "command": "eslint.executeAutofix",
+    "when": "editorTextFocus && !editorReadonly"
+  },
+  {
+    "key": "ctrl+shift+i",
+    "command": "workbench.action.tasks.runTask",
+    "args": "ESLint: Check All Files"
+  }
+]

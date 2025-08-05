@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import type { QuizElementProps } from '../types/QuizElementProps';
 import CallToActionElement from './CallToActionElement.vue';
+import type { QuizElementProps } from '../types/QuizElementProps';
 
 const props = defineProps<QuizElementProps>();
 

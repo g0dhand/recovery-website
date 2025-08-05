@@ -71,12 +71,15 @@ export default [
             'parent',
             'sibling',
             'index',
+            'type',
           ],
           'newlines-between': 'never',
           alphabetize: {
             order: 'asc',
             caseInsensitive: true,
           },
+          warnOnUnassignedImports: true,
+          distinctGroup: false,
         },
       ],
 
@@ -132,12 +135,15 @@ export default [
             'parent',
             'sibling',
             'index',
+            'type',
           ],
           'newlines-between': 'never',
           alphabetize: {
             order: 'asc',
             caseInsensitive: true,
           },
+          warnOnUnassignedImports: true,
+          distinctGroup: false,
         },
       ],
 

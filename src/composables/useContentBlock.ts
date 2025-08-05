@@ -1,6 +1,6 @@
 import { computed } from 'vue';
-import type { ContentBlockProps } from '../types/ContentBlockProps';
 import { ContentBlockStyleBuilder } from '../utils/contentBlockStyles';
+import type { ContentBlockProps } from '../types/ContentBlockProps';
 
 export function useContentBlock(props: ContentBlockProps) {
   // Create style builder instance
