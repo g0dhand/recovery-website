@@ -15,7 +15,7 @@ export interface HeroElementProps {
   image?: HeroImage;
   variant?: HeroVariant;
   backgroundColor?: string;
-  ctas: Array<{
+  ctas?: Array<{
     copy: string;
     href: string;
     variant: CallToActionElementProps['variant'];

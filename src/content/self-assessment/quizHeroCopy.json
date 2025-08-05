@@ -2,6 +2,5 @@
   "headline": "Is A.A. right for you?",
   "subheadline": "Take the self-assessment.",
   "variant": "compact",
-  "backgroundColor": "bg-stone-300",
-  "ctas": []
+  "backgroundColor": "bg-stone-300"
 }
