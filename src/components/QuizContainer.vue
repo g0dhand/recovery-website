@@ -3,7 +3,9 @@ import { useQuizContainer } from '../composables/useQuizContainer';
 import quizContainerCopy from '../content/quizContainerCopy.json';
 import { QuizContainerAccessibilityBuilder } from '../utils/quizContainerAccessibility';
 import { QuizContainerStyleBuilder } from '../utils/quizContainerStyles';
+import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
+import HeadlineElement from './HeadlineElement.vue';
 import QuizElement from './QuizElement.vue';
 import type { QuizContainerProps } from '../types/QuizContainerProps';
 
@@ -105,12 +107,26 @@ const { warningMessage, normalMessage, progressLabels } = quizContainerCopy;
 
     <!-- Quiz Header -->
     <div v-if="title || description" :class="headerClasses">
-      <h2 v-if="title" :class="headerTitleClasses">
-        {{ title }}
-      </h2>
-      <p v-if="description" :class="headerDescriptionClasses">
-        {{ description }}
-      </p>
+      <HeadlineElement
+        v-if="title"
+        :copy="title"
+        as="h2"
+        size="2xl"
+        weight="bold"
+        color="primary"
+        color-variant="dark"
+        :class="headerTitleClasses"
+      />
+      <BodyElement
+        v-if="description"
+        :copy="description"
+        as="p"
+        size="lg"
+        weight="normal"
+        color="secondary"
+        color-variant="normal"
+        :class="headerDescriptionClasses"
+      />
     </div>
 
     <!-- Quiz Questions -->
