@@ -74,14 +74,14 @@ export class TextStyleBuilder {
     },
     defaults: {
       body: {
-        size: 'xl',
+        size: 'lg',
         weight: 'normal',
         color: 'text-gray-600',
-        spacing: 'mb-8',
+        spacing: 'mb-6',
         element: 'p',
       },
       headline: {
-        size: '5xl',
+        size: '3xl',
         weight: 'bold',
         color: 'text-gray-900',
         spacing: 'mb-4',

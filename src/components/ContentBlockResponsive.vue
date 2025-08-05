@@ -7,11 +7,15 @@ import HeadlineElement from './HeadlineElement.vue';
 import type { ContentBlockProps } from '../types/ContentBlockProps';
 
 const props = withDefaults(defineProps<ContentBlockProps>(), {
-  headlineSize: 'xl',
+  headlineSize: '3xl', // Main content block headlines (not hero-level)
   headlineWeight: 'bold',
   headlineColor: 'primary',
   headlineColorVariant: 'dark',
   headlineAs: 'h2',
+  subHeadlineSize: 'xl', // Subheadlines should be smaller than main headline
+  subHeadlineWeight: 'semibold',
+  copySize: 'lg', // Body copy should be readable but not oversized
+  copyWeight: 'normal',
   layout: 'image-left',
 });
 
