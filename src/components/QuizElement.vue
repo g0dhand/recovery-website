@@ -9,8 +9,8 @@ const selectedAnswer = ref<boolean | null>(null);
 
 const handleAnswer = (answer: boolean) => {
   selectedAnswer.value = answer;
-  if (props.onAnswer) {
-    props.onAnswer(props.question.id, answer);
+  if (props.answerHandler) {
+    props.answerHandler(props.question.id, answer);
   }
 };
 </script>
@@ -37,17 +37,15 @@ const handleAnswer = (answer: boolean) => {
       <div class="flex gap-3 flex-shrink-0">
         <CallToActionElement
           copy="Yes"
-          href="#"
           variant="quiz"
           :is-selected="selectedAnswer === true"
-          @click.prevent="handleAnswer(true)"
+          :on-click="() => handleAnswer(true)"
         />
         <CallToActionElement
           copy="No"
-          href="#"
           variant="quiz"
           :is-selected="selectedAnswer === false"
-          @click.prevent="handleAnswer(false)"
+          :on-click="() => handleAnswer(false)"
         />
       </div>
     </div>

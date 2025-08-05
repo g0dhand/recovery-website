@@ -6,5 +6,5 @@ export interface QuizQuestion {
 
 export interface QuizElementProps {
   question: QuizQuestion;
-  onAnswer?: (questionId: string, answer: boolean) => void;
+  answerHandler?: (questionId: string, answer: boolean) => void;
 }

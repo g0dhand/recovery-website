@@ -11,11 +11,11 @@ export interface WarningMessage {
   nextSteps: {
     title: string;
     description: string;
-    cta: {
+    ctas: Array<{
       copy: string;
       href: string;
       variant: string;
-    };
+    }>;
   };
 }
 

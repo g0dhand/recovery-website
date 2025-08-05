@@ -8,6 +8,7 @@ import HeadlineElement from './HeadlineElement.vue';
 import ModalElement from './ModalElement.vue';
 import ProgressBar from './ProgressBar.vue';
 import QuizElement from './QuizElement.vue';
+import type { ButtonVariant } from '../types/CallToActionElementProps';
 import type { QuizContainerProps } from '../types/QuizContainerProps';
 
 const props = defineProps<QuizContainerProps>();
@@ -80,7 +81,14 @@ const modalDescriptionId =
   QuizContainerAccessibilityBuilder.getModalDescriptionId();
 
 // Content
-const { warningMessage, normalMessage, progressLabels } = props;
+const {
+  warningMessage,
+  normalMessage,
+  progressLabels,
+  title,
+  description,
+  questions,
+} = props;
 </script>
 
 <template>
@@ -128,7 +136,7 @@ const { warningMessage, normalMessage, progressLabels } = props;
         v-for="question in questions"
         :key="question.id"
         :question="question"
-        :on-answer="handleAnswer"
+        :answer-handler="handleAnswer"
       />
     </div>
 
@@ -167,11 +175,15 @@ const { warningMessage, normalMessage, progressLabels } = props;
           <p :class="warningStepDescriptionClasses">
             {{ warningMessage.nextSteps.description }}
           </p>
-          <CallToActionElement
-            :copy="warningMessage.nextSteps.cta.copy"
-            :href="warningMessage.nextSteps.cta.href"
-            variant="primary"
-          />
+          <div class="flex gap-4 mt-4">
+            <CallToActionElement
+              v-for="(cta, idx) in warningMessage.nextSteps.ctas"
+              :key="idx"
+              :copy="cta.copy"
+              :href="cta.href"
+              :variant="cta.variant as ButtonVariant"
+            />
+          </div>
         </div>
       </div>
     </ModalElement>

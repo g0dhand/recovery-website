@@ -73,11 +73,18 @@
     "nextSteps": {
       "title": "Take the next step",
       "description": "You can call a local A.A. office to ask more questions or talk to an A.A. member. You can attend meetings in person or online.",
-      "cta": {
-        "copy": "Find Meetings",
-        "href": "/meetings",
-        "variant": "primary"
-      }
+      "ctas": [
+        {
+          "copy": "Find a Meeting",
+          "href": "/meeting-finder",
+          "variant": "primary"
+        },
+        {
+          "copy": "Contact A.A.",
+          "href": "tel:+18667837712",
+          "variant": "secondary"
+        }
+      ]
     }
   },
   "normalMessage": {
