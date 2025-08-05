@@ -90,11 +90,26 @@ const endItem = computed(() => {
 
 const visiblePages = computed(() => {
   const pages = [];
-  const start = Math.max(1, props.currentPage - 2);
-  const end = Math.min(props.totalPages, props.currentPage + 2);
+  const maxVisiblePages = 3;
 
-  for (let i = start; i <= end; i++) {
-    pages.push(i);
+  if (props.totalPages <= maxVisiblePages) {
+    // Show all pages if total is 3 or less
+    for (let i = 1; i <= props.totalPages; i++) {
+      pages.push(i);
+    }
+  } else {
+    // Show maximum 3 pages with current page in middle when possible
+    let start = Math.max(1, props.currentPage - 1);
+    let end = Math.min(props.totalPages, start + maxVisiblePages - 1);
+
+    // Adjust start if we're near the end
+    if (end - start + 1 < maxVisiblePages) {
+      start = Math.max(1, end - maxVisiblePages + 1);
+    }
+
+    for (let i = start; i <= end; i++) {
+      pages.push(i);
+    }
   }
 
   return pages;
