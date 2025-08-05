@@ -1,5 +1,6 @@
 ---
 import ContentBlock from '../components/ContentBlock.vue';
+import ProgressBar from '../components/ProgressBar.vue';
 import Layout from '../layouts/Layout.astro';
 
 const missionImage = {
@@ -48,5 +49,50 @@ const pathImage = {
       headlineColor="primary"
       copyColor="body"
     />
+
+    <!-- ProgressBar Demo Section -->
+    <section class="py-16 bg-white">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">ProgressBar Component Demo</h2>
+        
+        <div class="space-y-8">
+          <!-- Basic Progress Bar -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Basic Progress Bar (75%)</h3>
+            <ProgressBar client:load progress={75} />
+          </div>
+
+          <!-- Custom Label -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Custom Label</h3>
+            <ProgressBar client:load progress={60} label="Loading Resources..." />
+          </div>
+
+          <!-- Custom Styling -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Custom Styling (Green, Larger)</h3>
+            <ProgressBar 
+              client:load 
+              progress={90} 
+              label="Recovery Progress"
+              fillClasses="bg-green-500 h-4 rounded-full transition-all duration-500"
+              backgroundClasses="w-full bg-green-100 rounded-full h-4"
+            />
+          </div>
+
+          <!-- No Container Styling -->
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Minimal Styling</h3>
+            <ProgressBar 
+              client:load 
+              progress={45} 
+              label="Steps Completed"
+              containerClasses=""
+              progressContainerClasses="max-w-md"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>

@@ -6,6 +6,7 @@ import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
 import ModalElement from './ModalElement.vue';
+import ProgressBar from './ProgressBar.vue';
 import QuizElement from './QuizElement.vue';
 import type { QuizContainerProps } from '../types/QuizContainerProps';
 
@@ -84,26 +85,18 @@ const { warningMessage, normalMessage, progressLabels } = props;
 
 <template>
   <div :class="containerClasses">
-    <!-- Sticky Progress Bar -->
-    <div :class="progressBarContainerClasses">
-      <div :class="progressContainerClasses">
-        <div :class="progressRowClasses">
-          <span :class="progressBarTextClasses">{{
-            progressLabels.progress
-          }}</span>
-          <span :class="progressBarTextClasses">{{ progress }}%</span>
-        </div>
-        <div
-          :class="progressBarBackgroundClasses"
-          v-bind="progressBarAttributes"
-        >
-          <div
-            :class="progressBarFillClasses"
-            :style="{ width: `${progress}%` }"
-          ></div>
-        </div>
-      </div>
-    </div>
+    <!-- Progress Bar -->
+    <ProgressBar
+      :progress="progress"
+      :label="progressLabels.progress"
+      :container-classes="progressBarContainerClasses"
+      :progress-container-classes="progressContainerClasses"
+      :progress-row-classes="progressRowClasses"
+      :text-classes="progressBarTextClasses"
+      :background-classes="progressBarBackgroundClasses"
+      :fill-classes="progressBarFillClasses"
+      :accessibility-attributes="progressBarAttributes"
+    />
 
     <!-- Quiz Header -->
     <div v-if="title || description" :class="headerClasses">
