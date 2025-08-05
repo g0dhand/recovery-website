@@ -6,6 +6,7 @@ import { QuizContainerStyleBuilder } from '../utils/quizContainerStyles';
 import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
+import ModalElement from './ModalElement.vue';
 import QuizElement from './QuizElement.vue';
 import type { QuizContainerProps } from '../types/QuizContainerProps';
 
@@ -149,94 +150,38 @@ const { warningMessage, normalMessage, progressLabels } = quizContainerCopy;
     </div>
 
     <!-- Warning Modal (4+ Yes answers) -->
-    <Transition name="modal">
-      <div
-        v-if="isModalVisible"
-        :class="modalBackdropClasses"
-        v-bind="modalBackdropAttributes"
-        @click="closeModal"
-      >
-        <!-- Modal Content -->
-        <div
-          :class="modalContentClasses"
-          v-bind="modalContentAttributes"
-          @click.stop
-        >
-          <!-- Close Button -->
-          <button
-            :class="modalCloseButtonClasses"
-            v-bind="modalCloseButtonAttributes"
-            @click="closeModal"
-          >
-            <svg
-              class="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M6 18L18 6M6 6l12 12"
-              ></path>
-            </svg>
-          </button>
-
-          <!-- Modal Body -->
-          <div :class="warningCompletionMessageClasses">
-            <h3 :id="modalTitleId" :class="warningTitleClasses">
-              {{ warningMessage.title }}
-            </h3>
-            <div :id="modalDescriptionId" :class="modalBodyClasses">
-              <p
-                v-for="(paragraph, index) in warningMessage.content"
-                :key="index"
-              >
-                {{ paragraph }}
-              </p>
-              <div :class="warningStepsContainerClasses">
-                <h4 :class="warningStepTitleClasses">
-                  {{ warningMessage.nextSteps.title }}
-                </h4>
-                <p :class="warningStepDescriptionClasses">
-                  {{ warningMessage.nextSteps.description }}
-                </p>
-                <CallToActionElement
-                  :copy="warningMessage.nextSteps.cta.copy"
-                  :href="warningMessage.nextSteps.cta.href"
-                  variant="primary"
-                />
-              </div>
-            </div>
-          </div>
+    <ModalElement
+      :is-visible="isModalVisible"
+      :on-close="closeModal"
+      :backdrop-classes="modalBackdropClasses"
+      :content-classes="modalContentClasses"
+      :close-button-classes="modalCloseButtonClasses"
+      :body-classes="warningCompletionMessageClasses"
+      :backdrop-attributes="modalBackdropAttributes"
+      :content-attributes="modalContentAttributes"
+      :close-button-attributes="modalCloseButtonAttributes"
+    >
+      <h3 :id="modalTitleId" :class="warningTitleClasses">
+        {{ warningMessage.title }}
+      </h3>
+      <div :id="modalDescriptionId" :class="modalBodyClasses">
+        <p v-for="(paragraph, index) in warningMessage.content" :key="index">
+          {{ paragraph }}
+        </p>
+        <div :class="warningStepsContainerClasses">
+          <h4 :class="warningStepTitleClasses">
+            {{ warningMessage.nextSteps.title }}
+          </h4>
+          <p :class="warningStepDescriptionClasses">
+            {{ warningMessage.nextSteps.description }}
+          </p>
+          <CallToActionElement
+            :copy="warningMessage.nextSteps.cta.copy"
+            :href="warningMessage.nextSteps.cta.href"
+            variant="primary"
+          />
         </div>
       </div>
-    </Transition>
+    </ModalElement>
   </div>
 </template>
-
-<style scoped>
-/* Modal transition styles */
-.modal-enter-active,
-.modal-leave-active {
-  transition: all 1.2s ease;
-}
-
-.modal-enter-from,
-.modal-leave-to {
-  opacity: 0;
-}
-
-.modal-enter-from .relative,
-.modal-leave-to .relative {
-  transform: scale(0.8) translateY(-30px);
-  opacity: 0;
-}
-
-.modal-enter-to .relative,
-.modal-leave-from .relative {
-  transform: scale(1) translateY(0);
-  opacity: 1;
-}
-</style>
