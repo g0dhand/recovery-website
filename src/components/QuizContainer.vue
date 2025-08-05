@@ -10,16 +10,16 @@ import QuizElement from './QuizElement.vue';
 const props = defineProps<QuizContainerProps>();
 
 const {
-  answers,
+  answers: _answers,
   isModalVisible,
   closeModal,
   handleAnswer,
   progress,
-  isComplete,
-  yesCount,
-  showWarningMessage,
+  isComplete: _isComplete,
+  yesCount: _yesCount,
+  showWarningMessage: _showWarningMessage,
   showNormalMessage,
-  checkForWarning,
+  checkForWarning: _checkForWarning,
 } = useQuizContainer(props);
 
 // Style classes

@@ -16,10 +16,18 @@
   ],
   "eslint.useFlatConfig": true,
   "eslint.alwaysShowStatus": true,
+  "eslint.run": "onType",
+  "eslint.lintTask.enable": true,
 
   // Problems panel configuration
   "problems.showCurrentInStatus": true,
   "problems.decorations.enabled": true,
+  "problems.sortOrder": "severity",
+  "problems.defaultViewMode": "tree",
+
+  // Error lens for inline error display (if extension is installed)
+  "errorLens.enabledDiagnosticLevels": ["error", "warning", "info", "hint"],
+  "errorLens.enabled": true,
 
   // Editor formatting with both ESLint and Prettier
   "editor.formatOnSave": true,

@@ -1,4 +1,20 @@
 {
-  "recommendations": ["astro-build.astro-vscode"],
-  "unwantedRecommendations": []
+  "recommendations": [
+    // Core development extensions
+    "astro-build.astro-vscode",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "Vue.volar",
+    "bradlc.vscode-tailwindcss",
+
+    // Error display and debugging
+    "usernamehw.errorlens",
+    "ms-vscode.vscode-typescript-next",
+
+    // Additional helpful extensions
+    "formulahendry.auto-rename-tag",
+    "christian-kohler.path-intellisense",
+    "ms-vscode.vscode-json"
+  ],
+  "unwantedRecommendations": ["ms-vscode.vetur"]
 }

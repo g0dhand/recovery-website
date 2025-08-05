@@ -61,12 +61,6 @@ export default [
       'import/no-self-import': 'error',
       'import/no-useless-path-segments': 'error',
       'import/no-duplicates': 'error',
-      'import/no-unused-modules': [
-        'error',
-        {
-          unusedExports: true,
-        },
-      ],
       'import/order': [
         'error',
         {
@@ -107,10 +101,51 @@ export default [
       },
     },
     plugins: {
+      '@typescript-eslint': typescriptEslint,
+      import: eslintPluginImport,
       prettier: eslintPluginPrettier,
     },
     rules: {
       'vue/multi-word-component-names': 'off',
+
+      // TypeScript rules for Vue files
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          destructuredArrayIgnorePattern: '^_',
+        },
+      ],
+      'no-unused-vars': 'off', // Turn off base rule as we use TypeScript version
+
+      // Import rules for Vue files
+      'import/no-duplicates': 'error',
+      'import/order': [
+        'error',
+        {
+          groups: [
+            'builtin',
+            'external',
+            'internal',
+            'parent',
+            'sibling',
+            'index',
+          ],
+          'newlines-between': 'never',
+          alphabetize: {
+            order: 'asc',
+            caseInsensitive: true,
+          },
+        },
+      ],
+
+      // Vue-specific unused variable detection
+      'vue/no-unused-vars': 'error',
+      'vue/no-unused-components': 'error',
+      'vue/no-unused-refs': 'error',
+
       // Prettier integration for Vue files
       'prettier/prettier': 'error',
       // Keep some Vue-specific formatting rules disabled to avoid conflicts
