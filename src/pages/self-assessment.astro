@@ -1,14 +1,17 @@
 ---
+import ContentBlock from '../components/ContentBlock.vue';
 import Hero from '../components/Hero.vue';
-import heroCopy from '../content/self-assessment/heroCopy.json';
+import quizContentBlockCopy from '../content/self-assessment/quizContentBlockCopy.json';
+import quizHeroCopy from '../content/self-assessment/quizHeroCopy.json';
 import Layout from '../layouts/Layout.astro';
+import type { ContentBlockProps } from '../types/ContentBlockProps';
 import type { HeroElementProps } from '../types/HeroElementProps';
 ---
 
 <Layout>
-  <Hero client:load {...(heroCopy as HeroElementProps)} />
-  <!-- <ContentBlock
+  <Hero client:load {...(quizHeroCopy as HeroElementProps)} />
+  <ContentBlock
     client:load
-    {...(contentBlockCopy as ContentBlockProps)}
-  /> -->
+    {...(quizContentBlockCopy as ContentBlockProps)}
+  />
 </Layout>
