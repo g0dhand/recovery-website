@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useQuizContainer } from '../composables/useQuizContainer';
-import quizContainerCopy from '../content/quizContainerCopy.json';
 import { QuizContainerAccessibilityBuilder } from '../utils/quizContainerAccessibility';
 import { QuizContainerStyleBuilder } from '../utils/quizContainerStyles';
 import BodyElement from './BodyElement.vue';
@@ -80,7 +79,7 @@ const modalDescriptionId =
   QuizContainerAccessibilityBuilder.getModalDescriptionId();
 
 // Content
-const { warningMessage, normalMessage, progressLabels } = quizContainerCopy;
+const { warningMessage, normalMessage, progressLabels } = props;
 </script>
 
 <template>
