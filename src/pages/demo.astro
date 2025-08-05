@@ -1,5 +1,5 @@
 ---
-import ContentBlock from '../components/ContentBlock.vue';
+import ContentBlockResponsive from '../components/ContentBlockResponsive.vue';
 import ProgressBar from '../components/ProgressBar.vue';
 import Layout from '../layouts/Layout.astro';
 
@@ -21,7 +21,7 @@ const pathImage = {
 <Layout title="ContentBlock Demo">
   <main>
     <!-- Example 1: ContentBlock with image on left -->
-    <ContentBlock
+    <ContentBlockResponsive
       client:load
       headline="Our Mission"
       subHeadline="Building a supportive community"
@@ -31,7 +31,7 @@ const pathImage = {
     />
 
     <!-- Example 2: ContentBlock with image on right -->
-    <ContentBlock
+    <ContentBlockResponsive
       client:load
       headline="Find Your Path"
       subHeadline="Resources tailored to your needs"
@@ -42,7 +42,7 @@ const pathImage = {
     />
 
     <!-- Example 3: ContentBlock without image -->
-    <ContentBlock
+    <ContentBlockResponsive
       client:load
       headline="24/7 Support"
       copy="Recovery doesn't follow a schedule, and neither do we. Our community and resources are available whenever you need them, providing support during both planned interactions and unexpected moments of need."

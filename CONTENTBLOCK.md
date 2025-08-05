@@ -15,13 +15,16 @@ A flexible Vue component for creating content sections with optional images that
 ### Basic ContentBlock (no image)
 
 ```vue
-<ContentBlock headline="Your Headline" copy="Your main content goes here." />
+<ContentBlockResponsive
+  headline="Your Headline"
+  copy="Your main content goes here."
+/>
 ```
 
 ### ContentBlock with Image (left side)
 
 ```vue
-<ContentBlock
+<ContentBlockResponsive
   headline="Your Headline"
   subHeadline="Optional sub-headline"
   copy="Your main content goes here."
@@ -38,7 +41,7 @@ A flexible Vue component for creating content sections with optional images that
 ### ContentBlock with Image (right side)
 
 ```vue
-<ContentBlock
+<ContentBlockResponsive
   headline="Your Headline"
   copy="Your main content goes here."
   :image="{
@@ -79,7 +82,7 @@ In Astro pages (.astro files), use the component like this:
 
 ```astro
 ---
-import ContentBlock from '../components/ContentBlock.vue';
+import ContentBlockResponsive from '../components/ContentBlockResponsive.vue';
 
 const myImage = {
   src: 'https://example.com/image.jpg',
@@ -89,7 +92,7 @@ const myImage = {
 };
 ---
 
-<ContentBlock
+<ContentBlockResponsive
   client:load
   headline="Welcome"
   copy="This is the main content."

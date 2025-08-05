@@ -1,5 +1,5 @@
 ---
-import ContentBlock from '../components/ContentBlock.vue';
+import ContentBlockResponsive from '../components/ContentBlockResponsive.vue';
 import Layout from '../layouts/Layout.astro';
 
 const testImage = {
@@ -16,7 +16,7 @@ const testImage = {
     <p class="text-center text-lg mb-8">Resize your browser to see responsive behavior. Side-by-side layout should appear on wider screens (1280px+)</p>
     
     <!-- Force visible layout with smaller image and strong borders -->
-    <ContentBlock
+    <ContentBlockResponsive
       client:load
       headline="Test Image Left"
       copy="Content on the right side. This text should appear to the right of the image on wide screens."
@@ -25,7 +25,7 @@ const testImage = {
       className="bg-blue-100 border-4 border-blue-500 mb-8"
     />
 
-    <ContentBlock
+    <ContentBlockResponsive
       client:load
       headline="Test Image Right"
       copy="Content on the left side. This text should appear to the left of the image on wide screens."
