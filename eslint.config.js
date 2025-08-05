@@ -48,6 +48,8 @@ export default [
         {
           argsIgnorePattern: '^_',
           varsIgnorePattern: '^_',
+          caughtErrorsIgnorePattern: '^_',
+          destructuredArrayIgnorePattern: '^_',
         },
       ],
       '@typescript-eslint/no-explicit-any': 'warn',
@@ -55,10 +57,34 @@ export default [
       '@typescript-eslint/no-inferrable-types': 'warn',
       '@typescript-eslint/prefer-as-const': 'error',
 
-      // Import/Export validation
+      // Import/Export validation and unused imports
       'import/no-self-import': 'error',
       'import/no-useless-path-segments': 'error',
       'import/no-duplicates': 'error',
+      'import/no-unused-modules': [
+        'error',
+        {
+          unusedExports: true,
+        },
+      ],
+      'import/order': [
+        'error',
+        {
+          groups: [
+            'builtin',
+            'external',
+            'internal',
+            'parent',
+            'sibling',
+            'index',
+          ],
+          'newlines-between': 'never',
+          alphabetize: {
+            order: 'asc',
+            caseInsensitive: true,
+          },
+        },
+      ],
 
       // General code quality
       'no-unused-vars': 'off', // Turn off base rule as we use TypeScript version
@@ -66,6 +92,8 @@ export default [
       'prefer-const': 'error',
       'no-var': 'error',
       'no-console': 'warn',
+      'no-unused-expressions': 'error',
+      'no-unreachable': 'error',
 
       // Prettier integration
       'prettier/prettier': 'error',
