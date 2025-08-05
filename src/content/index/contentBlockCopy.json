@@ -2,11 +2,11 @@
   "id": "drinking-problem",
   "headline": "Do you have a drinking problem?",
   "subHeadline": "Take our short quiz to find out.",
-  "copy": "If you think you might have a problem with alcohol, you're not alone. Many people struggle with similar issues, and help is available if we're willing to be honest with ourselves. Answer these questions to see if you might benefit from talking to someone about your drinking habits.",
+  "copy": "If you think you might have a problem with alcohol, you're not alone. Many people struggle with similar issues, and help is available if we're willing to be honest with ourselves. A.A. has a solution. That isn't an empty promise. A.A. has been helping alcoholics recover for more than 80 years. A.A.'s program of recovery is built on the simple foundation of one alcoholic sharing with another.  If your drinking is out of control, A.A. can help.",
   "ctas": [
     {
       "copy": "Take the Quiz",
-      "href": "/drinking-problem-quiz",
+      "href": "/self-assessment",
       "variant": "primary"
     },
     {

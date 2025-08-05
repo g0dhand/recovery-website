@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useHeroAnimation } from '../composables/useHeroAnimation';
-import heroCopy from '../content/heroCopy.json';
+
 import type { ButtonVariant } from '../types/CallToActionElementProps';
+import type { HeroElementProps } from '../types/HeroElementProps';
 import { HeroAccessibilityBuilder } from '../utils/heroAccessibility';
 import { HeroStyleBuilder } from '../utils/heroStyles';
 import BodyElement from './BodyElement.vue';
@@ -23,6 +24,8 @@ const headlineAttrs = HeroAccessibilityBuilder.getHeadlineAttributes();
 const subheadlineAttrs = HeroAccessibilityBuilder.getSubheadlineAttributes();
 const navigationAttrs = HeroAccessibilityBuilder.getNavigationAttributes();
 const navigationClasses = HeroStyleBuilder.getNavigationClasses();
+
+defineProps<HeroElementProps>();
 </script>
 
 <template>
@@ -37,11 +40,11 @@ const navigationClasses = HeroStyleBuilder.getNavigationClasses();
 
     <!-- Optional Hero Background Image -->
     <HeroImage
-      v-if="heroCopy.image"
-      :src="heroCopy.image.src"
-      :alt="heroCopy.image.alt"
-      :width="heroCopy.image.width"
-      :height="heroCopy.image.height"
+      v-if="image"
+      :src="image.src"
+      :alt="image.alt"
+      :width="image.width"
+      :height="image.height"
       :is-visible="imageVisible"
     />
 
@@ -52,9 +55,9 @@ const navigationClasses = HeroStyleBuilder.getNavigationClasses();
         as="h1"
         size="5xl"
         weight="bold"
-        :color="heroCopy.image ? 'white' : 'primary'"
-        :color-variant="heroCopy.image ? 'normal' : 'dark'"
-        :copy="heroCopy.headline"
+        :color="image ? 'white' : 'primary'"
+        :color-variant="image ? 'normal' : 'dark'"
+        :copy="headline"
         :role="headlineAttrs.role"
         :aria-level="headlineAttrs.ariaLevel"
       />
@@ -66,9 +69,9 @@ const navigationClasses = HeroStyleBuilder.getNavigationClasses();
         as="p"
         size="xl"
         weight="normal"
-        :color="heroCopy.image ? 'white' : 'secondary'"
-        :color-variant="heroCopy.image ? 'normal' : 'normal'"
-        :copy="heroCopy.subheadline"
+        :color="image ? 'white' : 'secondary'"
+        :color-variant="image ? 'normal' : 'normal'"
+        :copy="subheadline"
       />
     </div>
 
@@ -78,12 +81,12 @@ const navigationClasses = HeroStyleBuilder.getNavigationClasses();
       :class="[navigationClasses, HeroStyleBuilder.getCtasClasses(ctasVisible)]"
     >
       <CallToActionElement
-        v-for="(cta, index) in heroCopy.ctas"
+        v-for="(cta, index) in ctas"
         :key="`cta-${index}`"
         :href="cta.href"
         :copy="cta.copy"
         :variant="cta.variant as ButtonVariant"
-        :is-dark-theme="!!heroCopy.image"
+        :is-dark-theme="!!image"
         :aria-label="
           HeroAccessibilityBuilder.generateCtaAriaLabel(cta.copy, cta.href)
         "
