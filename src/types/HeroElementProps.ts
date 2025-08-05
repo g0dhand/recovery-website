@@ -14,6 +14,7 @@ export interface HeroElementProps {
   subheadline: string;
   image?: HeroImage;
   variant?: HeroVariant;
+  backgroundColor?: string;
   ctas: Array<{
     copy: string;
     href: string;

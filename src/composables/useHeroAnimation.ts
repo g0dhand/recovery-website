@@ -12,7 +12,8 @@ export interface UseHeroAnimationReturn {
 }
 
 export function useHeroAnimation(
-  variant: 'full' | 'compact' = 'full'
+  variant: 'full' | 'compact' = 'full',
+  backgroundColor?: string
 ): UseHeroAnimationReturn {
   const isVisible = ref(false);
   const headlineVisible = ref(false);
@@ -22,7 +23,11 @@ export function useHeroAnimation(
   const imageVisible = ref(false);
 
   const containerClasses = ref(
-    HeroStyleBuilder.getContainerClasses(isVisible.value, variant)
+    HeroStyleBuilder.getContainerClasses(
+      isVisible.value,
+      variant,
+      backgroundColor
+    )
   );
 
   onMounted(() => {
@@ -56,7 +61,8 @@ export function useHeroAnimation(
       isVisible.value = true;
       containerClasses.value = HeroStyleBuilder.getContainerClasses(
         true,
-        variant
+        variant,
+        backgroundColor
       );
     }, 200);
   });

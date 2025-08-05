@@ -19,7 +19,7 @@ const {
   ctasVisible,
   backgroundVisible,
   imageVisible,
-} = useHeroAnimation(props.variant || 'full');
+} = useHeroAnimation(props.variant || 'full', props.backgroundColor);
 
 const sectionAttrs = HeroAccessibilityBuilder.getSectionAttributes();
 const headlineAttrs = HeroAccessibilityBuilder.getHeadlineAttributes();
@@ -35,8 +35,11 @@ const navigationClasses = HeroStyleBuilder.getNavigationClasses();
     :aria-describedby="sectionAttrs.describedBy"
     :class="containerClasses"
   >
-    <!-- Animated background -->
-    <div :class="HeroStyleBuilder.getBackgroundClasses(backgroundVisible)" />
+    <!-- Animated background (only if no custom backgroundColor) -->
+    <div
+      v-if="!props.backgroundColor"
+      :class="HeroStyleBuilder.getBackgroundClasses(backgroundVisible)"
+    />
 
     <!-- Optional Hero Background Image -->
     <HeroImage

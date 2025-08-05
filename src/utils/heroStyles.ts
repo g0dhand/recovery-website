@@ -46,7 +46,7 @@ export class HeroStyleBuilder {
       base: {
         full: 'flex flex-col items-center justify-center text-center py-20 min-h-screen relative overflow-hidden transition-all ease-out',
         compact:
-          'flex flex-col items-center justify-center text-center py-8 min-h-[20vh] relative overflow-hidden transition-all ease-out',
+          'flex flex-col items-center justify-center text-center py-8 min-h-[50vh] relative overflow-hidden transition-all ease-out',
       },
       visible: 'opacity-100',
       hidden: 'opacity-95',
@@ -86,15 +86,23 @@ export class HeroStyleBuilder {
 
   static getContainerClasses(
     isVisible: boolean,
-    variant: 'full' | 'compact' = 'full'
+    variant: 'full' | 'compact' = 'full',
+    backgroundColor?: string
   ): string[] {
     const { container, timing } = this.config;
 
-    return [
+    const classes = [
       container.base[variant],
       timing.duration,
       isVisible ? container.visible : container.hidden,
     ];
+
+    // Add custom background color if provided
+    if (backgroundColor) {
+      classes.push(backgroundColor);
+    }
+
+    return classes;
   }
 
   static getHeadlineClasses(isVisible: boolean): string[] {
