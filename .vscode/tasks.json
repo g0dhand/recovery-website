@@ -18,16 +18,14 @@
         "showReuseMessage": true,
         "clear": false
       },
-      "problemMatcher": [
-        "$eslint-stylish"
-      ],
+      "problemMatcher": ["$eslint-stylish"],
       "runOptions": {
         "runOn": "folderOpen"
       }
     },
     {
       "label": "ESLint: Fix All Auto-fixable Issues",
-      "type": "shell", 
+      "type": "shell",
       "command": "npm",
       "args": ["run", "lint", "--", "--fix"],
       "group": {
@@ -42,9 +40,7 @@
         "showReuseMessage": true,
         "clear": false
       },
-      "problemMatcher": [
-        "$eslint-stylish"
-      ]
+      "problemMatcher": ["$eslint-stylish"]
     },
     {
       "label": "Dev Server",

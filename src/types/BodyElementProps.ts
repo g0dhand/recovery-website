@@ -1,5 +1,5 @@
-import type { TextSize, TextWeight, BodyElement } from '../utils/textStyles';
 import type { SemanticColor, ColorVariant } from '../utils/colorBuilder';
+import type { TextSize, TextWeight, BodyElement } from '../utils/textStyles';
 
 export type BodyElementProps = {
   size?: TextSize;

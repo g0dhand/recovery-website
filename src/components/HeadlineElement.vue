@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { HeadlineElementProps } from '../types/HeadlineElementProps';
-import { TextStyleBuilder } from '../utils/textStyles';
 import { ColorBuilder } from '../utils/colorBuilder';
+import { TextStyleBuilder } from '../utils/textStyles';
 
 const props = defineProps<HeadlineElementProps>();
 

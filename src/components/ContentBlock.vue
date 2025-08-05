@@ -47,7 +47,7 @@ const {
   getFadeInUpClasses,
   getSlideInLeftClasses,
   getSlideInRightClasses,
-  getScaleInClasses,
+  getScaleInClasses: _getScaleInClasses,
 } = useScrollAnimation();
 
 // Accessibility attributes

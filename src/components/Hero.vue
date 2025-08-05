@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useHeroAnimation } from '../composables/useHeroAnimation';
-
 import type { ButtonVariant } from '../types/CallToActionElementProps';
 import type { HeroElementProps } from '../types/HeroElementProps';
 import { HeroAccessibilityBuilder } from '../utils/heroAccessibility';

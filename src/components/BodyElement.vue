@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { BodyElementProps } from '../types/BodyElementProps';
-import { TextStyleBuilder } from '../utils/textStyles';
 import { ColorBuilder } from '../utils/colorBuilder';
+import { TextStyleBuilder } from '../utils/textStyles';
 
 const props = defineProps<BodyElementProps>();
 
