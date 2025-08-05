@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useContentBlock } from '../composables/useContentBlock';
+import { useContentBlockAnimation } from '../composables/useContentBlockAnimation';
 import type { ButtonVariant } from '../types/CallToActionElementProps';
 import type { ContentBlockProps } from '../types/ContentBlockProps';
 import { ContentBlockAccessibilityBuilder } from '../utils/contentBlockAccessibility';
@@ -40,6 +41,16 @@ const {
   hasCtas,
 } = useContentBlock(props);
 
+// Use animation composable
+const {
+  sectionClasses,
+  headlineClasses,
+  subheadlineClasses,
+  copyClasses,
+  ctaClasses,
+  imageClasses: animationImageClasses,
+} = useContentBlockAnimation();
+
 // Accessibility attributes
 const sectionAttrs = ContentBlockAccessibilityBuilder.getSectionAttributes();
 const headlineAttrs = ContentBlockAccessibilityBuilder.getHeadlineAttributes();
@@ -51,7 +62,7 @@ const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
 <template>
   <section
     :id="props.id"
-    :class="containerClasses"
+    :class="[...containerClasses, ...sectionClasses]"
     :role="sectionAttrs.role"
     :aria-labelledby="sectionAttrs['aria-labelledby']"
   >
@@ -67,6 +78,7 @@ const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
           :color="props.headlineColor"
           :color-variant="props.headlineColorVariant"
           :as="props.headlineAs"
+          :class="headlineClasses"
         />
 
         <!-- Sub-headline (optional) -->
@@ -78,6 +90,7 @@ const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
           :color="props.subHeadlineColor"
           :color-variant="props.subHeadlineColorVariant"
           as="h3"
+          :class="subheadlineClasses"
         />
 
         <!-- Body Copy -->
@@ -88,12 +101,13 @@ const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
           :color="props.copyColor"
           :color-variant="props.copyColorVariant"
           as="p"
+          :class="copyClasses"
         />
 
         <!-- CTAs (optional) -->
         <nav
           v-if="hasCtas"
-          :class="ctaNavClasses"
+          :class="[...ctaNavClasses, ...ctaClasses]"
           :role="navigationAttrs.role"
           :aria-label="navigationAttrs['aria-label']"
         >
@@ -108,7 +122,7 @@ const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
       </div>
 
       <!-- Image Section (optional) -->
-      <div v-if="hasImage" :class="imageClasses">
+      <div v-if="hasImage" :class="[...imageClasses, ...animationImageClasses]">
         <div :class="imageInnerClasses">
           <img
             :src="props.image!.src"

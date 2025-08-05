@@ -9,7 +9,9 @@
     "astro": "astro",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "normalize-line-endings": "prettier --write . --end-of-line lf"
   },
   "dependencies": {
     "@astrojs/vue": "^5.1.0",

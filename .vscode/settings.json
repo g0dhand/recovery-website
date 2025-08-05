@@ -58,5 +58,11 @@
 
   // Prettier settings
   "prettier.requireConfig": true,
-  "prettier.useEditorConfig": false
+  "prettier.useEditorConfig": false,
+  "prettier.endOfLine": "lf",
+
+  // File settings for consistent line endings
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true
 }
