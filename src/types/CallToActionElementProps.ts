@@ -3,6 +3,7 @@ export const BUTTON_VARIANTS = {
   secondary: 'secondary',
   ghost: 'ghost',
   outline: 'outline',
+  quiz: 'quiz',
 } as const;
 
 export type ButtonVariant = keyof typeof BUTTON_VARIANTS;
@@ -13,4 +14,5 @@ export type CallToActionElementProps = {
   color?: string;
   variant?: ButtonVariant;
   isDarkTheme?: boolean;
+  isSelected?: boolean;
 };

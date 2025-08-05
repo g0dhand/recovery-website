@@ -61,12 +61,19 @@ export class ButtonStyleBuilder {
         'hover:bg-white hover:text-teal-600 hover:border-white hover:shadow-md hover:-translate-y-0.5',
       darkActive: 'active:translate-y-0 active:shadow-sm',
     },
+    quiz: {
+      base: 'bg-gray-100 border border-gray-300 text-gray-700 hover:bg-gray-200',
+      hover: 'hover:border-gray-400 hover:shadow-sm',
+      active: 'active:translate-y-0 active:shadow-sm',
+      focus: '',
+    },
   };
 
   static buildClasses(
     variant: ButtonVariant = 'primary',
     customColor?: string,
-    isDarkTheme = false
+    isDarkTheme = false,
+    isSelected = false
   ): string[] {
     const config = this.variantConfigs[variant];
 
@@ -89,6 +96,13 @@ export class ButtonStyleBuilder {
     // Add shimmer effect for primary buttons
     if (variant === 'primary') {
       classes.push(this.shimmerClasses);
+    }
+
+    // Add selected state for quiz variant
+    if (variant === 'quiz' && isSelected) {
+      classes.push(
+        'bg-teal-600 text-white border-teal-600 shadow-md transform scale-105'
+      );
     }
 
     if (customColor) {

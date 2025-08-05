@@ -6,7 +6,12 @@ import { ButtonStyleBuilder } from '../utils/buttonStyles';
 const props = defineProps<CallToActionElementProps>();
 
 const buttonClasses = computed(() =>
-  ButtonStyleBuilder.buildClasses(props.variant, props.color, props.isDarkTheme)
+  ButtonStyleBuilder.buildClasses(
+    props.variant,
+    props.color,
+    props.isDarkTheme,
+    props.isSelected
+  )
 );
 </script>
 

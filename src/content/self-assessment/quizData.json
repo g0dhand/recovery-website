@@ -1,0 +1,66 @@
+{
+  "title": "Twelve questions only you can answer",
+  "description": "Only you can decide whether you want to give A.A. a try — whether you think it can help you. Below are some questions we tried to answer honestly. See how you do. There is no disgrace in facing up to the fact that you have a problem.",
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "question": "Have you ever decided to stop drinking for a week or so, but only lasted for a couple of days?"
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "question": "Do you wish people would mind their own business about your drinking-- stop telling you what to do?"
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "question": "Have you ever switched from one kind of drink to another in the hope that this would keep you from getting drunk?"
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "question": "Have you had to have an eye-opener upon awakening during the past year?"
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "question": "Do you envy people who can drink without getting into trouble?"
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "question": "Have you had problems connected with drinking during the past year?"
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "question": "Has your drinking caused trouble at home?"
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "question": "Do you ever try to get \"extra\" drinks at a party because you do not get enough?"
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "question": "Do you tell yourself you can stop drinking any time you want to, even though you keep getting drunk when you don't mean to?"
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "question": "Have you missed days of work or school because of drinking?"
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "question": "Do you have \"blackouts\"?"
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "question": "Have you ever felt that your life would be better if you did not drink?"
+    }
+  ]
+}
