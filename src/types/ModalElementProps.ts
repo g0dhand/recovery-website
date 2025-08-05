@@ -11,4 +11,5 @@ export interface ModalElementProps {
   titleId?: string;
   descriptionId?: string;
   showCloseButton?: boolean;
+  disableTransition?: boolean;
 }

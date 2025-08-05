@@ -4,6 +4,7 @@ export const BUTTON_VARIANTS = {
   ghost: 'ghost',
   outline: 'outline',
   quiz: 'quiz',
+  filter: 'filter',
 } as const;
 
 export type ButtonVariant = keyof typeof BUTTON_VARIANTS;
@@ -16,4 +17,8 @@ export type CallToActionElementProps = {
   isDarkTheme?: boolean;
   isSelected?: boolean;
   textLink?: boolean;
+  // Filter button specific props
+  id?: string;
+  icon?: string;
+  onClick?: (id?: string) => void;
 };

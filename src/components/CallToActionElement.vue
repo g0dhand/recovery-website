@@ -1,9 +1,15 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { ButtonStyleBuilder } from '../utils/buttonStyles';
+import Icon from './Icon.vue';
 import type { CallToActionElementProps } from '../types/CallToActionElementProps';
 
 const props = defineProps<CallToActionElementProps>();
+
+// Emits for button functionality
+const emit = defineEmits<{
+  click: [id?: string];
+}>();
 
 const buttonClasses = computed(() =>
   ButtonStyleBuilder.buildClasses(
@@ -19,10 +25,36 @@ const linkClasses = computed(() => {
     ? 'underline hover:no-underline font-semibold'
     : buttonClasses.value;
 });
+
+// Determine if we should render as button or link
+const isButton = computed(() => !props.href && props.onClick);
+
+// Handle click events
+const handleClick = () => {
+  if (props.onClick) {
+    props.onClick(props.id);
+  }
+  emit('click', props.id);
+};
 </script>
 
 <template>
-  <a :href="props.href ?? '#'" :class="linkClasses">
+  <!-- Render as button when no href and has onClick -->
+  <button
+    v-if="isButton"
+    type="button"
+    :class="buttonClasses"
+    @click="handleClick"
+  >
+    <span v-if="props.icon" class="flex items-center space-x-2">
+      <Icon :name="props.icon" class="h-4 w-4" />
+      <span>{{ props.copy }}</span>
+    </span>
+    <span v-else>{{ props.copy }}</span>
+  </button>
+
+  <!-- Render as link when href is provided -->
+  <a v-else :href="props.href ?? '#'" :class="linkClasses">
     {{ props.copy }}
   </a>
 </template>

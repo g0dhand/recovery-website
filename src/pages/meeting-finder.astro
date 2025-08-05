@@ -4,7 +4,34 @@ import Layout from "../layouts/Layout.astro";
 import type { HeroElementProps } from "../types/HeroElementProps";
 import meetingFinderHeroCopy from "../content/meeting-finder/meetingFinderHeroCopy.json";
 ---
+<script>
+  // Import Vue and components after the page loads
+  import { createApp } from 'vue';
+  import MeetingFinderApp from '../components/MeetingFinderApp.vue';
+
+  // Mount the Vue app when the page loads
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.getElementById('meeting-finder-app');
+  
+    if (container) {
+      const app = createApp(MeetingFinderApp);
+      app.mount('#meeting-finder-app');
+    }
+  });
+</script>
 
 <Layout>
   <Hero client:load {...(meetingFinderHeroCopy as HeroElementProps)} />
+  
+  <!-- Meeting Finder Interface -->
+  <section class="py-12 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="max-w-7xl mx-auto">
+        <!-- Meeting Finder App Container -->
+        <div id="meeting-finder-app">
+          <!-- Vue components will be mounted here -->
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>

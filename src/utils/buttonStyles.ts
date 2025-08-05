@@ -67,6 +67,12 @@ export class ButtonStyleBuilder {
       active: 'active:translate-y-0 active:shadow-sm',
       focus: '',
     },
+    filter: {
+      base: 'px-4 py-2 text-sm font-medium rounded-full border transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500',
+      hover: 'hover:shadow-md',
+      active: 'active:scale-100',
+      focus: '',
+    },
   };
 
   static buildClasses(
@@ -76,6 +82,53 @@ export class ButtonStyleBuilder {
     isSelected = false
   ): string[] {
     const config = this.variantConfigs[variant];
+
+    // Special handling for filter variant
+    if (variant === 'filter') {
+      const baseClasses = [
+        'inline-flex',
+        'items-center',
+        'px-4',
+        'py-2',
+        'border',
+        'text-sm',
+        'font-medium',
+        'rounded-full',
+        'transition-all',
+        'duration-300',
+        'focus:outline-none',
+        'focus:ring-2',
+        'focus:ring-offset-2',
+        'focus:ring-teal-500',
+        'transform',
+        'hover:scale-105',
+      ];
+
+      if (isSelected) {
+        return [
+          ...baseClasses,
+          'bg-gradient-to-r',
+          'from-teal-600',
+          'to-blue-600',
+          'border-teal-600',
+          'text-white',
+          'hover:from-teal-700',
+          'hover:to-blue-700',
+          'shadow-lg',
+        ];
+      }
+
+      return [
+        ...baseClasses,
+        'bg-white/80',
+        'backdrop-blur-sm',
+        'border-teal-200',
+        'text-teal-700',
+        'hover:bg-teal-50',
+        'hover:border-teal-300',
+        'hover:shadow-md',
+      ];
+    }
 
     const baseClass =
       isDarkTheme && config.darkBase ? config.darkBase : config.base;
