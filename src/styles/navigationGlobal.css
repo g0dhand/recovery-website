@@ -1,0 +1,28 @@
+/* Global Navigation CSS Custom Properties */
+
+:root {
+  --nav-height: 4rem;
+  --nav-container-max-width: 1200px;
+  --nav-container-padding: 1rem;
+  --nav-z-index: 900;
+  --nav-mobile-breakpoint: 768px;
+}
+
+/* Global navigation utilities that can be used across components */
+.nav-utils-hidden {
+  display: none;
+}
+
+.nav-utils-visible {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .nav-utils-mobile-hidden {
+    display: none;
+  }
+
+  .nav-utils-mobile-visible {
+    display: block;
+  }
+}

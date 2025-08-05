@@ -73,7 +73,7 @@ const navigationClasses = HeroStyleBuilder.getNavigationClasses();
         weight="normal"
         :color="props.image ? 'white' : 'secondary'"
         :color-variant="props.image ? 'normal' : 'normal'"
-        :copy="props.subheadline"
+        :copy="props.subheadline ?? ''"
       />
     </div>
 

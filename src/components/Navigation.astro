@@ -1,0 +1,16 @@
+---
+// Navigation component for the main site navigation
+import NavigationContainer from './NavigationContainer.vue';
+import { navigationItems, brandConfig, navigationConfig } from '../data/navigationData';
+
+// Get current path
+const currentPath = Astro.url.pathname;
+---
+
+<NavigationContainer 
+  client:load
+  items={navigationItems}
+  brandConfig={brandConfig}
+  currentPath={currentPath}
+  config={navigationConfig}
+/>

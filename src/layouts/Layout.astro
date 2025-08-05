@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import BannerElement from '../components/BannerElement.vue';
+import Navigation from '../components/Navigation.astro';
 import bannerCopy from '../content/bannerCopy.json';
 ---
 
@@ -28,11 +29,14 @@ import bannerCopy from '../content/bannerCopy.json';
     />
   </head>
   <body>
-    <div class="sticky-banner">
-      <BannerElement
-        client:load
-        {...(bannerCopy as import('../types/BannerElementProps').BannerElementProps)}
-      />
+    <div class="banner-nav-container">
+      <div class="banner-section">
+        <BannerElement
+          client:load
+          {...(bannerCopy as import('../types/BannerElementProps').BannerElementProps)}
+        />
+      </div>
+      <Navigation />
     </div>
     <slot />
     <script is:inline>
@@ -97,9 +101,16 @@ import bannerCopy from '../content/bannerCopy.json';
     height: 100%;
   }
 
-  .sticky-banner {
+    .banner-nav-container {
     position: sticky;
     top: 0;
     z-index: 1000;
+    margin: 0;
+    padding: 0;
+  }
+
+  .banner-section {
+    margin: 0;
+    padding: 0;
   }
 </style>
