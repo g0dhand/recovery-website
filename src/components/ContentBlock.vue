@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { useContentBlock } from '../composables/useContentBlock';
 import type { ButtonVariant } from '../types/CallToActionElementProps';
 import type { ContentBlockProps } from '../types/ContentBlockProps';
-import { ContentBlockStyleBuilder } from '../utils/contentBlockStyles';
+import { ContentBlockAccessibilityBuilder } from '../utils/contentBlockAccessibility';
 import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
@@ -27,27 +27,40 @@ const props = withDefaults(defineProps<ContentBlockProps>(), {
   layout: 'image-left',
 });
 
-// Create style builder instance
-const styleBuilder = new ContentBlockStyleBuilder(props);
+// Use composable for component logic
+const {
+  containerClasses,
+  innerContainerClasses,
+  contentClasses,
+  imageClasses,
+  imageInnerClasses,
+  ctaNavClasses,
+  hasSubHeadline,
+  hasImage,
+  hasCtas,
+} = useContentBlock(props);
 
-// Computed classes using the style builder
-const containerClasses = computed(() => styleBuilder.buildContainerClasses());
-const innerContainerClasses = computed(() =>
-  styleBuilder.buildInnerContainerClasses()
-);
-const contentClasses = computed(() => styleBuilder.buildContentClasses());
-const imageClasses = computed(() => styleBuilder.buildImageClasses());
-const imageInnerClasses = computed(() => styleBuilder.buildImageInnerClasses());
-const ctaNavClasses = computed(() => styleBuilder.buildCtaNavClasses());
+// Accessibility attributes
+const sectionAttrs = ContentBlockAccessibilityBuilder.getSectionAttributes();
+const headlineAttrs = ContentBlockAccessibilityBuilder.getHeadlineAttributes();
+const navigationAttrs =
+  ContentBlockAccessibilityBuilder.getNavigationAttributes();
+const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
 </script>
 
 <template>
-  <section :id="props.id" :class="containerClasses">
+  <section
+    :id="props.id"
+    :class="containerClasses"
+    :role="sectionAttrs.role"
+    :aria-labelledby="sectionAttrs['aria-labelledby']"
+  >
     <div :class="innerContainerClasses">
       <!-- Content Section -->
       <div :class="contentClasses">
         <!-- Headline -->
         <HeadlineElement
+          :id="headlineAttrs.id"
           :copy="props.headline"
           :size="props.headlineSize"
           :weight="props.headlineWeight"
@@ -58,8 +71,8 @@ const ctaNavClasses = computed(() => styleBuilder.buildCtaNavClasses());
 
         <!-- Sub-headline (optional) -->
         <HeadlineElement
-          v-if="props.subHeadline"
-          :copy="props.subHeadline"
+          v-if="hasSubHeadline"
+          :copy="props.subHeadline!"
           :size="props.subHeadlineSize"
           :weight="props.subHeadlineWeight"
           :color="props.subHeadlineColor"
@@ -78,7 +91,12 @@ const ctaNavClasses = computed(() => styleBuilder.buildCtaNavClasses());
         />
 
         <!-- CTAs (optional) -->
-        <nav v-if="props.ctas && props.ctas.length > 0" :class="ctaNavClasses">
+        <nav
+          v-if="hasCtas"
+          :class="ctaNavClasses"
+          :role="navigationAttrs.role"
+          :aria-label="navigationAttrs['aria-label']"
+        >
           <CallToActionElement
             v-for="(cta, index) in props.ctas"
             :key="`cta-${index}`"
@@ -90,13 +108,15 @@ const ctaNavClasses = computed(() => styleBuilder.buildCtaNavClasses());
       </div>
 
       <!-- Image Section (optional) -->
-      <div v-if="props.image" :class="imageClasses">
+      <div v-if="hasImage" :class="imageClasses">
         <div :class="imageInnerClasses">
           <img
-            :src="props.image.src"
-            :alt="props.image.alt"
-            :width="props.image.width"
-            :height="props.image.height"
+            :src="props.image!.src"
+            :alt="props.image!.alt"
+            :width="props.image!.width"
+            :height="props.image!.height"
+            :role="imageAttrs.role"
+            :loading="imageAttrs.loading"
             class="w-full h-auto rounded"
           />
         </div>

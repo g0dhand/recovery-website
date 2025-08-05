@@ -15,9 +15,9 @@
     },
     {
       "copy": "Talk to an Alcoholic",
-      "href": "#learn-more",
+      "href": "tel:1-866-783-7712",
       "variant": "secondary"
     },
-    { "copy": "Find a meeting", "href": "#get-started", "variant": "ghost" }
+    { "copy": "Find a meeting", "href": "/meeting-finder", "variant": "ghost" }
   ]
 }

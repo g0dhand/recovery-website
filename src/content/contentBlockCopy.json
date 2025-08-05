@@ -6,12 +6,12 @@
   "ctas": [
     {
       "copy": "Take the Quiz",
-      "href": "#quiz",
+      "href": "/drinking-problem-quiz",
       "variant": "primary"
     },
     {
       "copy": "Find Resources",
-      "href": "#resources",
+      "href": "/resources",
       "variant": "outline"
     }
   ],
