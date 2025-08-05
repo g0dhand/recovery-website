@@ -1,5 +1,5 @@
 ---
-import Hero from '../components/Hero.vue';
+import HeroResponsive from '../components/HeroResponsive.vue';
 import QuizContainer from '../components/QuizContainer.vue';
 import quizData from '../content/self-assessment/quizData.json';
 import quizHeroCopy from '../content/self-assessment/quizHeroCopy.json';
@@ -9,6 +9,6 @@ import type { QuizContainerProps } from '../types/QuizContainerProps';
 ---
 
 <Layout>
-  <Hero client:load {...(quizHeroCopy as HeroElementProps)} />
+  <HeroResponsive client:load {...(quizHeroCopy as HeroElementProps)} />
   <QuizContainer client:load {...(quizData as QuizContainerProps)} />
 </Layout>

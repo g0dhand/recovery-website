@@ -1,5 +1,5 @@
 ---
-import Hero from "../components/Hero.vue";
+import HeroResponsive from "../components/HeroResponsive.vue";
 import Layout from "../layouts/Layout.astro";
 import type { HeroElementProps } from "../types/HeroElementProps";
 import meetingFinderHeroCopy from "../content/meeting-finder/meetingFinderHeroCopy.json";
@@ -21,7 +21,7 @@ import meetingFinderHeroCopy from "../content/meeting-finder/meetingFinderHeroCo
 </script>
 
 <Layout>
-  <Hero client:load {...(meetingFinderHeroCopy as HeroElementProps)} />
+  <HeroResponsive client:load {...(meetingFinderHeroCopy as HeroElementProps)} />
   
   <!-- Meeting Finder Interface -->
   <section class="py-12 bg-gray-50">
