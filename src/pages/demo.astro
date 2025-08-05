@@ -1,5 +1,6 @@
 ---
 import ContentBlockResponsive from '../components/ContentBlockResponsive.vue';
+import HeroResponsive from '../components/HeroResponsive.vue';
 import ProgressBar from '../components/ProgressBar.vue';
 import Layout from '../layouts/Layout.astro';
 
@@ -18,8 +19,67 @@ const pathImage = {
 };
 ---
 
-<Layout title="ContentBlock Demo">
+<Layout title="Component Demo">
   <main>
+    <!-- Hero Component Demo Section -->
+    <section class="mb-16">
+      <div class="text-center py-8 bg-gray-100">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">Component Demo</h1>
+        <p class="text-lg text-gray-600">Examples of our Hero and ContentBlock components</p>
+      </div>
+
+      <!-- Example 1: Full Hero -->
+      <HeroResponsive
+        client:load
+        headline="Welcome to Recovery"
+        subheadline="Your journey to healing starts here"
+        ctas={[
+          { copy: "Get Started", href: "/self-assessment", variant: "primary" },
+          { copy: "Find Meetings", href: "/meeting-finder", variant: "outline" }
+        ]}
+        variant="full"
+        backgroundColor="bg-blue-50"
+      />
+
+      <!-- Example 2: Compact Hero -->
+      <HeroResponsive
+        client:load
+        headline="Find Your Meeting"
+        subheadline="Connect with local support groups"
+        variant="compact"
+        backgroundColor="bg-green-50"
+      />
+
+      <!-- Example 3: Hero with Image -->
+      <HeroResponsive
+        client:load
+        headline="Recovery Stories"
+        subheadline="Real people, real hope"
+        image={{
+          src: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1200&h=800&fit=crop&crop=center&auto=format&q=80",
+          alt: "Group of people sitting in a circle sharing stories",
+          width: 1200,
+          height: 800
+        }}
+        variant="full"
+        backgroundColor="bg-stone-200"
+      />
+
+      <!-- Example 4: Simple Hero (no CTA, no image) -->
+      <HeroResponsive
+        client:load
+        headline="Simple and Clean"
+        subheadline="Sometimes less is more"
+        variant="compact"
+        backgroundColor="bg-gray-50"
+      />
+    </section>
+
+    <!-- ContentBlock Demo Section -->
+    <section class="mb-16">
+      <div class="text-center py-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">ContentBlock Components</h2>
+      </div>
     <!-- Example 1: ContentBlock with image on left -->
     <ContentBlockResponsive
       client:load
