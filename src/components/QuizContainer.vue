@@ -1,85 +1,102 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import type {
-  QuizAnswer,
-  QuizContainerProps,
-} from '../types/QuizContainerProps';
+import { useQuizContainer } from '../composables/useQuizContainer';
+import quizContainerCopy from '../content/quizContainerCopy.json';
+import type { QuizContainerProps } from '../types/QuizContainerProps';
+import { QuizContainerAccessibilityBuilder } from '../utils/quizContainerAccessibility';
+import { QuizContainerStyleBuilder } from '../utils/quizContainerStyles';
 import CallToActionElement from './CallToActionElement.vue';
 import QuizElement from './QuizElement.vue';
 
 const props = defineProps<QuizContainerProps>();
 
-const answers = ref<QuizAnswer[]>([]);
-const isModalVisible = ref(false);
+const {
+  answers,
+  isModalVisible,
+  closeModal,
+  handleAnswer,
+  progress,
+  isComplete,
+  yesCount,
+  showWarningMessage,
+  showNormalMessage,
+  checkForWarning,
+} = useQuizContainer(props);
 
-const closeModal = () => {
-  isModalVisible.value = false;
-};
+// Style classes
+const containerClasses = QuizContainerStyleBuilder.getContainerClasses();
+const progressBarContainerClasses =
+  QuizContainerStyleBuilder.getProgressBarContainerClasses();
+const progressBarBackgroundClasses =
+  QuizContainerStyleBuilder.getProgressBarBackgroundClasses();
+const progressBarFillClasses =
+  QuizContainerStyleBuilder.getProgressBarFillClasses();
+const progressBarTextClasses =
+  QuizContainerStyleBuilder.getProgressBarTextClasses();
+const questionsContainerClasses =
+  QuizContainerStyleBuilder.getQuestionsContainerClasses();
+const normalCompletionMessageClasses =
+  QuizContainerStyleBuilder.getNormalCompletionMessageClasses();
+const modalBackdropClasses =
+  QuizContainerStyleBuilder.getModalBackdropClasses();
+const modalContentClasses = QuizContainerStyleBuilder.getModalContentClasses();
+const modalCloseButtonClasses =
+  QuizContainerStyleBuilder.getModalCloseButtonClasses();
+const modalBodyClasses = QuizContainerStyleBuilder.getModalBodyClasses();
+const warningCompletionMessageClasses =
+  QuizContainerStyleBuilder.getWarningCompletionMessageClasses();
+const headerClasses = QuizContainerStyleBuilder.getHeaderClasses();
+const headerTitleClasses = QuizContainerStyleBuilder.getHeaderTitleClasses();
+const headerDescriptionClasses =
+  QuizContainerStyleBuilder.getHeaderDescriptionClasses();
+const progressContainerClasses =
+  QuizContainerStyleBuilder.getProgressContainerClasses();
+const progressRowClasses = QuizContainerStyleBuilder.getProgressRowClasses();
+const warningTitleClasses = QuizContainerStyleBuilder.getWarningTitleClasses();
+const warningStepTitleClasses =
+  QuizContainerStyleBuilder.getWarningStepTitleClasses();
+const warningStepDescriptionClasses =
+  QuizContainerStyleBuilder.getWarningStepDescriptionClasses();
+const warningStepsContainerClasses =
+  QuizContainerStyleBuilder.getWarningStepsContainerClasses();
+const normalCompletionTextClasses =
+  QuizContainerStyleBuilder.getNormalCompletionTextClasses();
 
-const handleAnswer = (questionId: string, answer: boolean) => {
-  // Update or add the answer
-  const existingIndex = answers.value.findIndex(
-    (a) => a.questionId === questionId
-  );
+// Accessibility attributes
+const modalBackdropAttributes =
+  QuizContainerAccessibilityBuilder.getModalBackdropAttributes();
+const modalContentAttributes =
+  QuizContainerAccessibilityBuilder.getModalContentAttributes();
+const modalCloseButtonAttributes =
+  QuizContainerAccessibilityBuilder.getModalCloseButtonAttributes();
+const progressBarAttributes =
+  QuizContainerAccessibilityBuilder.getProgressBarAttributes(progress.value);
+const completionMessageAttributes =
+  QuizContainerAccessibilityBuilder.getCompletionMessageAttributes();
+const modalTitleId = QuizContainerAccessibilityBuilder.getModalTitleId();
+const modalDescriptionId =
+  QuizContainerAccessibilityBuilder.getModalDescriptionId();
 
-  if (existingIndex >= 0) {
-    answers.value[existingIndex].answer = answer;
-  } else {
-    answers.value.push({ questionId, answer });
-  }
-
-  // Check if all questions are answered
-  if (answers.value.length === props.questions.length) {
-    if (props.onComplete) {
-      props.onComplete(answers.value);
-    }
-    // Check for warning modal
-    checkForWarning();
-  }
-};
-
-const progress = computed(() => {
-  return Math.round((answers.value.length / props.questions.length) * 100);
-});
-
-const isComplete = computed(() => {
-  return answers.value.length === props.questions.length;
-});
-
-const yesCount = computed(() => {
-  return answers.value.filter((answer) => answer.answer === true).length;
-});
-
-const showWarningMessage = computed(() => {
-  return isComplete.value && yesCount.value >= 4;
-});
-
-const showNormalMessage = computed(() => {
-  return isComplete.value && yesCount.value < 4;
-});
-
-// Show modal when warning message should appear
-const checkForWarning = () => {
-  if (showWarningMessage.value) {
-    isModalVisible.value = true;
-  }
-};
+// Content
+const { warningMessage, normalMessage, progressLabels } = quizContainerCopy;
 </script>
 
 <template>
-  <div class="quiz-container max-w-5xl mx-auto">
+  <div :class="containerClasses">
     <!-- Sticky Progress Bar -->
-    <div
-      class="sticky top-0 z-10 bg-white shadow-sm border-b border-gray-200 py-4 mb-8"
-    >
-      <div class="max-w-5xl mx-auto px-4">
-        <div class="flex justify-between items-center mb-2">
-          <span class="text-sm font-medium text-gray-700">Progress</span>
-          <span class="text-sm font-medium text-gray-700">{{ progress }}%</span>
+    <div :class="progressBarContainerClasses">
+      <div :class="progressContainerClasses">
+        <div :class="progressRowClasses">
+          <span :class="progressBarTextClasses">{{
+            progressLabels.progress
+          }}</span>
+          <span :class="progressBarTextClasses">{{ progress }}%</span>
         </div>
-        <div class="w-full bg-gray-200 rounded-full h-3">
+        <div
+          :class="progressBarBackgroundClasses"
+          v-bind="progressBarAttributes"
+        >
           <div
-            class="bg-gradient-to-r from-teal-500 to-blue-500 h-3 rounded-full transition-all duration-500 ease-out shadow-sm"
+            :class="progressBarFillClasses"
             :style="{ width: `${progress}%` }"
           ></div>
         </div>
@@ -87,17 +104,17 @@ const checkForWarning = () => {
     </div>
 
     <!-- Quiz Header -->
-    <div v-if="title || description" class="mb-8 text-center px-4">
-      <h2 v-if="title" class="text-2xl font-bold text-gray-900 mb-2">
+    <div v-if="title || description" :class="headerClasses">
+      <h2 v-if="title" :class="headerTitleClasses">
         {{ title }}
       </h2>
-      <p v-if="description" class="text-gray-600">
+      <p v-if="description" :class="headerDescriptionClasses">
         {{ description }}
       </p>
     </div>
 
     <!-- Quiz Questions -->
-    <div class="space-y-6 px-4">
+    <div :class="questionsContainerClasses">
       <QuizElement
         v-for="question in questions"
         :key="question.id"
@@ -109,26 +126,30 @@ const checkForWarning = () => {
     <!-- Normal Completion Message (<4 Yes answers) -->
     <div
       v-if="showNormalMessage"
-      class="mt-8 mx-4 p-4 bg-green-50 border border-green-200 rounded-lg text-center"
+      :class="normalCompletionMessageClasses"
+      v-bind="completionMessageAttributes"
     >
-      <p class="text-green-800 font-medium"></p>
+      <p :class="normalCompletionTextClasses">{{ normalMessage.text }}</p>
     </div>
 
     <!-- Warning Modal (4+ Yes answers) -->
     <Transition name="modal">
       <div
         v-if="isModalVisible"
-        class="fixed inset-0 z-50 bg-gray-900/50 flex items-center justify-center p-4"
+        :class="modalBackdropClasses"
+        v-bind="modalBackdropAttributes"
         @click="closeModal"
       >
         <!-- Modal Content -->
         <div
-          class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+          :class="modalContentClasses"
+          v-bind="modalContentAttributes"
           @click.stop
         >
           <!-- Close Button -->
           <button
-            class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 rounded-full p-2"
+            :class="modalCloseButtonClasses"
+            v-bind="modalCloseButtonAttributes"
             @click="closeModal"
           >
             <svg
@@ -147,43 +168,27 @@ const checkForWarning = () => {
           </button>
 
           <!-- Modal Body -->
-          <div
-            class="p-6 pr-16 bg-gradient-to-r from-red-50 to-yellow-50 border-l-4 border-red-400 rounded-lg"
-          >
-            <h3 class="text-xl font-bold text-red-800 mb-4">
-              Did you answer YES four or more times?
+          <div :class="warningCompletionMessageClasses">
+            <h3 :id="modalTitleId" :class="warningTitleClasses">
+              {{ warningMessage.title }}
             </h3>
-            <div class="text-gray-800 space-y-4 text-left">
-              <p>
-                If so, you are probably in trouble with alcohol. Why do we say
-                this? Because thousands of people in A.A. have said so for many
-                years. They found out the truth about themselves, the hard way.
+            <div :id="modalDescriptionId" :class="modalBodyClasses">
+              <p
+                v-for="(paragraph, index) in warningMessage.content"
+                :key="index"
+              >
+                {{ paragraph }}
               </p>
-              <p>
-                But again, only you can decide whether you think A.A. is for
-                you. Try to keep an open mind on the subject. If the answer is
-                YES, we will be glad to show you how we stopped drinking
-                ourselves. Just call.
-              </p>
-              <p>
-                A.A. does not promise to solve your life's problems. But we can
-                show you how we are learning to live without drinking "one day
-                at a time." We stay away from that "first drink." If there is no
-                first one, there cannot be a tenth one. And when we got rid of
-                alcohol, we found that life became much more manageable.
-              </p>
-              <div class="mt-6">
-                <h4 class="font-semibold text-gray-900 mb-3">
-                  Take the next step
+              <div :class="warningStepsContainerClasses">
+                <h4 :class="warningStepTitleClasses">
+                  {{ warningMessage.nextSteps.title }}
                 </h4>
-                <p class="mb-4">
-                  You can call a local A.A. office to ask more questions or talk
-                  to an A.A. member. You can attend meetings in person or
-                  online.
+                <p :class="warningStepDescriptionClasses">
+                  {{ warningMessage.nextSteps.description }}
                 </p>
                 <CallToActionElement
-                  copy="Find Meetings"
-                  href="/meetings"
+                  :copy="warningMessage.nextSteps.cta.copy"
+                  :href="warningMessage.nextSteps.cta.href"
                   variant="primary"
                 />
               </div>
@@ -196,11 +201,6 @@ const checkForWarning = () => {
 </template>
 
 <style scoped>
-/* Remove default padding since we now handle it in the template */
-.quiz-container {
-  padding: 0;
-}
-
 /* Modal transition styles */
 .modal-enter-active,
 .modal-leave-active {
