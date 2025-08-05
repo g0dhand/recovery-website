@@ -7,14 +7,14 @@ import meetingFinderHeroCopy from "../content/meeting-finder/meetingFinderHeroCo
 <script>
   // Import Vue and components after the page loads
   import { createApp } from 'vue';
-  import MeetingFinderApp from '../components/MeetingFinderApp.vue';
+  import MeetingFinderAppResponsive from '../components/MeetingFinderAppResponsive.vue';
 
   // Mount the Vue app when the page loads
   document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('meeting-finder-app');
   
     if (container) {
-      const app = createApp(MeetingFinderApp);
+      const app = createApp(MeetingFinderAppResponsive);
       app.mount('#meeting-finder-app');
     }
   });
