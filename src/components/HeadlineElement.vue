@@ -24,7 +24,11 @@ const elementType = computed(
 </script>
 
 <template>
-  <component :is="elementType" :class="textClasses">
+  <component
+    :is="elementType"
+    :class="textClasses"
+    style="white-space: pre-line"
+  >
     {{ props.copy }}
   </component>
 </template>
