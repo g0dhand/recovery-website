@@ -238,9 +238,16 @@ export const searchMeetings = (
 
   // Filter by accessibility features
   if (filters.wheelchairAccessible) {
-    filteredMeetings = filteredMeetings.filter((meeting) =>
-      meeting.meetingTypes.includes(MeetingType.WHEELCHAIR_ACCESS)
-    );
+    filteredMeetings = filteredMeetings.filter((meeting) => {
+      // Check both meetingTypes for legacy support and venue accessibility notes
+      return (
+        meeting.meetingTypes.includes(MeetingType.WHEELCHAIR_ACCESS) ||
+        (meeting.locationInfo?.venue?.accessibilityNotes &&
+          meeting.locationInfo.venue.accessibilityNotes
+            .toLowerCase()
+            .includes('wheelchair'))
+      );
+    });
   }
 
   if (filters.newcomerFriendly) {
