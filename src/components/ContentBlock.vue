@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useContentBlock } from '../composables/useContentBlock';
-import { useContentBlockAnimation } from '../composables/useContentBlockAnimation';
+import { useScrollAnimation } from '../composables/useScrollAnimation';
 import type { ButtonVariant } from '../types/CallToActionElementProps';
 import type { ContentBlockProps } from '../types/ContentBlockProps';
 import { ContentBlockAccessibilityBuilder } from '../utils/contentBlockAccessibility';
@@ -41,15 +41,14 @@ const {
   hasCtas,
 } = useContentBlock(props);
 
-// Use animation composable
+// Use scroll animation composable
 const {
-  sectionClasses,
-  headlineClasses,
-  subheadlineClasses,
-  copyClasses,
-  ctaClasses,
-  imageClasses: animationImageClasses,
-} = useContentBlockAnimation();
+  elementRef,
+  getFadeInUpClasses,
+  getSlideInLeftClasses,
+  getSlideInRightClasses,
+  getScaleInClasses,
+} = useScrollAnimation();
 
 // Accessibility attributes
 const sectionAttrs = ContentBlockAccessibilityBuilder.getSectionAttributes();
@@ -62,7 +61,8 @@ const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
 <template>
   <section
     :id="props.id"
-    :class="[...containerClasses, ...sectionClasses]"
+    ref="elementRef"
+    :class="[...containerClasses, ...getFadeInUpClasses()]"
     :role="sectionAttrs.role"
     :aria-labelledby="sectionAttrs['aria-labelledby']"
   >
@@ -78,7 +78,7 @@ const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
           :color="props.headlineColor"
           :color-variant="props.headlineColorVariant"
           :as="props.headlineAs"
-          :class="headlineClasses"
+          :class="getSlideInLeftClasses(0.1)"
         />
 
         <!-- Sub-headline (optional) -->
@@ -90,7 +90,7 @@ const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
           :color="props.subHeadlineColor"
           :color-variant="props.subHeadlineColorVariant"
           as="h3"
-          :class="subheadlineClasses"
+          :class="getSlideInLeftClasses(0.2)"
         />
 
         <!-- Body Copy -->
@@ -101,13 +101,13 @@ const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
           :color="props.copyColor"
           :color-variant="props.copyColorVariant"
           as="p"
-          :class="copyClasses"
+          :class="getSlideInLeftClasses(0.3)"
         />
 
         <!-- CTAs (optional) -->
         <nav
           v-if="hasCtas"
-          :class="[...ctaNavClasses, ...ctaClasses]"
+          :class="[...ctaNavClasses, ...getSlideInLeftClasses(0.4)]"
           :role="navigationAttrs.role"
           :aria-label="navigationAttrs['aria-label']"
         >
@@ -122,7 +122,10 @@ const imageAttrs = ContentBlockAccessibilityBuilder.getImageAttributes();
       </div>
 
       <!-- Image Section (optional) -->
-      <div v-if="hasImage" :class="[...imageClasses, ...animationImageClasses]">
+      <div
+        v-if="hasImage"
+        :class="[...imageClasses, ...getSlideInRightClasses(0.2)]"
+      >
         <div :class="imageInnerClasses">
           <img
             :src="props.image!.src"
