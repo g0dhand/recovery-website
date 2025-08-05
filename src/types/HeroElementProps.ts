@@ -11,7 +11,7 @@ export interface HeroImage {
 
 export interface HeroElementProps {
   headline: string;
-  subheadline: string;
+  subheadline?: string;
   image?: HeroImage;
   variant?: HeroVariant;
   backgroundColor?: string;
