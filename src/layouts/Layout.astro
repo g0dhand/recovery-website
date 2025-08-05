@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import BannerElement from '../components/BannerElement.vue';
+import bannerCopy from '../content/bannerCopy.json';
 ---
 
 <!doctype html>
@@ -26,6 +28,12 @@ import '../styles/global.css';
     />
   </head>
   <body>
+    <div class="sticky-banner">
+      <BannerElement
+        client:load
+        {...(bannerCopy as import('../types/BannerElementProps').BannerElementProps)}
+      />
+    </div>
     <slot />
     <script is:inline>
       // Custom smooth scroll function
@@ -87,5 +95,11 @@ import '../styles/global.css';
     margin: 0;
     width: 100%;
     height: 100%;
+  }
+
+  .sticky-banner {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
   }
 </style>

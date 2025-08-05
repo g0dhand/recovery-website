@@ -1,0 +1,11 @@
+{
+  "isActive": true,
+  "text": "Grapevine Book Sale. First Saturday Of  Every Month.",
+  "link": {
+    "text": "More Here",
+    "href": "https://ct-aa.org/wp-content/uploads/2025/03/GV-Book-Sale-Flyer-1.png"
+  },
+  "backgroundColor": "blue",
+  "textColor": "white",
+  "priority": "high"
+}
