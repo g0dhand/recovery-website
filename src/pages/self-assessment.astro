@@ -1,10 +1,13 @@
 ---
+import Hero from '../components/Hero.vue';
+import heroCopy from '../content/self-assessment/heroCopy.json';
 import Layout from '../layouts/Layout.astro';
+import type { HeroElementProps } from '../types/HeroElementProps';
 ---
 
 <Layout>
-  <!-- <Hero client:load {...(heroCopy as HeroElementProps)} />
-  <ContentBlock
+  <Hero client:load {...(heroCopy as HeroElementProps)} />
+  <!-- <ContentBlock
     client:load
     {...(contentBlockCopy as ContentBlockProps)}
   /> -->

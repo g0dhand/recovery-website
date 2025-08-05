@@ -10,6 +10,8 @@ import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
 import HeroImage from './HeroImage.vue';
 
+const props = defineProps<HeroElementProps>();
+
 const {
   containerClasses,
   headlineVisible,
@@ -17,15 +19,13 @@ const {
   ctasVisible,
   backgroundVisible,
   imageVisible,
-} = useHeroAnimation();
+} = useHeroAnimation(props.variant || 'full');
 
 const sectionAttrs = HeroAccessibilityBuilder.getSectionAttributes();
 const headlineAttrs = HeroAccessibilityBuilder.getHeadlineAttributes();
 const subheadlineAttrs = HeroAccessibilityBuilder.getSubheadlineAttributes();
 const navigationAttrs = HeroAccessibilityBuilder.getNavigationAttributes();
 const navigationClasses = HeroStyleBuilder.getNavigationClasses();
-
-defineProps<HeroElementProps>();
 </script>
 
 <template>
@@ -40,11 +40,11 @@ defineProps<HeroElementProps>();
 
     <!-- Optional Hero Background Image -->
     <HeroImage
-      v-if="image"
-      :src="image.src"
-      :alt="image.alt"
-      :width="image.width"
-      :height="image.height"
+      v-if="props.image"
+      :src="props.image.src"
+      :alt="props.image.alt"
+      :width="props.image.width"
+      :height="props.image.height"
       :is-visible="imageVisible"
     />
 
@@ -55,9 +55,9 @@ defineProps<HeroElementProps>();
         as="h1"
         size="5xl"
         weight="bold"
-        :color="image ? 'white' : 'primary'"
-        :color-variant="image ? 'normal' : 'dark'"
-        :copy="headline"
+        :color="props.image ? 'white' : 'primary'"
+        :color-variant="props.image ? 'normal' : 'dark'"
+        :copy="props.headline"
         :role="headlineAttrs.role"
         :aria-level="headlineAttrs.ariaLevel"
       />
@@ -69,9 +69,9 @@ defineProps<HeroElementProps>();
         as="p"
         size="xl"
         weight="normal"
-        :color="image ? 'white' : 'secondary'"
-        :color-variant="image ? 'normal' : 'normal'"
-        :copy="subheadline"
+        :color="props.image ? 'white' : 'secondary'"
+        :color-variant="props.image ? 'normal' : 'normal'"
+        :copy="props.subheadline"
       />
     </div>
 
@@ -81,12 +81,12 @@ defineProps<HeroElementProps>();
       :class="[navigationClasses, HeroStyleBuilder.getCtasClasses(ctasVisible)]"
     >
       <CallToActionElement
-        v-for="(cta, index) in ctas"
+        v-for="(cta, index) in props.ctas"
         :key="`cta-${index}`"
         :href="cta.href"
         :copy="cta.copy"
         :variant="cta.variant as ButtonVariant"
-        :is-dark-theme="!!image"
+        :is-dark-theme="!!props.image"
         :aria-label="
           HeroAccessibilityBuilder.generateCtaAriaLabel(cta.copy, cta.href)
         "

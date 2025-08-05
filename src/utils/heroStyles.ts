@@ -1,6 +1,9 @@
 export interface HeroAnimationConfig {
   container: {
-    base: string;
+    base: {
+      full: string;
+      compact: string;
+    };
     visible: string;
     hidden: string;
   };
@@ -40,7 +43,11 @@ export interface HeroAnimationConfig {
 export class HeroStyleBuilder {
   private static readonly config: HeroAnimationConfig = {
     container: {
-      base: 'flex flex-col items-center justify-center text-center py-20 min-h-screen relative overflow-hidden transition-all ease-out',
+      base: {
+        full: 'flex flex-col items-center justify-center text-center py-20 min-h-screen relative overflow-hidden transition-all ease-out',
+        compact:
+          'flex flex-col items-center justify-center text-center py-8 min-h-[20vh] relative overflow-hidden transition-all ease-out',
+      },
       visible: 'opacity-100',
       hidden: 'opacity-95',
     },
@@ -77,11 +84,14 @@ export class HeroStyleBuilder {
     },
   };
 
-  static getContainerClasses(isVisible: boolean): string[] {
+  static getContainerClasses(
+    isVisible: boolean,
+    variant: 'full' | 'compact' = 'full'
+  ): string[] {
     const { container, timing } = this.config;
 
     return [
-      container.base,
+      container.base[variant],
       timing.duration,
       isVisible ? container.visible : container.hidden,
     ];

@@ -1,5 +1,7 @@
 import type { CallToActionElementProps } from './CallToActionElementProps';
 
+export type HeroVariant = 'full' | 'compact';
+
 export interface HeroImage {
   src: string;
   alt: string;
@@ -11,6 +13,7 @@ export interface HeroElementProps {
   headline: string;
   subheadline: string;
   image?: HeroImage;
+  variant?: HeroVariant;
   ctas: Array<{
     copy: string;
     href: string;

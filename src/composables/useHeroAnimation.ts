@@ -11,7 +11,9 @@ export interface UseHeroAnimationReturn {
   imageVisible: Ref<boolean>;
 }
 
-export function useHeroAnimation(): UseHeroAnimationReturn {
+export function useHeroAnimation(
+  variant: 'full' | 'compact' = 'full'
+): UseHeroAnimationReturn {
   const isVisible = ref(false);
   const headlineVisible = ref(false);
   const subheadlineVisible = ref(false);
@@ -20,7 +22,7 @@ export function useHeroAnimation(): UseHeroAnimationReturn {
   const imageVisible = ref(false);
 
   const containerClasses = ref(
-    HeroStyleBuilder.getContainerClasses(isVisible.value)
+    HeroStyleBuilder.getContainerClasses(isVisible.value, variant)
   );
 
   onMounted(() => {
@@ -52,7 +54,10 @@ export function useHeroAnimation(): UseHeroAnimationReturn {
     // Overall visibility for container
     setTimeout(() => {
       isVisible.value = true;
-      containerClasses.value = HeroStyleBuilder.getContainerClasses(true);
+      containerClasses.value = HeroStyleBuilder.getContainerClasses(
+        true,
+        variant
+      );
     }, 200);
   });
 
