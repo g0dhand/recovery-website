@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import type { ButtonVariant } from '../types/CallToActionElementProps';
 import type { ContentBlockProps } from '../types/ContentBlockProps';
+import { ContentBlockStyleBuilder } from '../utils/contentBlockStyles';
 import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
@@ -26,60 +27,22 @@ const props = withDefaults(defineProps<ContentBlockProps>(), {
   layout: 'image-left',
 });
 
-const containerClasses = computed(() => {
-  const baseClasses = ['py-16', 'px-4', 'max-w-7xl', 'mx-auto'];
+// Create style builder instance
+const styleBuilder = new ContentBlockStyleBuilder(props);
 
-  if (props.className) {
-    baseClasses.push(props.className);
-  }
-
-  return baseClasses;
-});
-
-const innerContainerClasses = computed(() => {
-  const baseClasses = ['flex', 'gap-8', 'items-center'];
-
-  if (props.image) {
-    baseClasses.push('flex-row');
-    if (props.layout === 'image-right') {
-      baseClasses.push('flex-row-reverse');
-    }
-  } else {
-    baseClasses.push('flex-col');
-  }
-
-  return baseClasses;
-});
-
-const contentClasses = computed(() => [
-  'flex-1',
-  'bg-white',
-  'p-4',
-  'rounded',
-  'flex',
-  'flex-col',
-  'gap-4',
-  'relative',
-  'z-10',
-  props.image ? 'text-left' : 'text-center',
-]);
-
-const imageClasses = computed(() => [
-  'flex-[1.5]', // Give image more space than content
-  'relative', // Position context for the inner image
-]);
-
-const imageInnerClasses = computed(() => [
-  'rounded',
-  'overflow-hidden',
-  'relative',
-  'z-10',
-  '-translate-y-20', // Move image up without affecting layout
-]);
+// Computed classes using the style builder
+const containerClasses = computed(() => styleBuilder.buildContainerClasses());
+const innerContainerClasses = computed(() =>
+  styleBuilder.buildInnerContainerClasses()
+);
+const contentClasses = computed(() => styleBuilder.buildContentClasses());
+const imageClasses = computed(() => styleBuilder.buildImageClasses());
+const imageInnerClasses = computed(() => styleBuilder.buildImageInnerClasses());
+const ctaNavClasses = computed(() => styleBuilder.buildCtaNavClasses());
 </script>
 
 <template>
-  <section :class="containerClasses">
+  <section :id="props.id" :class="containerClasses">
     <div :class="innerContainerClasses">
       <!-- Content Section -->
       <div :class="contentClasses">
@@ -115,11 +78,7 @@ const imageInnerClasses = computed(() => [
         />
 
         <!-- CTAs (optional) -->
-        <nav
-          v-if="props.ctas && props.ctas.length > 0"
-          class="flex flex-wrap gap-4 justify-center mt-6"
-          :class="{ 'lg:justify-start': props.image }"
-        >
+        <nav v-if="props.ctas && props.ctas.length > 0" :class="ctaNavClasses">
           <CallToActionElement
             v-for="(cta, index) in props.ctas"
             :key="`cta-${index}`"

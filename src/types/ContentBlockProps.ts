@@ -22,6 +22,7 @@ export interface ContentBlockCTA {
 export type ContentBlockLayout = 'image-left' | 'image-right';
 
 export interface ContentBlockProps {
+  id?: string;
   headline: string;
   headlineSize?: TextSize;
   headlineWeight?: TextWeight;

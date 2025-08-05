@@ -2,18 +2,16 @@
 import ContentBlock from '../components/ContentBlock.vue';
 import Hero from '../components/Hero.vue';
 import contentBlockCopy from '../content/contentBlockCopy.json';
+import heroCopy from '../content/heroCopy.json';
 import Layout from '../layouts/Layout.astro';
+import type { ContentBlockProps } from '../types/ContentBlockProps';
+import type { HeroElementProps } from '../types/HeroElementProps';
 ---
 
 <Layout>
-  <Hero client:load />
+  <Hero client:load {...(heroCopy as HeroElementProps)} />
   <ContentBlock
     client:load
-    headline={contentBlockCopy.headline}
-    subHeadline={contentBlockCopy.subHeadline}
-    copy={contentBlockCopy.copy}
-    ctas={contentBlockCopy.ctas}
-    image={contentBlockCopy.image}
-    layout={contentBlockCopy.layout as 'image-left' | 'image-right'}
+    {...(contentBlockCopy as ContentBlockProps)}
   />
 </Layout>

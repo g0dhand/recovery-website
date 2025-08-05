@@ -12,11 +12,13 @@ export interface ButtonStyleConfig {
 
 export class ButtonStyleBuilder {
   private static readonly baseClasses =
-    'px-8 py-4 rounded-lg font-bold transition-all duration-300 ease-out transform cursor-pointer select-none flex items-center justify-center text-center';
+    'px-8 py-4 rounded-lg font-bold transition-all duration-300 ease-out transform cursor-pointer select-none flex items-center justify-center text-center relative overflow-hidden';
   private static readonly focusClasses =
     'focus:outline-none focus:ring-4 focus:ring-teal-300 focus:ring-opacity-50';
   private static readonly interactionClasses =
     'hover:scale-105 active:scale-95';
+  private static readonly shimmerClasses =
+    'before:absolute before:inset-0 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent hover:before:translate-x-full before:transition-transform before:duration-700';
 
   private static readonly variantConfigs: Record<
     ButtonVariant,
@@ -27,7 +29,7 @@ export class ButtonStyleBuilder {
       hover:
         'hover:from-teal-700 hover:to-blue-700 hover:shadow-xl hover:-translate-y-1 hover:border-teal-300',
       active:
-        'active:translate-y-0 active:shadow-lg active:from-teal-800 active:to-blue-800',
+        'active:translate-y-0 active:shadow-lg active:from-teal-800 active:to-blue-800 active:before:translate-x-full active:before:duration-300',
       focus: '',
     },
     secondary: {
@@ -83,6 +85,11 @@ export class ButtonStyleBuilder {
       hoverClass,
       activeClass,
     ];
+
+    // Add shimmer effect for primary buttons
+    if (variant === 'primary') {
+      classes.push(this.shimmerClasses);
+    }
 
     if (customColor) {
       classes.push(customColor);

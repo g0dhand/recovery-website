@@ -27,6 +27,57 @@ import '../styles/global.css';
   </head>
   <body>
     <slot />
+    <script is:inline>
+      // Custom smooth scroll function
+      function smoothScrollTo(targetElement) {
+        const targetPosition = targetElement.offsetTop;
+        const startPosition = window.pageYOffset;
+        const distance = targetPosition - startPosition;
+        const duration = 1000; // 1 second
+        let start = null;
+
+        function animation(currentTime) {
+          if (start === null) start = currentTime;
+          const timeElapsed = currentTime - start;
+          const run = ease(timeElapsed, startPosition, distance, duration);
+          window.scrollTo(0, run);
+          if (timeElapsed < duration) requestAnimationFrame(animation);
+        }
+
+        function ease(t, b, c, d) {
+          t /= d / 2;
+          if (t < 1) return (c / 2) * t * t + b;
+          t--;
+          return (-c / 2) * (t * (t - 2) - 1) + b;
+        }
+
+        requestAnimationFrame(animation);
+      }
+
+      // Smooth scroll for anchor links with event delegation
+      document.addEventListener('click', function (e) {
+        // Check if clicked element or any parent is an anchor with hash href
+        let element = e.target;
+      
+        // Traverse up the DOM tree to find an anchor tag
+        while (element && element !== document) {
+          if (element.tagName === 'A' && element.getAttribute('href')) {
+            const href = element.getAttribute('href');
+            if (href.startsWith('#')) {
+              e.preventDefault();
+              const targetId = href.substring(1);
+              const targetElement = document.getElementById(targetId);
+      
+              if (targetElement) {
+                smoothScrollTo(targetElement);
+              }
+              return;
+            }
+          }
+          element = element.parentElement;
+        }
+      });
+    </script>
   </body>
 </html>
 
