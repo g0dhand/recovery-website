@@ -30,23 +30,24 @@
       <div
         v-for="meeting in meetings"
         :key="meeting.id"
-        class="p-6 hover:bg-gradient-to-r hover:from-teal-50/50 hover:to-blue-50/50 cursor-pointer transition-all duration-300 transform hover:scale-[1.01] hover:shadow-md rounded-lg mx-2 mb-2"
+        class="p-4 sm:p-6 hover:bg-gradient-to-r hover:from-teal-50/50 hover:to-blue-50/50 cursor-pointer transition-all duration-300 transform hover:scale-[1.01] hover:shadow-md rounded-lg mx-2 mb-2"
         @click="selectMeeting(meeting)"
       >
-        <MeetingListItem :meeting="meeting" />
+        <MeetingListItemResponsive :meeting="meeting" />
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import MeetingListItem from './MeetingListItem.vue';
+import MeetingListItemResponsive from './MeetingListItemResponsive.vue';
 import type { Meeting } from '../../types/meeting';
 
 // Props
 interface Props {
   meetings: Meeting[];
   loading?: boolean;
+  userLocation?: { latitude: number; longitude: number } | null;
 }
 
 defineProps<Props>();
