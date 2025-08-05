@@ -15,4 +15,5 @@ export type CallToActionElementProps = {
   variant?: ButtonVariant;
   isDarkTheme?: boolean;
   isSelected?: boolean;
+  textLink?: boolean;
 };

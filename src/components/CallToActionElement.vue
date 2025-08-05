@@ -13,10 +13,16 @@ const buttonClasses = computed(() =>
     props.isSelected
   )
 );
+
+const linkClasses = computed(() => {
+  return props.textLink
+    ? 'underline hover:no-underline font-semibold'
+    : buttonClasses.value;
+});
 </script>
 
 <template>
-  <a :href="props.href ?? '#'" :class="buttonClasses">
+  <a :href="props.href ?? '#'" :class="linkClasses">
     {{ props.copy }}
   </a>
 </template>
