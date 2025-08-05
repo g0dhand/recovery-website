@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, watch } from 'vue';
 import { mockMeetings } from '../data/mockMeetings';
 import { searchMeetings, sortMeetings } from '../utils/meeting-utils';
+import LocationControl from './LocationControl.vue';
 import MeetingAdvancedFilters from './meeting-finder/MeetingAdvancedFilters.vue';
 import MeetingDetailsModal from './meeting-finder/MeetingDetailsModal.vue';
 import MeetingFilterToggle from './meeting-finder/MeetingFilterToggle.vue';
@@ -27,6 +28,7 @@ const isLoading = ref(false);
 const selectedMeeting = ref<Meeting | null>(null);
 const showMeetingModal = ref(false);
 const mapCenter = ref({ lat: 40.7128, lng: -74.006 }); // Default to NYC
+const userLocation = ref<{ latitude: number; longitude: number } | null>(null);
 
 // All meetings data
 const allMeetings = ref<Meeting[]>([]);
@@ -83,7 +85,7 @@ const filteredMeetings = computed(() => {
   }
 
   // Apply sorting
-  return sortMeetings(meetings, sortBy.value);
+  return sortMeetings(meetings, sortBy.value, userLocation.value || undefined);
 });
 
 const totalPages = computed(() => {
@@ -137,6 +139,23 @@ const clearAllFilters = () => {
   currentPage.value = 1;
 };
 
+const handleLocationChange = (
+  coordinates: { latitude: number; longitude: number } | null
+) => {
+  userLocation.value = coordinates;
+  if (coordinates) {
+    // Update map center to user's location
+    mapCenter.value = { lat: coordinates.latitude, lng: coordinates.longitude };
+  }
+};
+
+const handleSortByDistance = () => {
+  if (userLocation.value) {
+    sortBy.value = 'distance';
+    currentPage.value = 1;
+  }
+};
+
 // Watch for view mode changes to reset pagination
 watch(viewMode, () => {
   currentPage.value = 1;
@@ -186,6 +205,13 @@ onMounted(async () => {
         class="mb-4"
         @apply-filters="handleAdvancedFilters"
       />
+
+      <!-- Location Control -->
+      <LocationControl
+        :show-distance-info="true"
+        @location-change="handleLocationChange"
+        @sort-by-distance="handleSortByDistance"
+      />
     </div>
 
     <!-- Results Section -->
@@ -220,6 +246,8 @@ onMounted(async () => {
             <MeetingViewToggle v-model:view-mode="viewMode" class="mr-4" />
             <MeetingSortDropdown
               v-model:sort-by="sortBy"
+              :has-location-access="userLocation !== null"
+              :user-location="userLocation"
               @sort-change="handleSort"
             />
           </div>

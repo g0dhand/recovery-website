@@ -1,5 +1,9 @@
 // Meeting Finder Interfaces - Following Interface Segregation Principle
 
+// Import types from main meeting types
+import type { Meeting, MeetingSearchFilters } from '../../../types/meeting';
+import type { Coordinates } from '../../../utils/DistanceCalculator';
+
 export interface IMeetingDataService {
   getAllMeetings(): Promise<Meeting[]>;
   getMeetingById(id: string): Promise<Meeting | null>;
@@ -12,7 +16,11 @@ export interface IMeetingFilterService {
 }
 
 export interface IMeetingSortService {
-  sortMeetings(meetings: Meeting[], sortBy: SortOption): Meeting[];
+  sortMeetings(
+    meetings: Meeting[],
+    sortBy: SortOption,
+    userLocation?: Coordinates
+  ): Meeting[];
   getAvailableSortOptions(): SortOption[];
 }
 
@@ -55,6 +63,3 @@ export interface SortOption {
   label: string;
   direction: 'asc' | 'desc';
 }
-
-// Import types from main meeting types
-import type { Meeting, MeetingSearchFilters } from '../../../types/meeting';

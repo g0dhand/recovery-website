@@ -1,4 +1,5 @@
 import { MeetingType, Language, DayOfWeek } from '../types/meeting';
+import { DistanceCalculator, type Coordinates } from './DistanceCalculator';
 import type { Meeting, MeetingSearchFilters } from '../types/meeting';
 
 // Helper functions for working with meeting data
@@ -86,6 +87,60 @@ export const getMeetingsByState = (
       meeting.locationInfo?.venue?.address?.state?.toLowerCase() ===
       state.toLowerCase()
   );
+};
+
+// Get coordinates from a meeting's location information
+export const getMeetingCoordinates = (meeting: Meeting): Coordinates | null => {
+  // Try to get coordinates from Google Maps URL if available
+  if (meeting.locationInfo?.venue?.googleMapsUrl) {
+    const coords = DistanceCalculator.parseGoogleMapsUrl(
+      meeting.locationInfo.venue.googleMapsUrl
+    );
+    if (coords) {
+      return coords;
+    }
+  }
+
+  // In a real application, you would geocode the address here
+  // For now, return null if we can't extract coordinates from the URL
+  return null;
+};
+
+// Filter meetings by distance from user location
+export const getMeetingsByDistance = (
+  meetings: Meeting[],
+  userLocation: Coordinates,
+  maxDistanceKm: number
+): Meeting[] => {
+  return meetings.filter((meeting) => {
+    const coords = getMeetingCoordinates(meeting);
+    if (!coords) return false;
+
+    const distance = DistanceCalculator.calculateDistance(userLocation, coords);
+    return distance.distanceKm <= maxDistanceKm;
+  });
+};
+
+// Get meetings with distance information
+export const getMeetingsWithDistance = (
+  meetings: Meeting[],
+  userLocation: Coordinates
+): Array<
+  Meeting & {
+    distance?: ReturnType<typeof DistanceCalculator.calculateDistance>;
+  }
+> => {
+  return meetings.map((meeting) => {
+    const coords = getMeetingCoordinates(meeting);
+    const distance = coords
+      ? DistanceCalculator.calculateDistance(userLocation, coords)
+      : undefined;
+
+    return {
+      ...meeting,
+      distance,
+    };
+  });
 };
 
 // Advanced search function that applies multiple filters
@@ -239,7 +294,8 @@ export const searchMeetings = (
 // Utility function to sort meetings
 export const sortMeetings = (
   meetings: Meeting[],
-  sortBy: 'day' | 'time' | 'name' | 'distance' = 'day'
+  sortBy: 'day' | 'time' | 'name' | 'distance' = 'day',
+  userLocation?: Coordinates
 ): Meeting[] => {
   const sorted = [...meetings];
 
@@ -273,6 +329,50 @@ export const sortMeetings = (
 
     case 'name':
       return sorted.sort((a, b) => a.name.localeCompare(b.name));
+
+    case 'distance':
+      if (!userLocation) {
+        // Fallback to name sorting if no user location
+        return sorted.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      // Extract coordinates from meetings and sort by distance
+      const meetingsWithCoords = sorted.map((meeting) => {
+        // Try to get coordinates from venue address or Google Maps URL
+        let coords: Coordinates | null = null;
+
+        // First try to parse Google Maps URL if available
+        if (meeting.locationInfo?.venue?.googleMapsUrl) {
+          coords = DistanceCalculator.parseGoogleMapsUrl(
+            meeting.locationInfo.venue.googleMapsUrl
+          );
+        }
+
+        // If no coordinates found, we can't calculate distance
+        // In a real app, you might geocode the address here
+        return {
+          meeting,
+          coordinates: coords,
+          distance: coords
+            ? DistanceCalculator.calculateDistance(userLocation, coords)
+            : null,
+        };
+      });
+
+      // Sort by distance, putting meetings without coordinates at the end
+      return meetingsWithCoords
+        .sort((a, b) => {
+          // If both have distances, sort by distance
+          if (a.distance && b.distance) {
+            return a.distance.distanceKm - b.distance.distanceKm;
+          }
+          // If only one has distance, prioritize it
+          if (a.distance && !b.distance) return -1;
+          if (!a.distance && b.distance) return 1;
+          // If neither has distance, sort by name
+          return a.meeting.name.localeCompare(b.meeting.name);
+        })
+        .map((item) => item.meeting);
 
     default:
       return sorted;
