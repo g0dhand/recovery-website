@@ -35,6 +35,13 @@
         class="mb-4"
         @apply-filters="handleAdvancedFilters"
       />
+
+      <!-- Location Control -->
+      <LocationControl
+        :show-distance-info="true"
+        @location-change="meetingFinder.handleLocationChange"
+        @sort-by-distance="meetingFinder.handleSortByDistance"
+      />
     </div>
 
     <!-- Results Section -->
@@ -202,6 +209,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
+import LocationControl from '../LocationControl.vue';
 import { useMeetingFinder } from './composables/useMeetingFinder';
 import MeetingAdvancedFilters from './MeetingAdvancedFilters.vue';
 import MeetingDetailsModal from './MeetingDetailsModal.vue';

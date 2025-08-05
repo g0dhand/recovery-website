@@ -52,7 +52,7 @@ const baseMeetings: Meeting[] = [
           zipCode: '10001',
           country: 'USA',
         },
-        googleMapsUrl: 'https://maps.google.com/?q=123+Main+Street,Downtown,NY',
+        googleMapsUrl: 'https://maps.google.com/?q=40.750776,-73.993919',
         parkingNotes: 'Free parking available in the rear lot',
         accessibilityNotes: 'Wheelchair accessible entrance on the side',
       },
@@ -149,7 +149,7 @@ const baseMeetings: Meeting[] = [
           zipCode: '10002',
           country: 'USA',
         },
-        googleMapsUrl: 'https://maps.google.com/?q=456+Church+Avenue,Uptown,NY',
+        googleMapsUrl: 'https://maps.google.com/?q=40.748817,-73.985428',
         parkingNotes: 'Street parking only',
         accessibilityNotes:
           'Steps at entrance, call for accessibility assistance',
@@ -305,7 +305,7 @@ const baseMeetings: Meeting[] = [
           zipCode: '10003',
           country: 'USA',
         },
-        googleMapsUrl: 'https://maps.google.com/?q=789+Oak+Street,Midtown,NY',
+        googleMapsUrl: 'https://maps.google.com/?q=40.758895,-73.985131',
         parkingNotes: 'Free parking in adjacent lot',
         accessibilityNotes: 'Fully wheelchair accessible with elevator',
       },
@@ -1665,6 +1665,25 @@ const additionalMeetings: Meeting[] = Array.from({ length: 80 }, (_, index) => {
   ];
   const cityIndex = index % cities.length;
 
+  // Approximate coordinates for each city (latitude, longitude)
+  const cityCoordinates = [
+    [40.6782, -73.9442], // Brooklyn
+    [40.7282, -73.7949], // Queens
+    [40.8448, -73.8648], // Bronx
+    [40.5795, -74.1502], // Staten Island
+    [40.7831, -73.9712], // Manhattan
+    [41.122, -73.7949], // Westchester
+    [40.7891, -73.135], // Long Island
+    [42.6526, -73.7562], // Albany
+    [42.8864, -78.8784], // Buffalo
+    [43.1566, -77.6088], // Rochester
+    [43.0481, -76.1474], // Syracuse
+    [40.9312, -73.8987], // Yonkers
+    [40.9115, -73.7823], // New Rochelle
+    [40.9126, -73.837], // Mount Vernon
+    [42.8142, -73.9396], // Schenectady
+  ];
+
   const venues = [
     'Community Church',
     'Public Library',
@@ -1680,6 +1699,12 @@ const additionalMeetings: Meeting[] = Array.from({ length: 80 }, (_, index) => {
     'Youth Center',
   ];
   const venueIndex = index % venues.length;
+
+  // Generate slight coordinate variations for each meeting within the city
+  const baseCoords = cityCoordinates[cityIndex];
+  const coordVariation = 0.01; // About 1km variation
+  const meetingLat = baseCoords[0] + (Math.random() - 0.5) * coordVariation;
+  const meetingLng = baseCoords[1] + (Math.random() - 0.5) * coordVariation;
 
   const validRoles: Array<'Secretary' | 'Chairperson' | 'Treasurer' | 'GSR'> = [
     'Secretary',
@@ -1736,7 +1761,7 @@ const additionalMeetings: Meeting[] = Array.from({ length: 80 }, (_, index) => {
           zipCode: `${10000 + meetingNumber}`,
           country: 'USA',
         },
-        googleMapsUrl: `https://maps.google.com/?q=${100 + meetingNumber * 10}+${['Main', 'Oak', 'Pine', 'Elm', 'Cedar'][index % 5]}+Street,${cities[cityIndex]},NY`,
+        googleMapsUrl: `https://maps.google.com/?q=${meetingLat.toFixed(6)},${meetingLng.toFixed(6)}`,
         parkingNotes:
           index % 2 === 0 ? 'Free parking available' : 'Street parking only',
         accessibilityNotes:

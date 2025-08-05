@@ -5,6 +5,7 @@ import { useMeetingSorting } from './useMeetingSorting';
 import { usePagination } from './usePagination';
 import { useViewMode } from './useViewMode';
 import type { Meeting } from '../../../types/meeting';
+import type { Coordinates } from '../../../utils/DistanceCalculator';
 
 export function useMeetingFinder() {
   // Individual composables
@@ -93,6 +94,22 @@ export function useMeetingFinder() {
     pagination.goToFirstPage();
   };
 
+  const handleLocationChange = (coordinates: Coordinates | null): void => {
+    sorting.setUserLocation(coordinates);
+    if (coordinates) {
+      // Auto-sort by distance when location is available
+      sorting.setSortBy('distance');
+      pagination.goToFirstPage();
+    }
+  };
+
+  const handleSortByDistance = (): void => {
+    if (sorting.userLocation.value) {
+      sorting.setSortBy('distance');
+      pagination.goToFirstPage();
+    }
+  };
+
   // Watch for view mode changes and reset pagination
   watch(viewMode.currentViewMode, () => {
     pagination.goToFirstPage();
@@ -121,5 +138,7 @@ export function useMeetingFinder() {
     handleMeetingSelect,
     closeMeetingModal,
     clearAllFilters,
+    handleLocationChange,
+    handleSortByDistance,
   };
 }

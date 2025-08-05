@@ -146,6 +146,9 @@ const handleLocationChange = (
   if (coordinates) {
     // Update map center to user's location
     mapCenter.value = { lat: coordinates.latitude, lng: coordinates.longitude };
+    // Auto-sort by distance when location is available
+    sortBy.value = 'distance';
+    currentPage.value = 1;
   }
 };
 
