@@ -1,15 +1,18 @@
-/// <reference lib="dom" />
 import { onMounted, onUnmounted, ref } from 'vue';
 
 export function useScrollAnimation() {
-  const elementRef = ref<HTMLElement | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const elementRef = ref<any>(null);
   const isVisible = ref(false);
   const hasAnimated = ref(false);
 
-  let observer: IntersectionObserver | null = null;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let observer: any = null;
 
-  const observerCallback = (entries: IntersectionObserverEntry[]) => {
-    entries.forEach((entry) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const observerCallback = (entries: any[]) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    entries.forEach((entry: any) => {
       if (entry.isIntersecting && !hasAnimated.value) {
         isVisible.value = true;
         hasAnimated.value = true; // Only animate once
@@ -20,7 +23,13 @@ export function useScrollAnimation() {
   const setupObserver = () => {
     if (!elementRef.value) return;
 
-    observer = new IntersectionObserver(observerCallback, {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const IntersectionObserverConstructor = (window as any)
+      .IntersectionObserver;
+
+    if (!IntersectionObserverConstructor) return;
+
+    observer = new IntersectionObserverConstructor(observerCallback, {
       threshold: 0.1, // Trigger when 10% of element is visible
       rootMargin: '0px 0px -50px 0px', // Start animation 50px before element enters viewport
     });
