@@ -8,7 +8,7 @@
       class="bg-white border border-gray-200 rounded-lg p-4 sm:p-5 hover:shadow-md transition-all duration-200 cursor-pointer hover:border-teal-200"
       @click="selectMeeting(meeting)"
     >
-      <MeetingListItemResponsive :meeting="meeting" />
+      <MeetingListItemResponsive :meeting="meeting" :is-grid-layout="true" />
     </div>
   </div>
 </template>

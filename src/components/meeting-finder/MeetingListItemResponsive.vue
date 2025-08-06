@@ -97,7 +97,7 @@
     <div :class="desktopLayoutClasses">
       <div class="flex-1 min-w-0">
         <!-- Meeting Name and Day/Time + Format Badges Row -->
-        <div class="flex items-start justify-between">
+        <div :class="nameAndBadgesRowClasses">
           <div class="flex-1 min-w-0">
             <h3 class="text-lg font-semibold text-teal-800 truncate">
               {{ meeting.name }}
@@ -108,7 +108,7 @@
           </div>
 
           <!-- Meeting Format Badges (Desktop Only) -->
-          <div class="flex flex-wrap gap-1 ml-4">
+          <div :class="badgeContainerClasses">
             <span
               v-if="meeting.formats.online"
               class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-teal-100 text-teal-800"
@@ -215,6 +215,7 @@ import type { Meeting } from '../../types/meeting';
 // Props
 interface Props {
   meeting: Meeting;
+  isGridLayout?: boolean;
 }
 
 const props = defineProps<Props>();
@@ -334,6 +335,24 @@ const formatBadgesContainerClasses = computed(() =>
     desktop: ['flex', 'flex-wrap', 'gap-2', 'justify-end'],
   })
 );
+
+const nameAndBadgesRowClasses = computed(() => {
+  // In grid layout, always stack vertically to prevent badge interference
+  if (props.isGridLayout) {
+    return 'flex flex-col gap-2';
+  }
+  // In list layout, use responsive horizontal layout for larger screens
+  return 'flex flex-col xl:flex-row xl:items-start xl:justify-between gap-2 xl:gap-0';
+});
+
+const badgeContainerClasses = computed(() => {
+  // In grid layout, align badges left with content
+  if (props.isGridLayout) {
+    return 'flex flex-wrap gap-1';
+  }
+  // In list layout, push badges to right for desktop
+  return 'flex flex-wrap gap-1 xl:ml-4';
+});
 
 const onlineBadgeClasses = computed(() =>
   getResponsiveClasses({

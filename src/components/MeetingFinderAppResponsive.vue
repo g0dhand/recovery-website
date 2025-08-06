@@ -165,7 +165,7 @@
         </p>
 
         <!-- Mobile Stacked Controls (shown only on mobile/tablet) -->
-        <div class="lg:hidden space-y-4 w-full">
+        <div class="lg:hidden space-y-4 w-full px-6 sm:px-8">
           <!-- Sort Dropdown -->
           <div class="w-full">
             <MeetingSortDropdown
