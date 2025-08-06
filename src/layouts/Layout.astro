@@ -2,7 +2,15 @@
 import '../styles/global.css';
 import BannerElement from '../components/BannerElement.vue';
 import Navigation from '../components/Navigation.astro';
+import SEO from '../components/SEO.astro';
 import bannerCopy from '../content/bannerCopy.json';
+import type { SEOProps } from '../types/SEOProps';
+
+export interface Props {
+  seo?: SEOProps;
+}
+
+const { seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -11,7 +19,7 @@ import bannerCopy from '../content/bannerCopy.json';
     <meta charset='UTF-8' />
     <meta
       name='viewport'
-      content='width=device-width'
+      content='width=device-width, initial-scale=1.0'
     />
     <link
       rel='icon'
@@ -22,7 +30,11 @@ import bannerCopy from '../content/bannerCopy.json';
       name='generator'
       content={Astro.generator}
     />
-    <title>Astro Basics</title>
+    
+    <!-- SEO Meta Tags -->
+    {seo && <SEO {...seo} />}
+    {!seo && <title>CT Area 11 Recovery</title>}
+    
     <link
       href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap'
       rel='stylesheet'

@@ -3,12 +3,14 @@ import HeroResponsive from '../components/HeroResponsive.vue';
 import QuizContainerResponsive from '../components/QuizContainerResponsive.vue';
 import quizData from '../content/self-assessment/quizData.json';
 import quizHeroCopy from '../content/self-assessment/quizHeroCopy.json';
+import selfAssessmentSEO from '../content/seo/selfAssessmentSEO.json';
 import Layout from '../layouts/Layout.astro';
 import type { HeroElementProps } from '../types/HeroElementProps';
 import type { QuizContainerProps } from '../types/QuizContainerProps';
+import type { SEOProps } from '../types/SEOProps';
 ---
 
-<Layout>
+<Layout seo={selfAssessmentSEO as SEOProps}>
   <HeroResponsive client:load {...(quizHeroCopy as HeroElementProps)} />
   <QuizContainerResponsive client:load {...(quizData as QuizContainerProps)} />
 </Layout>

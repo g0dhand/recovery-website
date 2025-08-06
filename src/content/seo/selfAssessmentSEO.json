@@ -1,0 +1,37 @@
+{
+  "title": "Recovery Self-Assessment - CT Area 11 Recovery Tool",
+  "description": "Take a confidential self-assessment to evaluate your relationship with alcohol. Get personalized guidance and resources for your recovery journey in Connecticut Area 11.",
+  "keywords": [
+    "alcohol assessment",
+    "recovery assessment",
+    "alcoholism test",
+    "drinking problem",
+    "self-evaluation",
+    "Connecticut recovery",
+    "addiction screening"
+  ],
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Recovery Self-Assessment",
+    "description": "Confidential self-assessment tool for alcohol-related concerns",
+    "url": "https://your-domain.com/self-assessment",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Web Browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "audience": {
+      "@type": "Audience",
+      "audienceType": "People concerned about alcohol use"
+    },
+    "featureList": [
+      "Confidential assessment",
+      "Personalized results",
+      "Resource recommendations",
+      "Privacy protection"
+    ]
+  }
+}

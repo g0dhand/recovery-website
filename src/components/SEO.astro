@@ -1,0 +1,81 @@
+---
+import type { SEOProps } from '../types/SEOProps';
+
+export interface Props extends SEOProps {
+  siteName?: string;
+  siteUrl?: string;
+  defaultImage?: string;
+  locale?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  ogType = 'website',
+  ogUrl,
+  twitterCard = 'summary_large_image',
+  twitterSite,
+  twitterCreator,
+  keywords = [],
+  robots = 'index, follow',
+  jsonLd,
+  siteName = 'CT Area 11 Recovery',
+  siteUrl = 'https://your-domain.com',
+  defaultImage = '/images/ct-aa-area-11-logo.png',
+  locale = 'en_US'
+} = Astro.props;
+
+// Generate canonical URL
+const canonicalURL = canonical || new URL(Astro.url.pathname, siteUrl).href;
+
+// Generate Open Graph URL
+const openGraphURL = ogUrl || canonicalURL;
+
+// Use provided OG data or fall back to defaults
+const openGraphTitle = ogTitle || title;
+const openGraphDescription = ogDescription || description;
+const openGraphImage = ogImage || new URL(defaultImage, siteUrl).href;
+
+// Keywords meta content
+const keywordsContent = keywords.length > 0 ? keywords.join(', ') : undefined;
+
+// JSON-LD structured data
+const structuredData = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<meta name="robots" content={robots} />
+{keywordsContent && <meta name="keywords" content={keywordsContent} />}
+
+<!-- Canonical URL -->
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={ogType} />
+<meta property="og:url" content={openGraphURL} />
+<meta property="og:title" content={openGraphTitle} />
+<meta property="og:description" content={openGraphDescription} />
+<meta property="og:image" content={openGraphImage} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content={locale} />
+
+<!-- Twitter -->
+<meta property="twitter:card" content={twitterCard} />
+<meta property="twitter:url" content={openGraphURL} />
+<meta property="twitter:title" content={openGraphTitle} />
+<meta property="twitter:description" content={openGraphDescription} />
+<meta property="twitter:image" content={openGraphImage} />
+{twitterSite && <meta property="twitter:site" content={twitterSite} />}
+{twitterCreator && <meta property="twitter:creator" content={twitterCreator} />}
+
+<!-- JSON-LD Structured Data -->
+{structuredData.map((data) => (
+  <script type="application/ld+json" set:html={JSON.stringify(data)} />
+))}

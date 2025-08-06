@@ -2,7 +2,9 @@
 import HeroResponsive from "../components/HeroResponsive.vue";
 import Layout from "../layouts/Layout.astro";
 import type { HeroElementProps } from "../types/HeroElementProps";
+import type { SEOProps } from "../types/SEOProps";
 import meetingFinderHeroCopy from "../content/meeting-finder/meetingFinderHeroCopy.json";
+import meetingFinderSEO from "../content/seo/meetingFinderSEO.json";
 ---
 <script>
   // Import Vue and components after the page loads
@@ -20,7 +22,7 @@ import meetingFinderHeroCopy from "../content/meeting-finder/meetingFinderHeroCo
   });
 </script>
 
-<Layout>
+<Layout seo={meetingFinderSEO as SEOProps}>
   <HeroResponsive client:load {...(meetingFinderHeroCopy as HeroElementProps)} />
   
   <!-- Meeting Finder Interface -->

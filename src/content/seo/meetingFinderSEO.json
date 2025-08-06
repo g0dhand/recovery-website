@@ -1,0 +1,50 @@
+{
+  "title": "Find AA Meetings Near You - CT Area 11 Meeting Finder",
+  "description": "Search for Alcoholics Anonymous meetings in Connecticut Area 11. Find online, in-person, and hybrid meetings with location-based search, filters, and real-time updates.",
+  "keywords": [
+    "AA meeting finder",
+    "alcoholics anonymous meetings",
+    "Connecticut meetings",
+    "Area 11",
+    "online AA meetings",
+    "in-person meetings",
+    "recovery meetings"
+  ],
+  "jsonLd": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AA Meeting Finder",
+      "description": "Find Alcoholics Anonymous meetings in Connecticut Area 11",
+      "url": "https://your-domain.com/meeting-finder",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Location-based meeting search",
+        "Online and in-person meeting listings",
+        "Advanced filtering options",
+        "Real-time meeting information"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "AA Meeting Directory",
+      "description": "Comprehensive directory of Alcoholics Anonymous meetings",
+      "provider": {
+        "@type": "Organization",
+        "name": "CT Area 11 Recovery"
+      },
+      "areaServed": {
+        "@type": "State",
+        "name": "Connecticut"
+      },
+      "serviceType": "Meeting Directory"
+    }
+  ]
+}

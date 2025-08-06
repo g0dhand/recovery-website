@@ -1,0 +1,31 @@
+{
+  "title": "CT Area 11 Recovery - Alcoholics Anonymous Support",
+  "description": "Find AA meetings, support groups, and recovery resources in Connecticut Area 11. Connect with local Alcoholics Anonymous communities and start your journey to sobriety.",
+  "keywords": [
+    "alcoholics anonymous",
+    "AA meetings",
+    "Connecticut",
+    "Area 11",
+    "recovery",
+    "sobriety",
+    "addiction support",
+    "twelve steps"
+  ],
+  "jsonLd": {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "CT Area 11 Recovery",
+    "description": "Alcoholics Anonymous support and meeting finder for Connecticut Area 11",
+    "url": "https://your-domain.com",
+    "logo": "https://your-domain.com/images/ct-aa-area-11-logo.png",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "support",
+      "areaServed": "Connecticut"
+    },
+    "areaServed": {
+      "@type": "State",
+      "name": "Connecticut"
+    }
+  }
+}
