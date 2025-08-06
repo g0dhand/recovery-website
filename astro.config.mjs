@@ -9,6 +9,7 @@ import vue from '@astrojs/vue';
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
+    envPrefix: 'VITE_',
   },
 
   integrations: [vue()],

@@ -292,7 +292,7 @@
       <!-- Results Display -->
       <div v-else>
         <!-- List View -->
-        <div v-if="viewMode === 'list'" class="px-2 sm:px-0">
+        <div v-show="viewMode === 'list'" class="px-2 sm:px-0">
           <MeetingResultsList
             :meetings="paginatedMeetings"
             :user-location="userLocation"
@@ -301,7 +301,7 @@
         </div>
 
         <!-- Grid View -->
-        <div v-else-if="viewMode === 'grid'" class="px-2 sm:px-0">
+        <div v-show="viewMode === 'grid'" class="px-2 sm:px-0">
           <MeetingResultsGrid
             :meetings="paginatedMeetings"
             :user-location="userLocation"
@@ -310,13 +310,15 @@
         </div>
 
         <!-- Map View -->
-        <MeetingResultsMap
-          v-else-if="viewMode === 'map'"
-          :meetings="filteredMeetings"
-          :center="mapCenter"
-          :user-location="userLocation"
-          @meeting-select="handleMeetingSelect"
-        />
+        <div v-show="viewMode === 'map'">
+          <MeetingResultsMap
+            :meetings="filteredMeetings"
+            :center="mapCenter"
+            :show-mobile-view="false"
+            :is-visible="viewMode === 'map'"
+            @meeting-select="handleMeetingSelect"
+          />
+        </div>
 
         <!-- Pagination -->
         <div
@@ -481,9 +483,13 @@ const handleSort = (newSortBy: 'day' | 'time' | 'name' | 'distance') => {
   currentPage.value = 1;
 };
 
-const handleMeetingSelect = (meeting: Meeting) => {
-  selectedMeeting.value = meeting;
-  showMeetingModal.value = true;
+const handleMeetingSelect = (meeting: Meeting | null) => {
+  if (meeting) {
+    selectedMeeting.value = meeting;
+    showMeetingModal.value = true;
+  } else {
+    closeMeetingModal();
+  }
 };
 
 const closeMeetingModal = () => {

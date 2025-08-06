@@ -1,0 +1,40 @@
+---
+// Test environment variables
+const serverEnv = {
+  VITE_GOOGLE_MAPS_API_KEY: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
+  GOOGLE_MAPS_API_KEY: import.meta.env.GOOGLE_MAPS_API_KEY,
+  NODE_ENV: import.meta.env.NODE_ENV,
+  PROD: import.meta.env.PROD,
+  DEV: import.meta.env.DEV,
+};
+console.log('Server-side env check:', serverEnv);
+---
+
+<html>
+<head>
+    <title>Environment Test</title>
+</head>
+<body>
+    <h1>Environment Variable Test</h1>
+    <div id="env-info"></div>
+    <div id="server-info">
+        <h2>Server-side Environment Variables:</h2>
+        <pre>{JSON.stringify(serverEnv, null, 2)}</pre>
+    </div>
+    
+    <script>
+        const envInfo = {
+          VITE_GOOGLE_MAPS_API_KEY: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
+          all_env_vars: import.meta.env,
+        };
+        
+        const envInfoDiv = document.getElementById('env-info');
+        if (envInfoDiv) {
+          envInfoDiv.innerHTML = `
+                <p><strong>VITE_GOOGLE_MAPS_API_KEY:</strong> ${envInfo.VITE_GOOGLE_MAPS_API_KEY ? 'Present (' + envInfo.VITE_GOOGLE_MAPS_API_KEY.substring(0, 10) + '...)' : 'Missing'}</p>
+                <p><strong>All env vars:</strong> <pre>${JSON.stringify(envInfo.all_env_vars, null, 2)}</pre></p>
+            `;
+        }
+    </script>
+</body>
+</html>
