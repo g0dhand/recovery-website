@@ -159,7 +159,7 @@
       <!-- Controls Row -->
       <div :class="controlsRowClasses">
         <!-- Results Count -->
-        <p class="text-gray-700">
+        <p class="text-gray-700 px-6 sm:px-8">
           <span class="font-medium">{{ filteredMeetings.length }}</span>
           {{ filteredMeetings.length === 1 ? 'meeting' : 'meetings' }} found
         </p>

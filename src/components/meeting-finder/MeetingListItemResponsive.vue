@@ -62,22 +62,31 @@
 
       <!-- Special Indicators Section -->
       <div v-if="hasSpecialIndicators" :class="specialIndicatorsSectionClasses">
-        <span v-if="meeting.newcomerFriendly" :class="specialIndicatorClasses">
+        <span
+          v-if="meeting.newcomerFriendly"
+          class="inline-flex items-center text-sm font-medium text-teal-700 sm:text-base lg:text-xs"
+        >
           <Icon name="heart" class="h-3 w-3 mr-1" />
           Newcomer Friendly
         </span>
-        <span v-if="meeting.childcare" :class="specialIndicatorClasses">
+        <span
+          v-if="meeting.childcare"
+          class="inline-flex items-center text-sm font-medium text-blue-700 sm:text-base lg:text-xs"
+        >
           <Icon name="gift" class="h-3 w-3 mr-1" />
           Childcare Available
         </span>
         <span
           v-if="meeting.locationInfo?.venue?.accessibilityNotes"
-          :class="specialIndicatorClasses"
+          class="inline-flex items-center text-sm font-medium text-green-700 sm:text-base lg:text-xs"
         >
           <Icon name="wheelchair" class="h-3 w-3 mr-1" />
           Wheelchair Accessible
         </span>
-        <span v-if="meeting.refreshments" :class="specialIndicatorClasses">
+        <span
+          v-if="meeting.refreshments"
+          class="inline-flex items-center text-sm font-medium text-orange-700 sm:text-base lg:text-xs"
+        >
           <Icon name="coffee" class="h-3 w-3 mr-1" />
           Refreshments
         </span>
@@ -573,32 +582,6 @@ const specialIndicatorsSectionClasses = computed(() =>
     mobile: ['flex', 'flex-wrap', 'gap-3'],
     tablet: ['flex', 'flex-wrap', 'gap-3'],
     desktop: ['flex', 'flex-wrap', 'gap-2'],
-  })
-);
-
-const specialIndicatorClasses = computed(() =>
-  getResponsiveClasses({
-    mobile: [
-      'inline-flex',
-      'items-center',
-      'text-sm',
-      'font-medium',
-      'text-teal-700',
-    ],
-    tablet: [
-      'inline-flex',
-      'items-center',
-      'text-base',
-      'font-medium',
-      'text-teal-700',
-    ],
-    desktop: [
-      'inline-flex',
-      'items-center',
-      'text-xs',
-      'font-medium',
-      'text-teal-700',
-    ],
   })
 );
 </script>
