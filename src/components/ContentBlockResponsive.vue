@@ -4,6 +4,7 @@ import { useResponsiveDesign } from '../composables/useResponsiveDesign';
 import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
+import OptimizedImage from './OptimizedImage.vue';
 import type { ContentBlockProps } from '../types/ContentBlockProps';
 
 const props = withDefaults(defineProps<ContentBlockProps>(), {
@@ -117,12 +118,14 @@ const ctaClasses = computed(() =>
       <!-- Image Section (appears first in DOM for mobile-first) -->
       <div v-if="hasImage" :class="imageClasses">
         <div class="rounded overflow-hidden relative z-10" :style="imageStyle">
-          <img
+          <OptimizedImage
             :src="props.image!.src"
             :alt="props.image!.alt"
             :width="props.image!.width"
             :height="props.image!.height"
             class="w-full h-auto rounded"
+            loading="lazy"
+            fetchpriority="auto"
           />
         </div>
       </div>

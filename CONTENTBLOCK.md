@@ -86,7 +86,7 @@ import ContentBlockResponsive from '../components/ContentBlockResponsive.vue';
 
 const myImage = {
   src: 'https://example.com/image.jpg',
-  alt: 'Description of the image',
+  alt: 'Team members collaborating in a modern office space',
   width: 800,
   height: 600
 };

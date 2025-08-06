@@ -1,13 +1,20 @@
 <template>
   <div class="nav-brand">
     <a :href="config.homeUrl" class="brand-link" :title="config.homeTitle">
-      <img :src="config.logo.src" :alt="config.logo.alt" class="brand-logo" />
+      <OptimizedImage
+        :src="config.logo.src"
+        :alt="config.logo.alt"
+        class="brand-logo"
+        loading="eager"
+        fetchpriority="high"
+      />
       <span class="brand-text">{{ config.text }}</span>
     </a>
   </div>
 </template>
 
 <script setup lang="ts">
+import OptimizedImage from './OptimizedImage.vue';
 import type { BrandConfig } from '../data/navigationData';
 
 interface Props {
