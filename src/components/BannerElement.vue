@@ -30,6 +30,6 @@ const bannerClasses = computed(() =>
 
 <template>
   <ShimmerContainer v-if="shouldShowBanner" :class="bannerClasses">
-    <BannerContent :text="props.text!" :link="props.link" />
+    <BannerContent v-bind="props" />
   </ShimmerContainer>
 </template>

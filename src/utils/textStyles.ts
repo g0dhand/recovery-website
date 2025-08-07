@@ -254,7 +254,6 @@ export class TextStyleBuilder {
       this.config.size[size ?? defaults.size],
       this.config.weight[weight ?? defaults.weight],
       color ?? defaults.color,
-      defaults.spacing,
     ];
   }
 
@@ -269,7 +268,6 @@ export class TextStyleBuilder {
       this.config.size[size ?? defaults.size],
       this.config.weight[weight ?? defaults.weight],
       color ?? defaults.color,
-      defaults.spacing,
     ];
   }
 
@@ -326,7 +324,6 @@ export class TextStyleBuilder {
       classes.push(themeColor);
     }
 
-    classes.push(defaults.spacing);
     return classes;
   }
 
@@ -382,7 +379,6 @@ export class TextStyleBuilder {
       classes.push(themeColor);
     }
 
-    classes.push(defaults.spacing);
     return classes;
   }
 

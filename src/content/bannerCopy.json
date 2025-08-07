@@ -1,11 +1,21 @@
 {
   "isActive": true,
-  "text": "Grapevine Book Sale. First Saturday Of  Every Month.",
+  "text": "Grapevine Book Sale. First Saturday Of Every Month.",
   "link": {
     "text": "More Here",
-    "href": "https://ct-aa.org/wp-content/uploads/2025/03/GV-Book-Sale-Flyer-1.png"
+    "href": "https://ct-aa.org/wp-content/uploads/2025/03/GV-Book-Sale-Flyer-1.png",
+    "variant": "primary",
+    "themeVariant": "outline",
+    "theme": "auto",
+    "textLink": true
   },
   "backgroundColor": "blue",
   "textColor": "white",
-  "priority": "high"
+  "priority": "high",
+  "theme": "auto",
+  "textThemeVariant": "primary",
+  "textSize": "base",
+  "textWeight": "bold",
+  "containerClasses": "",
+  "className": ""
 }
