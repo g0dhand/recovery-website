@@ -6,7 +6,7 @@
   "theme": "light",
   "headlineThemeVariant": "primary",
   "subHeadlineThemeVariant": "secondary",
-  "copyThemeVariant": "primary",
+  "copyThemeVariant": "muted",
   "ctas": [
     {
       "copy": "Take the Quiz",
