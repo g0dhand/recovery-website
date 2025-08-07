@@ -310,6 +310,8 @@ const backgroundClasses = computed(() => [
         :href="cta.href"
         :copy="cta.copy"
         :variant="cta.variant as ButtonVariant"
+        :theme-variant="cta.themeVariant"
+        :theme="cta.theme"
         :is-dark-theme="!!props.image"
         :aria-label="
           HeroAccessibilityBuilder.generateCtaAriaLabel(cta.copy, cta.href)

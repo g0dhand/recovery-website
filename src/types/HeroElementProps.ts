@@ -20,6 +20,8 @@ export interface HeroElementProps {
     copy: string;
     href: string;
     variant: CallToActionElementProps['variant'];
+    themeVariant?: CallToActionElementProps['themeVariant'];
+    theme?: CallToActionElementProps['theme'];
   }>;
   // Theme props for headless component flexibility
   theme?: HeroTheme;

@@ -9,6 +9,8 @@ export const BUTTON_VARIANTS = {
 
 export type ButtonVariant = keyof typeof BUTTON_VARIANTS;
 
+export type Theme = 'light' | 'dark' | 'auto';
+
 export type CallToActionElementProps = {
   href?: string;
   copy: string;
@@ -21,4 +23,8 @@ export type CallToActionElementProps = {
   id?: string;
   icon?: string;
   onClick?: (id?: string) => void;
+
+  // Enhanced theme properties
+  theme?: Theme;
+  themeVariant?: 'primary' | 'secondary' | 'outline' | 'ghost';
 };

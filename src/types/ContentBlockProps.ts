@@ -1,4 +1,4 @@
-import type { ButtonVariant } from './CallToActionElementProps';
+import type { ButtonVariant, Theme } from './CallToActionElementProps';
 import type { ColorVariant, SemanticColor } from '../utils/colorBuilder';
 import type {
   HeadlineElement,
@@ -17,6 +17,8 @@ export interface ContentBlockCTA {
   copy: string;
   href?: string;
   variant?: ButtonVariant;
+  themeVariant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  theme?: Theme;
 }
 
 export type ContentBlockLayout = 'image-left' | 'image-right';

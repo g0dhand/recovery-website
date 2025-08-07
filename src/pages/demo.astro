@@ -1,6 +1,7 @@
 ---
 import ContentBlockResponsive from '../components/ContentBlockResponsive.vue';
 import HeroResponsive from '../components/HeroResponsive.vue';
+import CallToActionElement from '../components/CallToActionElement.vue';
 import ProgressBar from '../components/ProgressBar.vue';
 import Layout from '../layouts/Layout.astro';
 
@@ -28,26 +29,54 @@ const pathImage = {
         <p class="text-lg text-gray-600">Examples of our Hero and ContentBlock components</p>
       </div>
 
-      <!-- Example 1: Full Hero -->
+      <!-- Example 1: Full Hero with New Theme Variants -->
       <HeroResponsive
         client:load
         headline="Welcome to Recovery"
         subheadline="Your journey to healing starts here"
         ctas={[
-          { copy: "Get Started", href: "/self-assessment", variant: "primary" },
-          { copy: "Find Meetings", href: "/meeting-finder", variant: "outline" }
+          { 
+            copy: "Get Started", 
+            href: "/self-assessment", 
+            variant: "primary",
+            themeVariant: "primary",
+            theme: "light"
+          },
+          { 
+            copy: "Find Meetings", 
+            href: "/meeting-finder", 
+            variant: "outline",
+            themeVariant: "outline",
+            theme: "light"
+          }
         ]}
         variant="full"
         backgroundColor="bg-blue-50"
       />
 
-      <!-- Example 2: Compact Hero -->
+      <!-- Example 2: Dark Theme Hero -->
       <HeroResponsive
         client:load
         headline="Find Your Meeting"
         subheadline="Connect with local support groups"
+        ctas={[
+          { 
+            copy: "Search Now", 
+            href: "/meeting-finder", 
+            variant: "primary",
+            themeVariant: "primary",
+            theme: "dark"
+          },
+          { 
+            copy: "Learn More", 
+            href: "/about", 
+            variant: "secondary",
+            themeVariant: "secondary",
+            theme: "dark"
+          }
+        ]}
         variant="compact"
-        backgroundColor="bg-green-50"
+        backgroundColor="bg-gray-900"
       />
 
       <!-- Example 3: Hero with Image -->
@@ -73,6 +102,84 @@ const pathImage = {
         variant="compact"
         backgroundColor="bg-gray-50"
       />
+    </section>
+
+    <!-- Button Theme Variants Demo Section -->
+    <section class="mb-16 bg-white">
+      <div class="text-center py-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Button Theme Variants</h2>
+        <p class="text-lg text-gray-600 mb-8">Examples of our enhanced theming system</p>
+      </div>
+
+      <!-- Light Theme Buttons -->
+      <div class="max-w-4xl mx-auto px-6 py-8 bg-gray-50 rounded-lg mb-8">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">Light Theme</h3>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <CallToActionElement
+            client:load
+            copy="Primary"
+            href="#"
+            themeVariant="primary"
+            theme="light"
+          />
+          <CallToActionElement
+            client:load
+            copy="Secondary"
+            href="#"
+            themeVariant="secondary"
+            theme="light"
+          />
+          <CallToActionElement
+            client:load
+            copy="Outline"
+            href="#"
+            themeVariant="outline"
+            theme="light"
+          />
+          <CallToActionElement
+            client:load
+            copy="Ghost"
+            href="#"
+            themeVariant="ghost"
+            theme="light"
+          />
+        </div>
+      </div>
+
+      <!-- Dark Theme Buttons -->
+      <div class="max-w-4xl mx-auto px-6 py-8 bg-gray-900 rounded-lg">
+        <h3 class="text-2xl font-bold text-white mb-6">Dark Theme</h3>
+        <div class="flex flex-wrap gap-4 justify-center">
+          <CallToActionElement
+            client:load
+            copy="Primary"
+            href="#"
+            themeVariant="primary"
+            theme="dark"
+          />
+          <CallToActionElement
+            client:load
+            copy="Secondary"
+            href="#"
+            themeVariant="secondary"
+            theme="dark"
+          />
+          <CallToActionElement
+            client:load
+            copy="Outline"
+            href="#"
+            themeVariant="outline"
+            theme="dark"
+          />
+          <CallToActionElement
+            client:load
+            copy="Ghost"
+            href="#"
+            themeVariant="ghost"
+            theme="dark"
+          />
+        </div>
+      </div>
     </section>
 
     <!-- ContentBlock Demo Section -->

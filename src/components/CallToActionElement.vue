@@ -11,14 +11,38 @@ const emit = defineEmits<{
   click: [id?: string];
 }>();
 
-const buttonClasses = computed(() =>
-  ButtonStyleBuilder.buildClasses(
+/**
+ * Build button classes with enhanced theming support
+ */
+const buttonClasses = computed(() => {
+  // Use theme-aware classes if themeVariant and theme are provided
+  if (props.themeVariant && props.theme) {
+    return ButtonStyleBuilder.buildThemeClasses(
+      props.themeVariant,
+      props.theme,
+      props.isSelected,
+      props.isDarkTheme
+    );
+  }
+
+  // Use theme-aware classes with defaults if only themeVariant is provided
+  if (props.themeVariant) {
+    return ButtonStyleBuilder.buildThemeClasses(
+      props.themeVariant,
+      'light',
+      props.isSelected,
+      props.isDarkTheme
+    );
+  }
+
+  // Fall back to legacy classes for backward compatibility
+  return ButtonStyleBuilder.buildClasses(
     props.variant,
     props.color,
     props.isDarkTheme,
     props.isSelected
-  )
-);
+  );
+});
 
 const linkClasses = computed(() => {
   return props.textLink

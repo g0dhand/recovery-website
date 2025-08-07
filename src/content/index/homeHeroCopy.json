@@ -15,13 +15,23 @@
     {
       "copy": "Do you have a drinking problem?",
       "href": "#drinking-problem",
-      "variant": "primary"
+      "variant": "primary",
+      "themeVariant": "primary",
+      "theme": "auto"
     },
     {
       "copy": "Talk to an Alcoholic",
       "href": "tel:1-866-783-7712",
-      "variant": "secondary"
+      "variant": "secondary",
+      "themeVariant": "secondary",
+      "theme": "auto"
     },
-    { "copy": "Find a meeting", "href": "/meeting-finder", "variant": "ghost" }
+    {
+      "copy": "Find a meeting",
+      "href": "/meeting-finder",
+      "variant": "ghost",
+      "themeVariant": "ghost",
+      "theme": "auto"
+    }
   ]
 }

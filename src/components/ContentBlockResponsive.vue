@@ -218,6 +218,8 @@ const ctaClasses = computed(() =>
             :href="cta.href"
             :copy="cta.copy"
             :variant="cta.variant"
+            :theme-variant="cta.themeVariant"
+            :theme="cta.theme"
           />
         </nav>
       </div>

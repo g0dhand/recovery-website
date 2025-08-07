@@ -11,12 +11,16 @@
     {
       "copy": "Take the Quiz",
       "href": "/self-assessment",
-      "variant": "primary"
+      "variant": "primary",
+      "themeVariant": "primary",
+      "theme": "light"
     },
     {
       "copy": "Find Resources",
       "href": "/resources",
-      "variant": "outline"
+      "variant": "outline",
+      "themeVariant": "outline",
+      "theme": "light"
     }
   ],
   "image": {
