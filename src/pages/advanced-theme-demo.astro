@@ -1,0 +1,35 @@
+---
+import AdvancedThemeDemoComponent from '../components/AdvancedThemeDemo.vue';
+
+const title = "Advanced Theme Demo - Component & CSS Dark Mode";
+const description = "Demonstration of component-level theme props vs CSS-based dark mode in Vue.js components";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <style>
+      /* Enable CSS-based dark mode */
+      html.dark {
+        color-scheme: dark;
+      }
+      
+      html.light {
+        color-scheme: light;
+      }
+      
+      /* Respect system preference by default */
+      @media (prefers-color-scheme: dark) {
+        html:not(.light) {
+          color-scheme: dark;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <AdvancedThemeDemoComponent client:only="vue" />
+  </body>
+</html>

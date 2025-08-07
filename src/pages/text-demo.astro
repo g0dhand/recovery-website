@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EnhancedTextDemo from '../components/EnhancedTextDemo.vue';
+import type { SEOProps } from '../types/SEOProps';
+
+const seoData: SEOProps = {
+  title: 'Enhanced Text Components Demo',
+  description: 'Demonstration of responsive and theme-aware text components with HeadlineElement and BodyElement',
+  keywords: ['text components', 'responsive design', 'theme support', 'Vue', 'Astro'],
+  ogTitle: 'Enhanced Text Components Demo',
+  ogDescription: 'Demonstration of responsive and theme-aware text components',
+  ogType: 'website'
+};
+---
+
+<Layout seo={seoData}>
+  <EnhancedTextDemo client:load />
+</Layout>

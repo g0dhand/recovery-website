@@ -8,6 +8,7 @@ export const TEXT_SIZES = [
   '3xl',
   '4xl',
   '5xl',
+  '6xl',
 ] as const;
 
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -181,6 +182,7 @@ export class TextStyleBuilder {
       '3xl': 'text-3xl',
       '4xl': 'text-4xl',
       '5xl': 'text-5xl',
+      '6xl': 'text-6xl',
     },
     weight: {
       thin: 'font-thin',
@@ -197,29 +199,29 @@ export class TextStyleBuilder {
       body: {
         primary: {
           light: 'text-gray-700',
-          dark: 'dark:text-gray-300',
+          dark: 'text-gray-300',
         },
         secondary: {
           light: 'text-gray-600',
-          dark: 'dark:text-gray-400',
+          dark: 'text-gray-400',
         },
         muted: {
           light: 'text-gray-500',
-          dark: 'dark:text-gray-500',
+          dark: 'text-gray-500',
         },
       },
       headline: {
         primary: {
           light: 'text-gray-900',
-          dark: 'dark:text-white',
+          dark: 'text-white',
         },
         secondary: {
           light: 'text-gray-800',
-          dark: 'dark:text-gray-100',
+          dark: 'text-gray-100',
         },
         accent: {
           light: 'text-teal-600',
-          dark: 'dark:text-teal-400',
+          dark: 'text-teal-400',
         },
       },
     },
@@ -322,10 +324,6 @@ export class TextStyleBuilder {
     } else {
       const themeColor = this.config.colors.body.secondary[theme];
       classes.push(themeColor);
-      // Add dark mode class if light theme selected
-      if (theme === 'light') {
-        classes.push(this.config.colors.body.secondary.dark);
-      }
     }
 
     classes.push(defaults.spacing);
@@ -382,10 +380,6 @@ export class TextStyleBuilder {
     } else {
       const themeColor = this.config.colors.headline.primary[theme];
       classes.push(themeColor);
-      // Add dark mode class if light theme selected
-      if (theme === 'light') {
-        classes.push(this.config.colors.headline.primary.dark);
-      }
     }
 
     classes.push(defaults.spacing);
@@ -400,7 +394,8 @@ export class TextStyleBuilder {
     theme: Theme = 'light'
   ): string {
     const colors = this.config.colors.body[variant];
-    return theme === 'light' ? `${colors.light} ${colors.dark}` : colors.dark;
+    // Only return the appropriate theme color, not both
+    return colors[theme];
   }
 
   /**
@@ -411,7 +406,8 @@ export class TextStyleBuilder {
     theme: Theme = 'light'
   ): string {
     const colors = this.config.colors.headline[variant];
-    return theme === 'light' ? `${colors.light} ${colors.dark}` : colors.dark;
+    // Only return the appropriate theme color, not both
+    return colors[theme];
   }
 
   static getDefaultBodyElement(): BodyElement {
