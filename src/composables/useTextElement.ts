@@ -1,6 +1,3 @@
-
-
-
 import { computed } from 'vue';
 import { ColorBuilder } from '../utils/colorBuilder';
 import { TextStyleBuilder } from '../utils/textStyles';
