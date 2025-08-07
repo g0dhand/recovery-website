@@ -2,18 +2,42 @@
 import { computed } from 'vue';
 import { useResponsiveDesign } from '../composables/useResponsiveDesign';
 import { HeroAccessibilityBuilder } from '../utils/heroAccessibility';
+import { TextStyleBuilder } from '../utils/textStyles';
 import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
 import HeroImage from './HeroImage.vue';
 import type { ButtonVariant } from '../types/CallToActionElementProps';
 import type { HeroElementProps } from '../types/HeroElementProps';
-import type { TextSize } from '../utils/textStyles';
 
 const props = defineProps<HeroElementProps>();
 
+// Computed theme values with intelligent defaults
+const resolvedTheme = computed(() => {
+  // If theme is explicitly provided, use it
+  if (props.theme && props.theme !== 'auto') {
+    return props.theme;
+  }
+
+  // Auto theme detection based on context
+  if (props.theme === 'auto' || !props.theme) {
+    // Default: use dark theme when there's a background image, light otherwise
+    return props.image ? 'dark' : 'light';
+  }
+
+  return 'light';
+});
+
+const headlineThemeVariant = computed(
+  () => props.headlineThemeVariant || 'primary'
+);
+
+const subheadlineThemeVariant = computed(
+  () => props.subheadlineThemeVariant || 'secondary'
+);
+
 // Modern responsive design approach
-const { getResponsiveClasses, getResponsiveValue } = useResponsiveDesign({
+const { getResponsiveClasses } = useResponsiveDesign({
   breakpoints: {
     tablet: 768,
     desktop: 1024,
@@ -190,24 +214,26 @@ const ctaClasses = computed(() =>
   })
 );
 
-// Responsive text sizes
-const headlineSize = computed(
-  (): TextSize =>
-    getResponsiveValue({
-      mobile: '3xl' as TextSize,
-      tablet: '4xl' as TextSize,
-      desktop: '5xl' as TextSize,
-    })
-);
+// Responsive text sizes using enhanced TextStyleBuilder
+const headlineResponsiveSize = TextStyleBuilder.createResponsiveSize({
+  xs: '2xl',
+  sm: '3xl',
+  md: '4xl',
+  lg: '5xl',
+  xl: '6xl',
+});
 
-const subheadlineSize = computed(
-  (): TextSize =>
-    getResponsiveValue({
-      mobile: 'lg' as TextSize,
-      tablet: 'xl' as TextSize,
-      desktop: 'xl' as TextSize,
-    })
-);
+const headlineResponsiveWeight = TextStyleBuilder.createResponsiveWeight({
+  xs: 'bold',
+  lg: 'extrabold',
+});
+
+const subheadlineResponsiveSize = TextStyleBuilder.createResponsiveSize({
+  xs: 'base',
+  sm: 'lg',
+  md: 'xl',
+  lg: 'xl',
+});
 
 // Background classes for animated background
 const backgroundClasses = computed(() => [
@@ -250,10 +276,10 @@ const backgroundClasses = computed(() => [
       <HeadlineElement
         :id="headlineAttrs.id"
         as="h1"
-        :size="headlineSize"
-        weight="bold"
-        :color="props.image ? 'white' : 'primary'"
-        :color-variant="props.image ? 'normal' : 'dark'"
+        :responsive-size="headlineResponsiveSize"
+        :responsive-weight="headlineResponsiveWeight"
+        :theme-color-variant="headlineThemeVariant"
+        :theme="resolvedTheme"
         :copy="props.headline"
         :role="headlineAttrs.role"
         :aria-level="headlineAttrs.ariaLevel"
@@ -264,10 +290,10 @@ const backgroundClasses = computed(() => [
       <BodyElement
         :id="subheadlineAttrs.id"
         as="p"
-        :size="subheadlineSize"
+        :responsive-size="subheadlineResponsiveSize"
         weight="normal"
-        :color="props.image ? 'white' : 'secondary'"
-        :color-variant="props.image ? 'normal' : 'normal'"
+        :theme-color-variant="subheadlineThemeVariant"
+        :theme="resolvedTheme"
         :copy="props.subheadline"
       />
     </div>

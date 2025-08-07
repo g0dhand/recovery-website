@@ -1,6 +1,7 @@
 import type { CallToActionElementProps } from './CallToActionElementProps';
 
 export type HeroVariant = 'full' | 'compact';
+export type HeroTheme = 'light' | 'dark' | 'auto';
 
 export interface HeroImage {
   src: string;
@@ -20,4 +21,8 @@ export interface HeroElementProps {
     href: string;
     variant: CallToActionElementProps['variant'];
   }>;
+  // Theme props for headless component flexibility
+  theme?: HeroTheme;
+  headlineThemeVariant?: 'primary' | 'secondary' | 'accent';
+  subheadlineThemeVariant?: 'primary' | 'secondary' | 'muted';
 }

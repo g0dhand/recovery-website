@@ -8,12 +8,31 @@ import Layout from '../layouts/Layout.astro';
 import type { ContentBlockProps } from '../types/ContentBlockProps';
 import type { HeroElementProps } from '../types/HeroElementProps';
 import type { SEOProps } from '../types/SEOProps';
+
+// Type the imported JSON data
+const typedHeroCopy = heroCopy as HeroElementProps;
+const typedContentBlockCopy = contentBlockCopy as ContentBlockProps;
+const typedHomeSEO = homeSEO as SEOProps;
 ---
 
-<Layout seo={homeSEO as SEOProps}>
-  <HeroResponsive client:load {...(heroCopy as HeroElementProps)} />
+<Layout seo={typedHomeSEO}>
+  <!-- 
+    100% Headless Hero: All theming and content decisions come from homeHeroCopy.json
+    - Content, theme strategy, and visual hierarchy defined in data layer
+    - Zero hardcoded presentation logic in component usage
+  -->
+  <HeroResponsive 
+    client:load 
+    {...typedHeroCopy}
+  />
+
+  <!-- 
+    100% Headless ContentBlock: All theming and content decisions come from homeContentBlockCopy.json
+    - Brand colors, visual hierarchy, and content strategy defined in data layer
+    - Complete separation of content and presentation concerns
+  -->
   <ContentBlockResponsive
     client:load
-    {...(contentBlockCopy as ContentBlockProps)}
+    {...typedContentBlockCopy}
   />
 </Layout>

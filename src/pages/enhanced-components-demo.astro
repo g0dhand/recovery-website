@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroResponsive from '../components/HeroResponsive.vue';
+import ContentBlockResponsive from '../components/ContentBlockResponsive.vue';
+import type { SEOProps } from '../types/SEOProps';
+
+const seoData: SEOProps = {
+  title: 'Enhanced Components Demo',
+  description: 'Demonstration of HeroResponsive and ContentBlockResponsive with enhanced responsive and theme features',
+  keywords: ['responsive design', 'theme support', 'Vue', 'Astro', 'components'],
+  ogTitle: 'Enhanced Components Demo',
+  ogDescription: 'See the enhanced responsive and theme capabilities in action',
+  ogType: 'website'
+};
+---
+
+<Layout seo={seoData}>
+  <!-- Enhanced Hero with explicit theme control -->
+  <HeroResponsive
+    headline="Headless Theme Control Demo"
+    subheadline="This hero demonstrates explicit theme control. The parent component now decides the theming strategy, not the component itself. Perfect for headless design systems."
+    variant="full"
+    backgroundColor="bg-gradient-to-br from-teal-500 to-blue-600"
+    theme="dark"
+    headline-theme-variant="accent"
+    subheadline-theme-variant="primary"
+    image={{
+      src: "/images/group-therapy-session.jpg",
+      alt: "Group therapy session",
+      width: 800,
+      height: 600
+    }}
+    ctas={[
+      {
+        href: "/text-demo",
+        copy: "View Text Demo",
+        variant: "primary"
+      },
+      {
+        href: "/advanced-theme-demo", 
+        copy: "Advanced Theme Demo",
+        variant: "secondary"
+      }
+    ]}
+    client:load
+  />
+
+  <!-- Auto theme detection (smart defaults) -->
+  <HeroResponsive
+    headline="Auto Theme Detection"
+    subheadline="This hero uses theme='auto' to intelligently choose themes based on context. No background image = light theme automatically."
+    variant="compact"
+    theme="auto"
+    headline-theme-variant="primary"
+    subheadline-theme-variant="secondary"
+    ctas={[
+      {
+        href: "/enhanced-components-demo",
+        copy: "Smart Theming",
+        variant: "primary"
+      }
+    ]}
+    client:load
+  />
+
+  <!-- Content blocks with different theme configurations -->
+  <ContentBlockResponsive
+    headline="Explicit Light Theme Control"
+    sub-headline="Parent-Controlled Theme Variants"
+    copy="This content block explicitly uses light theme with custom color variants. The parent component has full control over how the child text components are themed, making it perfect for design systems."
+    layout="image-right"
+    theme="light"
+    headline-theme-variant="primary"
+    sub-headline-theme-variant="accent"
+    copy-theme-variant="secondary"
+    image={{
+      src: "/images/ct-aa-area-11-logo.png",
+      alt: "CT AA Area 11 Logo",
+      width: 400,
+      height: 300
+    }}
+    ctas={[
+      {
+        href: "/text-demo",
+        copy: "Explore Theme Control",
+        variant: "primary"
+      }
+    ]}
+    client:load
+  />
+
+  <!-- Dark themed content block -->
+  <div class="bg-gray-900 py-16">
+    <ContentBlockResponsive
+      headline="Dark Theme Content Block"
+      copy="This content block uses an explicit dark theme and demonstrates how the parent component controls all theming decisions. The text components receive their theme props and render accordingly."
+      layout="image-left"
+      theme="dark"
+      headline-theme-variant="primary"
+      copy-theme-variant="secondary"
+      image={{
+        src: "/images/group-therapy-session.jpg",
+        alt: "Dark theme example",
+        width: 400,
+        height: 300
+      }}
+      ctas={[
+        {
+          href: "/advanced-theme-demo",
+          copy: "See More Examples",
+          variant: "secondary"
+        }
+      ]}
+      client:load
+    />
+  </div>
+
+  <!-- Auto theme content block -->
+  <ContentBlockResponsive
+    headline="Auto Theme Content Block"
+    sub-headline="Smart Default Behavior"
+    copy="This content block uses theme='auto' which defaults to light theme for content blocks. The component makes intelligent decisions when the parent doesn't specify explicit theming."
+    layout="image-right"
+    theme="auto"
+    headline-theme-variant="secondary"
+    sub-headline-theme-variant="accent"
+    copy-theme-variant="muted"
+    image={{
+      src: "/images/ct-aa-area-11-logo.png",
+      alt: "Auto theme example",
+      width: 400,
+      height: 300
+    }}
+    ctas={[
+      {
+        href: "/",
+        copy: "Back to Home",
+        variant: "primary"
+      }
+    ]}
+    client:load
+  />
+</Layout>

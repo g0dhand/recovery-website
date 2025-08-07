@@ -20,6 +20,7 @@ export interface ContentBlockCTA {
 }
 
 export type ContentBlockLayout = 'image-left' | 'image-right';
+export type ContentBlockTheme = 'light' | 'dark' | 'auto';
 
 export interface ContentBlockProps {
   id?: string;
@@ -47,4 +48,10 @@ export interface ContentBlockProps {
   image?: ContentBlockImage;
   layout?: ContentBlockLayout;
   className?: string;
+
+  // Theme props for headless component flexibility
+  theme?: ContentBlockTheme;
+  headlineThemeVariant?: 'primary' | 'secondary' | 'accent';
+  subHeadlineThemeVariant?: 'primary' | 'secondary' | 'accent';
+  copyThemeVariant?: 'primary' | 'secondary' | 'muted';
 }

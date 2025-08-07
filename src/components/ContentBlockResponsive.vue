@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useResponsiveDesign } from '../composables/useResponsiveDesign';
+import { TextStyleBuilder } from '../utils/textStyles';
 import BodyElement from './BodyElement.vue';
 import CallToActionElement from './CallToActionElement.vue';
 import HeadlineElement from './HeadlineElement.vue';
@@ -18,7 +19,32 @@ const props = withDefaults(defineProps<ContentBlockProps>(), {
   copySize: 'lg', // Body copy should be readable but not oversized
   copyWeight: 'normal',
   layout: 'image-left',
+  theme: 'light', // Default theme for content blocks
 });
+
+// Computed theme values with intelligent defaults
+const resolvedTheme = computed(() => {
+  if (props.theme && props.theme !== 'auto') {
+    return props.theme;
+  }
+
+  // Auto theme detection - content blocks typically use light theme
+  if (props.theme === 'auto') {
+    return 'light';
+  }
+
+  return 'light';
+});
+
+const headlineThemeVariant = computed(
+  () => props.headlineThemeVariant || 'primary'
+);
+
+const subHeadlineThemeVariant = computed(
+  () => props.subHeadlineThemeVariant || 'secondary'
+);
+
+const copyThemeVariant = computed(() => props.copyThemeVariant || 'primary');
 
 // Modern responsive design approach
 const { getResponsiveClasses, getResponsiveValue } = useResponsiveDesign({
@@ -29,6 +55,31 @@ const { getResponsiveClasses, getResponsiveValue } = useResponsiveDesign({
 });
 
 const containerRef = ref<globalThis.HTMLElement>();
+
+// Enhanced responsive text configurations
+const headlineResponsiveSize = TextStyleBuilder.createResponsiveSize({
+  xs: 'xl',
+  sm: '2xl',
+  md: '3xl',
+  lg: '4xl',
+});
+
+const headlineResponsiveWeight = TextStyleBuilder.createResponsiveWeight({
+  xs: 'semibold',
+  md: 'bold',
+});
+
+const subHeadlineResponsiveSize = TextStyleBuilder.createResponsiveSize({
+  xs: 'lg',
+  sm: 'xl',
+  md: 'xl',
+});
+
+const copyResponsiveSize = TextStyleBuilder.createResponsiveSize({
+  xs: 'base',
+  sm: 'lg',
+  md: 'lg',
+});
 
 // Computed properties
 const hasImage = computed(() => Boolean(props.image));
@@ -134,29 +185,29 @@ const ctaClasses = computed(() =>
       <div :class="contentClasses">
         <HeadlineElement
           :copy="props.headline"
-          :size="props.headlineSize"
-          :weight="props.headlineWeight"
-          :color="props.headlineColor"
-          :color-variant="props.headlineColorVariant"
+          :responsive-size="headlineResponsiveSize"
+          :responsive-weight="headlineResponsiveWeight"
+          :theme-color-variant="headlineThemeVariant"
+          :theme="resolvedTheme"
           :as="props.headlineAs"
         />
 
         <HeadlineElement
           v-if="props.subHeadline"
           :copy="props.subHeadline"
-          :size="props.subHeadlineSize"
-          :weight="props.subHeadlineWeight"
-          :color="props.subHeadlineColor"
-          :color-variant="props.subHeadlineColorVariant"
+          :responsive-size="subHeadlineResponsiveSize"
+          weight="semibold"
+          :theme-color-variant="subHeadlineThemeVariant"
+          :theme="resolvedTheme"
           as="h3"
         />
 
         <BodyElement
           :copy="props.copy"
-          :size="props.copySize"
-          :weight="props.copyWeight"
-          :color="props.copyColor"
-          :color-variant="props.copyColorVariant"
+          :responsive-size="copyResponsiveSize"
+          weight="normal"
+          :theme-color-variant="copyThemeVariant"
+          :theme="resolvedTheme"
           as="p"
         />
 

@@ -198,30 +198,30 @@ export class TextStyleBuilder {
     colors: {
       body: {
         primary: {
-          light: 'text-gray-700',
-          dark: 'text-gray-300',
-        },
-        secondary: {
-          light: 'text-gray-600',
-          dark: 'text-gray-400',
-        },
-        muted: {
-          light: 'text-gray-500',
-          dark: 'text-gray-500',
-        },
-      },
-      headline: {
-        primary: {
-          light: 'text-gray-900',
+          light: 'text-black',
           dark: 'text-white',
         },
         secondary: {
           light: 'text-gray-800',
+          dark: 'text-gray-200',
+        },
+        muted: {
+          light: 'text-gray-600',
+          dark: 'text-gray-400',
+        },
+      },
+      headline: {
+        primary: {
+          light: 'text-teal-600',
+          dark: 'text-white',
+        },
+        secondary: {
+          light: 'text-gray-900',
           dark: 'text-gray-100',
         },
         accent: {
-          light: 'text-teal-600',
-          dark: 'text-teal-400',
+          light: 'text-blue-600',
+          dark: 'text-blue-400',
         },
       },
     },
@@ -229,14 +229,14 @@ export class TextStyleBuilder {
       body: {
         size: 'lg',
         weight: 'normal',
-        color: 'text-gray-600',
+        color: 'text-black',
         spacing: 'mb-6',
         element: 'p',
       },
       headline: {
         size: '3xl',
         weight: 'bold',
-        color: 'text-gray-900',
+        color: 'text-black',
         spacing: 'mb-4',
         element: 'h1',
       },
