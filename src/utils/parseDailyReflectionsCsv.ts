@@ -6,7 +6,7 @@ export async function parseDailyReflectionsCsv(): Promise<DailyReflection[]> {
   const csvText = await response.text();
   const lines = csvText.split(/\r?\n/).filter(Boolean);
   const rows = lines.slice(1); // skip the header row
-  console.log('[parseDailyReflectionsCsv] Loaded rows:', rows.length);
+
   // Use a robust CSV parser to handle quoted fields with commas/newlines
   function parseCsvLine(line: string): string[] {
     const result: string[] = [];
@@ -44,6 +44,5 @@ export async function parseDailyReflectionsCsv(): Promise<DailyReflection[]> {
       thought: cols[6],
     };
   });
-  console.log('[parseDailyReflectionsCsv] First parsed:', parsed[0]);
   return parsed;
 }

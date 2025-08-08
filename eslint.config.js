@@ -30,6 +30,7 @@ export default [
         clearTimeout: 'readonly',
         setInterval: 'readonly',
         clearInterval: 'readonly',
+        fetch: 'readonly', // Add fetch as a global
         // Node.js globals for build tools
         process: 'readonly',
         Buffer: 'readonly',
