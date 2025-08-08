@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { ButtonStyleBuilder } from '../utils/buttonStyles';
+import { ButtonStyleBuilder } from '../../utils/buttonStyles';
 import Icon from './Icon.vue';
-import type { CallToActionElementProps } from '../types/CallToActionElementProps';
+import type { CallToActionElementProps } from '../../types/CallToActionElementProps';
 
 const props = defineProps<CallToActionElementProps>();
 

@@ -4,9 +4,9 @@
 -->
 <script setup lang="ts">
 import { ref } from 'vue';
-import { TextStyleBuilder } from '../utils/textStyles';
-import BodyElement from './BodyElement.vue';
-import HeadlineElement from './HeadlineElement.vue';
+import { TextStyleBuilder } from '../../utils/textStyles';
+import BodyElement from '../ui/BodyElement.vue';
+import HeadlineElement from '../ui/HeadlineElement.vue';
 
 // Theme toggle for demonstration
 const currentTheme = ref<'light' | 'dark'>('light');

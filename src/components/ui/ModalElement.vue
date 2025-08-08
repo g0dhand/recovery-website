@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ModalElementProps } from '../types/ModalElementProps';
+import type { ModalElementProps } from '../../types/ModalElementProps';
 
 const _props = withDefaults(defineProps<ModalElementProps>(), {
   backdropClasses: '',

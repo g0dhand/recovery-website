@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { TextStyleBuilder } from '../utils/textStyles';
-import BodyElement from './BodyElement.vue';
-import CallToActionElement from './CallToActionElement.vue';
-import type { BannerElementProps } from '../types/BannerElementProps';
+import { TextStyleBuilder } from '../../../utils/textStyles';
+import BodyElement from '../../ui/BodyElement.vue';
+import CallToActionElement from '../../ui/CallToActionElement.vue';
+import type { BannerElementProps } from '../../../types/BannerElementProps';
 
 const props = defineProps<BannerElementProps>();
 

@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useQuizContainer } from '../../composables/useQuizContainer';
-import { useResponsiveDesign } from '../../composables/useResponsiveDesign';
-import { QuizContainerAccessibilityBuilder } from '../../utils/quizContainerAccessibility';
-import BodyElement from '../BodyElement.vue';
-import CallToActionElement from '../CallToActionElement.vue';
-import HeadlineElement from '../HeadlineElement.vue';
-import ModalElementResponsive from '../ModalElementResponsive.vue';
-import ProgressBar from '../ProgressBar.vue';
+import { useQuizContainer } from '../../../composables/useQuizContainer';
+import { useResponsiveDesign } from '../../../composables/useResponsiveDesign';
+import { QuizContainerAccessibilityBuilder } from '../../../utils/quizContainerAccessibility';
+import BodyElement from '../../ui/BodyElement.vue';
+import CallToActionElement from '../../ui/CallToActionElement.vue';
+import HeadlineElement from '../../ui/HeadlineElement.vue';
+import ModalElementResponsive from '../../ui/ModalElementResponsive.vue';
+import ProgressBar from '../../ui/ProgressBar.vue';
 import QuizElementResponsive from './QuizElementResponsive.vue';
-import type { ButtonVariant } from '../../types/CallToActionElementProps';
-import type { QuizContainerProps } from '../../types/QuizContainerProps';
+import type { ButtonVariant } from '../../../types/CallToActionElementProps';
+import type { QuizContainerProps } from '../../../types/QuizContainerProps';
 
 const props = defineProps<QuizContainerProps>();
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import OptimizedImage from './OptimizedImage.vue';
-import type { HeroImageProps } from '../types/HeroImageProps';
+import type { HeroImageProps } from '../../types/HeroImageProps';
 
 const props = defineProps<HeroImageProps>();
 

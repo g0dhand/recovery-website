@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue';
-import { useDailyReflectionsStyles } from '../composables/useDailyReflectionsStyles';
-import { useDateSelection } from '../composables/useDateSelection';
-import { useReflectionData } from '../composables/useReflectionData';
-import { parseDailyReflectionsCsv } from '../utils/parseDailyReflectionsCsv';
-import BodyElement from './BodyElement.vue';
-import HeadlineElement from './HeadlineElement.vue';
+import { useDailyReflectionsStyles } from '../../composables/useDailyReflectionsStyles';
+import { useDateSelection } from '../../composables/useDateSelection';
+import { useReflectionData } from '../../composables/useReflectionData';
+import { parseDailyReflectionsCsv } from '../../utils/parseDailyReflectionsCsv';
+import BodyElement from '../ui/BodyElement.vue';
+import HeadlineElement from '../ui/HeadlineElement.vue';
 import type {
   DailyReflectionsProps,
   DailyReflection,
-} from '../types/dailyReflections';
+} from '../../types/dailyReflections';
 
 // Props
 const props = withDefaults(defineProps<DailyReflectionsProps>(), {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useTextElement } from '../composables/useTextElement';
-import type { HeadlineElementProps } from '../types/HeadlineElementProps';
+import { useTextElement } from '../../composables/useTextElement';
+import type { HeadlineElementProps } from '../../types/HeadlineElementProps';
 
 const props = defineProps<HeadlineElementProps>();
 const { textClasses, elementType } = useTextElement(props, 'headline');

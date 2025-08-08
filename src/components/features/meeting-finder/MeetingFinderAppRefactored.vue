@@ -209,7 +209,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import LocationControl from '../LocationControl.vue';
+import LocationControl from '../../common/LocationControl.vue';
 import { useMeetingFinder } from './composables/useMeetingFinder';
 import MeetingAdvancedFilters from './MeetingAdvancedFilters.vue';
 import MeetingDetailsModal from './MeetingDetailsModal.vue';
@@ -222,7 +222,7 @@ import MeetingSearchBar from './MeetingSearchBar.vue';
 import MeetingSortDropdown from './MeetingSortDropdown.vue';
 import MeetingViewToggle from './MeetingViewToggle.vue';
 import type { SortOption } from './interfaces';
-import type { MeetingSearchFilters } from '../../types/meeting';
+import type { MeetingSearchFilters } from '../../../types/meeting';
 
 // Main composable that coordinates all functionality
 const meetingFinder = useMeetingFinder();

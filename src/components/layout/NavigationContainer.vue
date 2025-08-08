@@ -22,12 +22,12 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
-import '../styles/navigationGlobal.css';
-import { getNavigationItemsWithActiveState } from '../utils/navigationHelpers';
+import '../../styles/navigationGlobal.css';
+import { getNavigationItemsWithActiveState } from '../../utils/navigationHelpers';
 import MobileMenuToggle from './MobileMenuToggle.vue';
 import NavigationBrand from './NavigationBrand.vue';
 import NavigationMenu from './NavigationMenu.vue';
-import type { NavigationItem, BrandConfig } from '../data/navigationData';
+import type { NavigationItem, BrandConfig } from '../../data/navigationData';
 
 interface NavigationItemWithState extends NavigationItem {
   isActive: boolean;

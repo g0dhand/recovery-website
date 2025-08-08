@@ -19,8 +19,8 @@
 import {
   getNavigationLinkClasses,
   getAriaCurrent,
-} from '../utils/navigationHelpers';
-import type { NavigationItem } from '../data/navigationData';
+} from '../../utils/navigationHelpers';
+import type { NavigationItem } from '../../data/navigationData';
 
 interface NavigationItemWithState extends NavigationItem {
   isActive: boolean;

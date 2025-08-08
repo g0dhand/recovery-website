@@ -541,9 +541,9 @@
 </template>
 
 <script setup lang="ts">
-import Icon from '../Icon.vue';
-import ModalElement from '../ModalElement.vue';
-import type { Meeting } from '../../types/meeting';
+import Icon from '../../ui/Icon.vue';
+import ModalElement from '../../ui/ModalElement.vue';
+import type { Meeting } from '../../../types/meeting';
 
 interface Props {
   isVisible: boolean;

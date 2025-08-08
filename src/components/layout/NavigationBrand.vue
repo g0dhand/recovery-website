@@ -14,8 +14,8 @@
 </template>
 
 <script setup lang="ts">
-import OptimizedImage from './OptimizedImage.vue';
-import type { BrandConfig } from '../data/navigationData';
+import OptimizedImage from '../common/OptimizedImage.vue';
+import type { BrandConfig } from '../../data/navigationData';
 
 interface Props {
   config: BrandConfig;

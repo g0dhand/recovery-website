@@ -1,5 +1,5 @@
 ---
-import HeroResponsive from "../components/HeroResponsive.vue";
+import HeroResponsive from "../components/common/HeroResponsive.vue";
 import Layout from "../layouts/Layout.astro";
 import type { HeroElementProps } from "../types/HeroElementProps";
 import type { SEOProps } from "../types/SEOProps";
@@ -9,7 +9,7 @@ import meetingFinderSEO from "../content/seo/meetingFinderSEO.json";
 <script>
   // Import Vue and components after the page loads
   import { createApp } from 'vue';
-  import MeetingFinderAppResponsive from '../components/MeetingFinderAppResponsive.vue';
+  import MeetingFinderAppResponsive from '../components/features/MeetingFinderAppResponsive.vue';
 
   // Mount the Vue app when the page loads
   document.addEventListener('DOMContentLoaded', () => {

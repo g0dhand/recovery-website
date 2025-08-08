@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useResponsiveDesign } from '../composables/useResponsiveDesign';
-import { HeroAccessibilityBuilder } from '../utils/heroAccessibility';
-import { TextStyleBuilder } from '../utils/textStyles';
-import BodyElement from './BodyElement.vue';
-import CallToActionElement from './CallToActionElement.vue';
-import HeadlineElement from './HeadlineElement.vue';
+import { useResponsiveDesign } from '../../composables/useResponsiveDesign';
+import { HeroAccessibilityBuilder } from '../../utils/heroAccessibility';
+import { TextStyleBuilder } from '../../utils/textStyles';
+import BodyElement from '../ui/BodyElement.vue';
+import CallToActionElement from '../ui/CallToActionElement.vue';
+import HeadlineElement from '../ui/HeadlineElement.vue';
 import HeroImage from './HeroImage.vue';
-import type { ButtonVariant } from '../types/CallToActionElementProps';
-import type { HeroElementProps } from '../types/HeroElementProps';
+import type { ButtonVariant } from '../../types/CallToActionElementProps';
+import type { HeroElementProps } from '../../types/HeroElementProps';
 
 const props = defineProps<HeroElementProps>();
 

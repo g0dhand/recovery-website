@@ -199,8 +199,8 @@
 
 <script setup lang="ts">
 import { watch } from 'vue';
-import { useGeolocation } from '../composables/useGeolocation';
-import type { GeolocationError } from '../services/GeolocationService';
+import { useGeolocation } from '../../composables/useGeolocation';
+import type { GeolocationError } from '../../services/GeolocationService';
 
 // Props
 interface Props {

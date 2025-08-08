@@ -207,10 +207,10 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useResponsiveDesign } from '../../composables/useResponsiveDesign';
-import { formatMeetingTime } from '../../utils/meeting-utils';
-import Icon from '../Icon.vue';
-import type { Meeting } from '../../types/meeting';
+import { useResponsiveDesign } from '../../../composables/useResponsiveDesign';
+import { formatMeetingTime } from '../../../utils/meeting-utils';
+import Icon from '../../ui/Icon.vue';
+import type { Meeting } from '../../../types/meeting';
 
 // Props
 interface Props {

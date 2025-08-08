@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useResponsiveDesign } from '../composables/useResponsiveDesign';
-import type { ModalElementProps } from '../types/ModalElementProps';
+import { useResponsiveDesign } from '../../composables/useResponsiveDesign';
+import type { ModalElementProps } from '../../types/ModalElementProps';
 
 const props = withDefaults(defineProps<ModalElementProps>(), {
   backdropClasses: '',

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useResponsiveDesign } from '../composables/useResponsiveDesign';
-import { TextStyleBuilder } from '../utils/textStyles';
-import BodyElement from './BodyElement.vue';
-import CallToActionElement from './CallToActionElement.vue';
-import HeadlineElement from './HeadlineElement.vue';
+import { useResponsiveDesign } from '../../composables/useResponsiveDesign';
+import { TextStyleBuilder } from '../../utils/textStyles';
+import BodyElement from '../ui/BodyElement.vue';
+import CallToActionElement from '../ui/CallToActionElement.vue';
+import HeadlineElement from '../ui/HeadlineElement.vue';
 import OptimizedImage from './OptimizedImage.vue';
-import type { ContentBlockProps } from '../types/ContentBlockProps';
+import type { ContentBlockProps } from '../../types/ContentBlockProps';
 
 const props = withDefaults(defineProps<ContentBlockProps>(), {
   headlineSize: '3xl', // Main content block headlines (not hero-level)

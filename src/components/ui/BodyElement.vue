@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useTextElement } from '../composables/useTextElement';
-import type { BodyElementProps } from '../types/BodyElementProps';
+import { useTextElement } from '../../composables/useTextElement';
+import type { BodyElementProps } from '../../types/BodyElementProps';
 
 const props = defineProps<BodyElementProps>();
 const { textClasses, elementType } = useTextElement(props, 'body');

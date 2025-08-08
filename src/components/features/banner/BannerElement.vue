@@ -3,11 +3,11 @@ import { computed } from 'vue';
 import {
   useBannerVisibility,
   validateBannerProps,
-} from '../composables/useBannerVisibility';
-import { buildBannerClasses } from '../utils/bannerStyles';
+} from '../../../composables/useBannerVisibility';
+import { buildBannerClasses } from '../../../utils/bannerStyles';
+import ShimmerContainer from '../../common/ShimmerContainer.vue';
 import BannerContent from './BannerContent.vue';
-import ShimmerContainer from './ShimmerContainer.vue';
-import type { BannerElementProps } from '../types/BannerElementProps';
+import type { BannerElementProps } from '../../../types/BannerElementProps';
 
 const props = withDefaults(defineProps<BannerElementProps>(), {
   isActive: false,

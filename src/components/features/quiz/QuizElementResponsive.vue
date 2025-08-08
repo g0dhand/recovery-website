@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useResponsiveDesign } from '../../composables/useResponsiveDesign';
-import CallToActionElement from '../CallToActionElement.vue';
-import type { QuizElementProps } from '../../types/QuizElementProps';
+import { useResponsiveDesign } from '../../../composables/useResponsiveDesign';
+import CallToActionElement from '../../ui/CallToActionElement.vue';
+import type { QuizElementProps } from '../../../types/QuizElementProps';
 
 const props = defineProps<QuizElementProps>();
 

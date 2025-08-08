@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import CallToActionElement from '../CallToActionElement.vue';
+import CallToActionElement from '../../ui/CallToActionElement.vue';
 
 // Props
 interface Props {
