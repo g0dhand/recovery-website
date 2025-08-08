@@ -2,7 +2,7 @@ import type { DailyReflection } from '../types/dailyReflections';
 
 export async function parseDailyReflectionsCsv(): Promise<DailyReflection[]> {
   // Dynamically import the CSV as text
-  const response = await fetch('/wp_DailyReflections.csv');
+  const response = await fetch('/data/wp_DailyReflections.csv');
   const csvText = await response.text();
   const lines = csvText.split(/\r?\n/).filter(Boolean);
   const rows = lines.slice(1); // skip the header row

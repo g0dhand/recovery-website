@@ -13,22 +13,22 @@
   },
   "ctas": [
     {
-      "copy": "Do you have a drinking problem?",
-      "href": "#drinking-problem",
+      "copy": "Call an Alcoholic",
+      "href": "tel:1-866-783-7712",
       "variant": "primary",
       "themeVariant": "primary",
       "theme": "auto"
     },
     {
-      "copy": "Talk to an Alcoholic",
-      "href": "tel:1-866-783-7712",
+      "copy": "Find a meeting",
+      "href": "/meeting-finder",
       "variant": "secondary",
       "themeVariant": "secondary",
       "theme": "auto"
     },
     {
-      "copy": "Find a meeting",
-      "href": "/meeting-finder",
+      "copy": "Do you have a drinking problem?",
+      "href": "#drinking-problem",
       "variant": "ghost",
       "themeVariant": "ghost",
       "theme": "auto"
