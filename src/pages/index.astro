@@ -1,6 +1,6 @@
 ---
 import ContentBlockResponsive from '../components/ContentBlockResponsive.vue';
-import DailyReflections from '../components/DailyReflections.vue';
+import DailyReflectionViewer from '../components/DailyReflectionsViewer.vue';
 import HeroResponsive from '../components/HeroResponsive.vue';
 import contentBlockCopy from '../content/index/homeContentBlockCopy.json';
 import heroCopy from '../content/index/homeHeroCopy.json';
@@ -37,7 +37,7 @@ const typedHomeSEO = homeSEO as SEOProps;
     {...typedContentBlockCopy}
   />
 
-  <DailyReflections
+  <DailyReflectionViewer
     client:load
   />
 </Layout>
