@@ -4,6 +4,8 @@ export interface NavigationItem {
   label: string;
   title: string;
   isExternal?: boolean;
+  submenu?: NavigationItem[];
+  icon?: string;
 }
 
 export interface BrandConfig {
@@ -22,13 +24,113 @@ export interface BrandConfig {
 export const navigationItems: NavigationItem[] = [
   {
     href: '/meeting-finder',
-    label: 'Meeting Finder',
+    label: 'Find meetings',
     title: 'Find recovery meetings',
   },
   {
     href: '/self-assessment',
     label: 'Self Assessment',
     title: 'Take self assessment quiz',
+    icon: 'check',
+  },
+  {
+    href: '/resources',
+    label: 'Resources',
+    title: 'Explore recovery resources',
+    submenu: [
+      {
+        href: '/resources/newcomers',
+        label: 'Newcomers',
+        title: 'Resources for newcomers to AA',
+      },
+      {
+        href: '/resources/young-people',
+        label: 'Young People',
+        title: 'Resources for young people in AA',
+      },
+      {
+        href: '/resources/sponsors',
+        label: 'Sponsorship',
+        title: 'Information about sponsorship',
+      },
+      {
+        href: '/resources/daily-reflections',
+        label: 'Daily Reflections',
+        title: 'Daily Reflections and Meditation',
+      },
+      {
+        href: '/resources/literature',
+        label: 'Literature',
+        title: 'AA Literature and Publications',
+      },
+      {
+        href: '/resources/publications',
+        label: 'Publications',
+        title: 'Newsletters, announcements, and publications',
+      },
+      {
+        href: '/resources/contributions',
+        label: '7th Tradition',
+        title: '7th Tradition Contributions - Support AA',
+      },
+    ],
+  },
+  {
+    href: '/events',
+    label: 'Events',
+    title: 'View upcoming events',
+    icon: 'calendar',
+    submenu: [
+      {
+        href: '/events/calendar',
+        label: 'Events Calendar',
+        title: 'Area 11 events calendar',
+      },
+      {
+        href: '/events/non-area-11',
+        label: 'Non-Area 11 Events',
+        title: 'Events outside of Area 11',
+      },
+    ],
+  },
+  {
+    href: '/about',
+    label: 'About',
+    title: 'Learn about Connecticut AA Area 11',
+    submenu: [
+      {
+        href: '/about/service',
+        label: 'Service',
+        title: 'Get involved in service',
+      },
+      {
+        href: '/contact',
+        label: 'Contact Us',
+        title: 'Get in touch with us',
+      },
+      {
+        href: '/about/area-11',
+        label: 'Area 11',
+        title: 'About Connecticut AA Area 11',
+      },
+      {
+        href: '/about/districts',
+        label: 'Districts',
+        title: 'Area 11 Districts',
+      },
+      {
+        href: '/about/history',
+        label: 'History',
+        title: 'History of AA in Connecticut',
+      },
+    ],
+  },
+  {
+    href: 'https://www.aa.org/',
+    label: 'AA Website',
+    title: 'Visit the AA website',
+    isExternal: true,
+    icon: 'globe',
   },
 ];
 

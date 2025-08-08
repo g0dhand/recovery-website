@@ -2,6 +2,31 @@
 import type { NavigationItem } from '../data/navigationData';
 
 /**
+ * Check if the current page matches a navigation item or any of its submenu items
+ * @param item - The navigation item to check (including potential submenu)
+ * @param currentPath - The current page path
+ * @returns boolean indicating if the current page matches
+ */
+export function isCurrentPageOrSubmenu(
+  item: NavigationItem,
+  currentPath: string
+): boolean {
+  // Check if the main item matches
+  if (isCurrentPage(item.href, currentPath)) {
+    return true;
+  }
+
+  // Check if any submenu item matches
+  if (item.submenu && item.submenu.length > 0) {
+    return item.submenu.some((subItem) =>
+      isCurrentPage(subItem.href, currentPath)
+    );
+  }
+
+  return false;
+}
+
+/**
  * Check if the current page matches a navigation item
  * @param href - The navigation item href
  * @param currentPath - The current page path
@@ -26,7 +51,11 @@ export function getNavigationItemsWithActiveState(
 ) {
   return items.map((item) => ({
     ...item,
-    isActive: isCurrentPage(item.href, currentPath),
+    isActive: isCurrentPageOrSubmenu(item, currentPath),
+    submenu: item.submenu?.map((subItem) => ({
+      ...subItem,
+      isActive: isCurrentPage(subItem.href, currentPath),
+    })),
   }));
 }
 
