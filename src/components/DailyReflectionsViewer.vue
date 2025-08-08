@@ -1,3 +1,80 @@
+<script setup lang="ts">
+import { ref, onMounted, computed } from 'vue';
+import { useDailyReflectionsStyles } from '../composables/useDailyReflectionsStyles';
+import { useDateSelection } from '../composables/useDateSelection';
+import { useReflectionData } from '../composables/useReflectionData';
+import { parseDailyReflectionsCsv } from '../utils/parseDailyReflectionsCsv';
+import BodyElement from './BodyElement.vue';
+import HeadlineElement from './HeadlineElement.vue';
+import type {
+  DailyReflectionsProps,
+  DailyReflection,
+} from '../types/dailyReflections';
+
+// Props
+const props = withDefaults(defineProps<DailyReflectionsProps>(), {
+  showDate: true,
+  showDatePicker: true,
+  showTitle: true,
+  showSource: true,
+  autoLoadToday: true,
+  titleThemeVariant: 'primary',
+  reflectionTitleThemeVariant: 'accent',
+  dateThemeVariant: 'muted',
+  readingThemeVariant: 'primary',
+  sourceThemeVariant: 'muted',
+  thoughtThemeVariant: 'secondary',
+});
+
+// Reflections data from CSV
+const reflections = ref<DailyReflection[]>([]);
+
+// Load reflections on mount
+onMounted(async () => {
+  try {
+    reflections.value = await parseDailyReflectionsCsv();
+  } catch (error) {
+    console.error('Error loading reflections:', error);
+  }
+});
+
+// Date management
+const {
+  selectedMonth,
+  selectedDay,
+  formattedDate,
+  formattedDateInput,
+  isToday,
+  isDatePickerOpen,
+  goToToday,
+  toggleDatePicker,
+} = useDateSelection();
+
+// Reflection data
+const {
+  hasReflection,
+  reflectionContent,
+  reflectionTitle,
+  reflectionThought,
+  reflectionSource,
+} = useReflectionData(reflections, selectedMonth, selectedDay);
+
+// Styling
+const { containerClasses, wrapperClasses, contentClasses } =
+  useDailyReflectionsStyles(props);
+
+// Additional reading section classes for prose styling
+const readingSectionClasses = computed(() => {
+  const baseClasses = ['prose', 'prose-sm', 'max-w-none', 'leading-relaxed'];
+
+  if (props.theme === 'dark') {
+    baseClasses.push('prose-invert');
+  }
+
+  return baseClasses.join(' ');
+});
+</script>
+
 <template>
   <section :id="props.id" :class="[containerClasses, props.className]">
     <div v-if="hasReflection" :class="wrapperClasses">
@@ -211,80 +288,3 @@
     </div>
   </section>
 </template>
-
-<script setup lang="ts">
-import { ref, onMounted, computed } from 'vue';
-import { useDailyReflectionsStyles } from '../composables/useDailyReflectionsStyles';
-import { useDateSelection } from '../composables/useDateSelection';
-import { useReflectionData } from '../composables/useReflectionData';
-import { parseDailyReflectionsCsv } from '../utils/parseDailyReflectionsCsv';
-import BodyElement from './BodyElement.vue';
-import HeadlineElement from './HeadlineElement.vue';
-import type {
-  DailyReflectionsProps,
-  DailyReflection,
-} from '../types/dailyReflections';
-
-// Props
-const props = withDefaults(defineProps<DailyReflectionsProps>(), {
-  showDate: true,
-  showDatePicker: true,
-  showTitle: true,
-  showSource: true,
-  autoLoadToday: true,
-  titleThemeVariant: 'primary',
-  reflectionTitleThemeVariant: 'accent',
-  dateThemeVariant: 'muted',
-  readingThemeVariant: 'primary',
-  sourceThemeVariant: 'muted',
-  thoughtThemeVariant: 'secondary',
-});
-
-// Reflections data from CSV
-const reflections = ref<DailyReflection[]>([]);
-
-// Load reflections on mount
-onMounted(async () => {
-  try {
-    reflections.value = await parseDailyReflectionsCsv();
-  } catch (error) {
-    console.error('Error loading reflections:', error);
-  }
-});
-
-// Date management
-const {
-  selectedMonth,
-  selectedDay,
-  formattedDate,
-  formattedDateInput,
-  isToday,
-  isDatePickerOpen,
-  goToToday,
-  toggleDatePicker,
-} = useDateSelection();
-
-// Reflection data
-const {
-  hasReflection,
-  reflectionContent,
-  reflectionTitle,
-  reflectionThought,
-  reflectionSource,
-} = useReflectionData(reflections, selectedMonth, selectedDay);
-
-// Styling
-const { containerClasses, wrapperClasses, contentClasses } =
-  useDailyReflectionsStyles(props);
-
-// Additional reading section classes for prose styling
-const readingSectionClasses = computed(() => {
-  const baseClasses = ['prose', 'prose-sm', 'max-w-none', 'leading-relaxed'];
-
-  if (props.theme === 'dark') {
-    baseClasses.push('prose-invert');
-  }
-
-  return baseClasses.join(' ');
-});
-</script>
