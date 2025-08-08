@@ -1,6 +1,6 @@
-import { sortMeetings } from '../../../utils/meeting-utils';
-import type { Meeting } from '../../../types/meeting';
-import type { Coordinates } from '../../../utils/DistanceCalculator';
+import { sortMeetings } from '../../../../utils/meeting-utils';
+import type { Meeting } from '../../../../types/meeting';
+import type { Coordinates } from '../../../../utils/DistanceCalculator';
 import type { IMeetingSortService, SortOption } from '../interfaces';
 
 export class MeetingSortService implements IMeetingSortService {

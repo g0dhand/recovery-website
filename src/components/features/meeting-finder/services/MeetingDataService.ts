@@ -1,5 +1,5 @@
-import { mockMeetings } from '../../../data/mockMeetings';
-import type { Meeting } from '../../../types/meeting';
+import { mockMeetings } from '../../../../data/mockMeetings';
+import type { Meeting } from '../../../../types/meeting';
 import type { IMeetingDataService } from '../interfaces';
 
 export class MeetingDataService implements IMeetingDataService {

@@ -1,5 +1,5 @@
-import { searchMeetings } from '../../../utils/meeting-utils';
-import type { Meeting, MeetingSearchFilters } from '../../../types/meeting';
+import { searchMeetings } from '../../../../utils/meeting-utils';
+import type { Meeting, MeetingSearchFilters } from '../../../../types/meeting';
 import type { IMeetingFilterService, FilterDefinition } from '../interfaces';
 
 export class MeetingFilterService implements IMeetingFilterService {

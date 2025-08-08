@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue';
 import { ServiceFactory } from '../factories/ServiceFactory';
-import type { Meeting } from '../../../types/meeting';
+import type { Meeting } from '../../../../types/meeting';
 
 export function useMeetingData() {
   const dataService = ServiceFactory.getMeetingDataService();

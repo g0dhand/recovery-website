@@ -1,6 +1,6 @@
 import { ref, computed } from 'vue';
 import { ServiceFactory } from '../factories/ServiceFactory';
-import type { Meeting, MeetingSearchFilters } from '../../../types/meeting';
+import type { Meeting, MeetingSearchFilters } from '../../../../types/meeting';
 
 export function useMeetingFilters() {
   const filterService = ServiceFactory.getMeetingFilterService();

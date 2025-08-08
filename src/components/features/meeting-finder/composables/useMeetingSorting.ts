@@ -1,7 +1,7 @@
 import { ref, computed } from 'vue';
 import { ServiceFactory } from '../factories/ServiceFactory';
-import type { Meeting } from '../../../types/meeting';
-import type { Coordinates } from '../../../utils/DistanceCalculator';
+import type { Meeting } from '../../../../types/meeting';
+import type { Coordinates } from '../../../../utils/DistanceCalculator';
 import type { SortOption } from '../interfaces';
 
 export function useMeetingSorting() {

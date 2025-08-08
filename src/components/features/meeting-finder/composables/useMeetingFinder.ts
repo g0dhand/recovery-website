@@ -4,8 +4,8 @@ import { useMeetingFilters } from './useMeetingFilters';
 import { useMeetingSorting } from './useMeetingSorting';
 import { usePagination } from './usePagination';
 import { useViewMode } from './useViewMode';
-import type { Meeting } from '../../../types/meeting';
-import type { Coordinates } from '../../../utils/DistanceCalculator';
+import type { Meeting } from '../../../../types/meeting';
+import type { Coordinates } from '../../../../utils/DistanceCalculator';
 
 export function useMeetingFinder() {
   // Individual composables
