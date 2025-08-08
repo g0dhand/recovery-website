@@ -11,7 +11,6 @@ const { textClasses, elementType } = useTextElement(props, 'body');
     :is="elementType"
     :class="textClasses"
     style="white-space: pre-line"
-  >
-    {{ props.copy }}
-  </component>
+    v-html="props.copy"
+  />
 </template>
