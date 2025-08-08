@@ -14,9 +14,11 @@ const reflection = ref<DailyReflection | null>(null);
 const theme = ref<'light' | 'dark'>('light');
 const formattedDate = format(today, 'MMMM, d');
 
-// Responsive design system (like ContentBlockResponsive)
 const resolvedTheme = computed(() => {
-  return theme.value || 'light';
+  if (theme.value) {
+    return theme.value;
+  }
+  return 'light';
 });
 
 const { getResponsiveClasses } = useResponsiveDesign({
@@ -33,16 +35,48 @@ const containerClasses = computed(() =>
   })
 );
 
-const wrapperClasses = computed(() => [
-  'rounded-2xl',
-  'border',
-  'border-slate-200',
-  'shadow-2xl',
-  'mx-2',
-  resolvedTheme.value === 'dark'
-    ? 'from-slate-800 via-slate-900 to-slate-950 text-white bg-gradient-to-br'
-    : 'from-white via-slate-50 to-slate-100 text-slate-900 bg-gradient-to-br',
-]);
+const wrapperClasses = computed(() =>
+  getResponsiveClasses({
+    mobile: [
+      'rounded-2xl',
+      'border',
+      'border-slate-200',
+      'shadow-2xl',
+      'p-6',
+      'bg-gradient-to-br',
+      'backdrop-blur-sm',
+      resolvedTheme.value === 'dark'
+        ? 'from-slate-800 via-slate-900 to-slate-950 text-white'
+        : 'from-white via-slate-50 to-slate-100 text-slate-900',
+    ],
+    tablet: ['p-10'],
+    desktop: ['p-12'],
+  })
+);
+
+// Content section styling
+const contentSectionClasses = computed(() =>
+  getResponsiveClasses({
+    mobile: ['space-y-6', 'max-w-none'],
+    tablet: ['space-y-8', 'max-w-4xl', 'mx-auto'],
+    desktop: ['space-y-10', 'max-w-5xl'],
+  })
+);
+
+// Reading section with prose styling
+const readingSectionClasses = computed(() =>
+  getResponsiveClasses({
+    mobile: [
+      'prose',
+      'prose-sm',
+      'max-w-none',
+      'leading-relaxed',
+      resolvedTheme.value === 'dark' ? 'prose-invert' : '',
+    ],
+    tablet: ['prose-lg'],
+    desktop: ['prose-xl'],
+  })
+);
 
 onMounted(async () => {
   const allReflections = await parseDailyReflectionsCsv();
@@ -54,65 +88,87 @@ onMounted(async () => {
 <template>
   <section :class="containerClasses">
     <div v-if="reflection" :class="wrapperClasses">
-      <div class="flex flex-col items-center my-8">
+      <!-- Header Section -->
+      <header class="text-center mb-8">
         <HeadlineElement
           :copy="'Daily Reflections'"
           :as="'h2'"
-          :responsive-size="{ xs: '2xl', sm: '3xl', md: '5xl' }"
-          :theme-color-variant="resolvedTheme === 'dark' ? 'accent' : 'accent'"
+          :responsive-size="{ xs: '2xl', sm: '3xl', md: '4xl' }"
+          :theme-color-variant="'accent'"
           :theme="resolvedTheme"
-          class="mb-4 font-extrabold tracking-wide text-center"
+          class="mb-4 font-bold tracking-tight"
         />
 
         <BodyElement
           :copy="formattedDate"
           :as="'div'"
-          :responsive-size="{ xs: 'base', sm: 'lg', md: '2xl' }"
+          :responsive-size="{ xs: 'sm', sm: 'base', md: 'lg' }"
+          :theme-color-variant="'muted'"
           :theme="resolvedTheme"
-          class="mb-2 font-semibold text-center"
+          class="font-medium opacity-75"
         />
-      </div>
+      </header>
 
-      <HeadlineElement
-        :copy="reflection.title"
-        :as="'h3'"
-        :responsive-size="{ xs: 'xl', sm: '2xl', md: '4xl' }"
-        :theme-color-variant="resolvedTheme === 'dark' ? 'primary' : 'primary'"
-        :theme="resolvedTheme"
-        class="mb-6 text-center"
-      />
+      <!-- Main Content -->
+      <div :class="contentSectionClasses">
+        <!-- Reflection Title -->
+        <HeadlineElement
+          :copy="reflection.title"
+          :as="'h3'"
+          :responsive-size="{ xs: 'lg', sm: 'xl', md: '2xl' }"
+          :theme-color-variant="'primary'"
+          :theme="resolvedTheme"
+          class="text-center font-semibold leading-tight mb-8"
+        />
 
-      <div class="flex flex-col md:flex-row gap-8 md:gap-16 items-start mx-8">
-        <div class="flex-1 grow w-full">
+        <!-- Reading Section -->
+        <article :class="readingSectionClasses">
           <BodyElement
             :copy="reflection.reading"
             :as="'div'"
             :responsive-size="{ xs: 'base', sm: 'lg', md: 'lg' }"
+            :theme-color-variant="'primary'"
             :theme="resolvedTheme"
-            class="prose prose-sm md:prose-base w-full mb-3"
+            class="mb-4 leading-relaxed"
           />
 
-          <BodyElement
-            :copy="'Source: ' + reflection.source"
-            :as="'div'"
-            :responsive-size="{ xs: 'sm', sm: 'sm', md: 'sm' }"
-            :theme="resolvedTheme"
-            :theme-color-variant="'muted'"
-            class="text-gray-400 mb-6 w-full italic"
-          />
+          <!-- Source Attribution -->
+          <footer class="border-l-4 border-slate-300 pl-4 my-6">
+            <BodyElement
+              :copy="'— ' + reflection.source"
+              :as="'div'"
+              :responsive-size="{ xs: 'sm', sm: 'sm', md: 'base' }"
+              :theme-color-variant="'muted'"
+              :theme="resolvedTheme"
+              class="italic font-medium"
+            />
+          </footer>
+        </article>
 
+        <!-- Reflection/Thought Section -->
+        <div
+          class="mt-8 p-6 rounded-xl backdrop-blur-sm border border-slate-200/50 bg-slate-50/15 dark:bg-slate-800/10"
+        >
           <BodyElement
             :copy="reflection.thought"
             :as="'div'"
             :responsive-size="{ xs: 'base', sm: 'lg', md: 'lg' }"
+            :theme-color-variant="'secondary'"
             :theme="resolvedTheme"
-            class="mb-6 w-full"
+            class="leading-relaxed"
           />
         </div>
       </div>
     </div>
-    <div v-else class="text-center text-gray-500 py-8">
-      No reflection found for today.
+
+    <!-- No Content State -->
+    <div v-else class="text-center py-12">
+      <BodyElement
+        copy="No reflection found for today."
+        :theme-color-variant="'muted'"
+        :theme="resolvedTheme"
+        class="text-lg"
+      />
     </div>
   </section>
 </template>
