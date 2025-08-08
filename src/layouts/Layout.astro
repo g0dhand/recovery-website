@@ -32,9 +32,8 @@ const { seo } = Astro.props;
     />
     
     <!-- SEO Meta Tags -->
-    {seo && <SEO {...seo} />}
-    {!seo && <title>CT Area 11 Recovery</title>}
-    
+    <SEO v-if="seo" {...seo} />
+
     <link
       href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap'
       rel='stylesheet'
