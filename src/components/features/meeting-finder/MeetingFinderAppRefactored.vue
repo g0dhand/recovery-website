@@ -1,11 +1,49 @@
-<!-- 
-  Refactored MeetingFinderApp following SOLID principles:
-  - Single Responsibility: Each component has one clear purpose
-  - Open/Closed: Extensible through interfaces without modification
-  - Liskov Substitution: Components can be substituted via interfaces
-  - Interface Segregation: Focused, minimal interfaces
-  - Dependency Inversion: Depends on abstractions, not concrete implementations
--->
+<script setup lang="ts">
+import { ref, onMounted } from 'vue';
+import LocationControl from '../../common/LocationControl.vue';
+import { useMeetingFinder } from './composables/useMeetingFinder';
+import MeetingAdvancedFilters from './MeetingAdvancedFilters.vue';
+import MeetingDetailsModal from './MeetingDetailsModal.vue';
+import MeetingFilterToggle from './MeetingFilterToggle.vue';
+import MeetingPagination from './MeetingPagination.vue';
+import MeetingResultsGrid from './MeetingResultsGrid.vue';
+import MeetingResultsList from './MeetingResultsList.vue';
+import MeetingResultsMap from './MeetingResultsMap.vue';
+import MeetingSearchBar from './MeetingSearchBar.vue';
+import MeetingSortDropdown from './MeetingSortDropdown.vue';
+import MeetingViewToggle from './MeetingViewToggle.vue';
+import type { SortOption } from './interfaces';
+import type { MeetingSearchFilters } from '../../../types/meeting';
+
+// Main composable that coordinates all functionality
+const meetingFinder = useMeetingFinder();
+
+// Additional local state
+const showAdvancedFilters = ref(false);
+const mapCenter = ref({ lat: 40.7128, lng: -74.006 }); // Default to NYC
+
+// Event handlers
+const handleFilterChange = (filters: string[]): void => {
+  meetingFinder.filters.activeFilters.value = filters;
+  meetingFinder.pagination.goToFirstPage();
+};
+
+const handleAdvancedFilters = (filters: MeetingSearchFilters): void => {
+  meetingFinder.filters.setAdvancedFilters(filters);
+  meetingFinder.pagination.goToFirstPage();
+};
+
+const handleSort = (newSortBy: SortOption['id']): void => {
+  meetingFinder.sorting.setSortBy(newSortBy);
+  meetingFinder.pagination.goToFirstPage();
+};
+
+// Load data on component mount
+onMounted(async () => {
+  await meetingFinder.meetingData.loadMeetings();
+});
+</script>
+
 <template>
   <div class="meeting-finder-app">
     <!-- Search and Filters Section -->
@@ -180,6 +218,7 @@
           v-else-if="meetingFinder.viewMode.isMapView.value"
           :meetings="meetingFinder.filteredMeetings.value"
           :center="mapCenter"
+          :show-mobile-view="false"
           class="h-96"
           @meeting-select="meetingFinder.handleMeetingSelect"
         />
@@ -206,52 +245,6 @@
     />
   </div>
 </template>
-
-<script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import LocationControl from '../../common/LocationControl.vue';
-import { useMeetingFinder } from './composables/useMeetingFinder';
-import MeetingAdvancedFilters from './MeetingAdvancedFilters.vue';
-import MeetingDetailsModal from './MeetingDetailsModal.vue';
-import MeetingFilterToggle from './MeetingFilterToggle.vue';
-import MeetingPagination from './MeetingPagination.vue';
-import MeetingResultsGrid from './MeetingResultsGrid.vue';
-import MeetingResultsList from './MeetingResultsList.vue';
-import MeetingResultsMap from './MeetingResultsMap.vue';
-import MeetingSearchBar from './MeetingSearchBar.vue';
-import MeetingSortDropdown from './MeetingSortDropdown.vue';
-import MeetingViewToggle from './MeetingViewToggle.vue';
-import type { SortOption } from './interfaces';
-import type { MeetingSearchFilters } from '../../../types/meeting';
-
-// Main composable that coordinates all functionality
-const meetingFinder = useMeetingFinder();
-
-// Additional local state
-const showAdvancedFilters = ref(false);
-const mapCenter = ref({ lat: 40.7128, lng: -74.006 }); // Default to NYC
-
-// Event handlers
-const handleFilterChange = (filters: string[]): void => {
-  meetingFinder.filters.activeFilters.value = filters;
-  meetingFinder.pagination.goToFirstPage();
-};
-
-const handleAdvancedFilters = (filters: MeetingSearchFilters): void => {
-  meetingFinder.filters.setAdvancedFilters(filters);
-  meetingFinder.pagination.goToFirstPage();
-};
-
-const handleSort = (newSortBy: SortOption['id']): void => {
-  meetingFinder.sorting.setSortBy(newSortBy);
-  meetingFinder.pagination.goToFirstPage();
-};
-
-// Load data on component mount
-onMounted(async () => {
-  await meetingFinder.meetingData.loadMeetings();
-});
-</script>
 
 <style scoped>
 .meeting-finder-app {
