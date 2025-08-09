@@ -188,7 +188,7 @@ const availableViews = [
   { value: 'dayGridMonth', label: 'Month' },
   { value: 'timeGridWeek', label: 'Week' },
   { value: 'timeGridDay', label: 'Day' },
-  { value: 'listWeek', label: 'List' },
+  { value: 'listYear', label: 'List' },
 ];
 
 // Event categories for filtering
@@ -215,6 +215,21 @@ const calendarOptions = computed<CalendarOptions>(() => ({
   dayMaxEvents: true,
   weekends: true,
   eventDisplay: 'block',
+  // View-specific options
+  views: {
+    listYear: {
+      type: 'list',
+      duration: { years: 1 }, // Show events for 1 year forward from start date
+      buttonText: 'List All',
+      listDayFormat: {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      },
+      listDaySideFormat: false, // Hide the side date format for cleaner look
+    },
+  },
   eventClick: (clickInfo) => {
     // Check if user is holding Ctrl/Cmd key for new tab navigation
     if (clickInfo.jsEvent.ctrlKey || clickInfo.jsEvent.metaKey) {
@@ -351,6 +366,12 @@ function changeView(viewName: string) {
   const calendarApi = (fullCalendar.value as any)?.getApi();
   if (calendarApi) {
     calendarApi.changeView(viewName);
+
+    // For list view, always start from today to show next year's events
+    if (viewName === 'listYear') {
+      const today = new Date();
+      calendarApi.gotoDate(today);
+    }
   }
 }
 
