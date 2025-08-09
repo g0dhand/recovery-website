@@ -126,11 +126,12 @@ const getCategoryDisplayName = (category: string): string => {
     headline={event.title}
     subHeadline={`${formatEventDate(event)} • ${formatEventTime(event)}`}
     copy={event.summary || event.description}
-    theme="dark"
+    theme="light"
     headlineSize="4xl"
     copySize="xl"
     layout="center"
     minHeight="60vh"
+    variant='compact'
   />
 
   <!-- Main Content -->
