@@ -40,6 +40,12 @@
     "source.fixAll.eslint": "explicit"
   },
 
+  // Tab and indentation settings - 2 spaces for all files
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.indentSize": 2,
+
   // File type specific settings
   "[vue]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
