@@ -7,14 +7,16 @@ import { ref, computed, readonly } from 'vue';
  */
 export function useDateSelection() {
   // Internal state - only month and day matter
-  const selectedMonth = ref<number>(new Date().getMonth());
+  // Note: CSV uses 1-based months, so we add 1 to JavaScript's 0-based getMonth()
+  const selectedMonth = ref<number>(new Date().getMonth() + 1);
   const selectedDay = ref<number>(new Date().getDate());
   const isDatePickerOpen = ref<boolean>(false);
 
   // Computed display date (always current year)
   const currentDate = computed(() => {
     const currentYear = new Date().getFullYear();
-    return new Date(currentYear, selectedMonth.value, selectedDay.value);
+    // Convert back to 0-based month for Date constructor
+    return new Date(currentYear, selectedMonth.value - 1, selectedDay.value);
   });
 
   const formattedDate = computed(() => {
@@ -27,7 +29,7 @@ export function useDateSelection() {
       // Parse date string manually to avoid timezone issues
       const parts = value.split('-');
       if (parts.length === 3) {
-        const month = parseInt(parts[1], 10) - 1; // Month is 0-indexed
+        const month = parseInt(parts[1], 10); // Keep as 1-based for CSV compatibility
         const day = parseInt(parts[2], 10);
 
         selectedMonth.value = month;
@@ -40,7 +42,7 @@ export function useDateSelection() {
   const isToday = computed(() => {
     const today = new Date();
     return (
-      today.getMonth() === selectedMonth.value &&
+      today.getMonth() + 1 === selectedMonth.value && // Convert to 1-based for comparison
       today.getDate() === selectedDay.value
     );
   });
@@ -48,7 +50,7 @@ export function useDateSelection() {
   // Actions
   const goToToday = () => {
     const today = new Date();
-    selectedMonth.value = today.getMonth();
+    selectedMonth.value = today.getMonth() + 1; // Convert to 1-based
     selectedDay.value = today.getDate();
   };
 
