@@ -33,8 +33,8 @@ const eventSEO: SEOProps = {
     'Central Texas',
     'Area 11',
     event.category,
-    ...event.tags || []
-  ].join(', '),
+    ...(Array.isArray(event.tags) ? event.tags : [])
+  ].filter(Boolean),
   ogTitle: event.title,
   ogDescription: event.description || event.summary,
   ogType: 'event',
@@ -51,14 +51,14 @@ const eventSEO: SEOProps = {
       name: event.location.name,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: event.location.address,
-        addressLocality: event.location.city,
-        addressRegion: event.location.state,
-        postalCode: event.location.zipCode
+        streetAddress: event.location.address || '',
+        addressLocality: event.location.city || '',
+        addressRegion: event.location.state || '',
+        postalCode: event.location.zipCode || ''
       }
     } : {
       '@type': 'VirtualLocation',
-      url: event.location.url
+      url: event.location.onlineDetails?.url || 'https://www.centraltexasarea11.org/events'
     },
     organizer: {
       '@type': 'Organization',
@@ -102,10 +102,10 @@ const formatEventTime = (event: Event): string => {
 
 const getLocationIcon = (type: string): string => {
   switch (type) {
-    case 'virtual':
-      return 'video-camera';
+    case 'online':
+      return 'video';
     case 'hybrid':
-      return 'globe-alt';
+      return 'globe';
     default:
       return 'map-pin';
   }
@@ -157,13 +157,13 @@ const getCategoryDisplayName = (category: string): string => {
               window.dispatchEvent(new CustomEvent('exportSingleEvent', { detail: { event } }));
             }}
           />
-          {event.location.type === 'virtual' && event.location.url && (
+          {(event.location.type === 'online' || event.location.type === 'hybrid') && event.location.onlineDetails?.url && (
             <CallToActionElement
               client:load
               copy="Join Meeting"
               variant="primary"
-              href={event.location.url}
-              icon="video-camera"
+              href={event.location.onlineDetails.url}
+              icon="video"
               target="_blank"
             />
           )}
@@ -235,8 +235,8 @@ const getCategoryDisplayName = (category: string): string => {
                       <p>{event.location.city}, {event.location.state} {event.location.zipCode}</p>
                     </div>
                   )}
-                  {event.location.type === 'virtual' && event.location.url && (
-                    <a href={event.location.url} target="_blank" class="text-blue-600 hover:text-blue-800">
+                  {(event.location.type === 'online' || event.location.type === 'hybrid') && event.location.onlineDetails?.url && (
+                    <a href={event.location.onlineDetails.url} target="_blank" class="text-blue-600 hover:text-blue-800">
                       Join Virtual Meeting
                     </a>
                   )}
