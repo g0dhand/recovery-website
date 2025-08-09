@@ -469,16 +469,32 @@ function exportSingleEvent(event: Event) {
 }
 
 // Lifecycle
-onMounted(() => {
-  // Initialize title with current month/year
-  const now = new Date();
-  const monthYear = now.toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric',
-  });
-  currentTitle.value = monthYear;
+onMounted(async () => {
+  // Initialize title based on the initial view
+  if (props.initialView === 'listYear') {
+    currentTitle.value = 'Upcoming Events';
+  } else {
+    const now = new Date();
+    const monthYear = now.toLocaleDateString('en-US', {
+      month: 'long',
+      year: 'numeric',
+    });
+    currentTitle.value = monthYear;
+  }
 
-  loadEvents();
+  await loadEvents();
+
+  // Ensure the calendar starts with the correct view after loading
+  if (props.initialView === 'listYear') {
+    // Give the calendar a moment to initialize, then ensure it's in list view
+    setTimeout(() => {
+      const calendarApi = (fullCalendar.value as any)?.getApi();
+      if (calendarApi) {
+        calendarApi.changeView('listYear');
+        calendarApi.gotoDate(new Date()); // Start from today for list view
+      }
+    }, 100);
+  }
 });
 
 // Watch for prop changes
@@ -488,6 +504,13 @@ watch(
     selectedCategory.value = newCategory || '';
   }
 );
+
+// Watch for view changes to update title appropriately
+watch(currentView, (newView) => {
+  if (newView === 'listYear') {
+    currentTitle.value = 'Upcoming Events';
+  }
+});
 
 // Expose methods for parent components
 defineExpose({
