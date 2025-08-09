@@ -25,12 +25,12 @@ const { event } = Astro.props;
 
 // Generate SEO data for this specific event
 const eventSEO: SEOProps = {
-  title: `${event.title} | Central Texas Area 11`,
+  title: `${event.title} | Connecticut Area 11`,
   description: event.description || event.summary || `Join us for ${event.title}`,
   keywords: [
     event.title,
     'Alcoholics Anonymous',
-    'Central Texas',
+    'Connecticut',
     'Area 11',
     event.category,
     ...(Array.isArray(event.tags) ? event.tags : [])
@@ -62,7 +62,7 @@ const eventSEO: SEOProps = {
     },
     organizer: {
       '@type': 'Organization',
-      name: 'Central Texas Area 11',
+      name: 'Connecticut Area 11',
       url: 'https://www.centraltexasarea11.org'
     }
   }

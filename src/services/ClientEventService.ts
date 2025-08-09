@@ -123,7 +123,7 @@ export class ClientEventService {
       {
         title: 'Area 11 Monthly Meeting',
         description:
-          'Monthly business meeting for Central Texas Area 11 GSRs and members. All are welcome to attend and participate in Area business.',
+          'Monthly business meeting for Connecticut Area 11 GSRs and members. All are welcome to attend and participate in Area business.',
         summary: 'Monthly Area 11 business meeting',
         startDate: nextWeek,
         endDate: new Date(nextWeek.getTime() + 2 * 60 * 60 * 1000), // 2 hours

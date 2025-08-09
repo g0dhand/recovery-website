@@ -62,7 +62,7 @@ export class ICalendarExporter {
     // iCalendar header
     lines.push('BEGIN:VCALENDAR');
     lines.push('VERSION:2.0');
-    lines.push('PRODID:-//Central Texas AA Area 11//Recovery Events//EN');
+    lines.push('PRODID:-//Connecticut AA Area 11//Recovery Events//EN');
     lines.push('CALSCALE:GREGORIAN');
     lines.push('METHOD:PUBLISH');
 
@@ -154,13 +154,11 @@ export class ICalendarExporter {
     // iCalendar header
     lines.push('BEGIN:VCALENDAR');
     lines.push('VERSION:2.0');
-    lines.push('PRODID:-//Central Texas AA Area 11//Recovery Events//EN');
+    lines.push('PRODID:-//Connecticut AA Area 11//Recovery Events//EN');
     lines.push('CALSCALE:GREGORIAN');
     lines.push('METHOD:PUBLISH');
     lines.push(`X-WR-CALNAME:AA Area 11 Events`);
-    lines.push(
-      `X-WR-CALDESC:Alcoholics Anonymous Central Texas Area 11 Events`
-    );
+    lines.push(`X-WR-CALDESC:Alcoholics Anonymous Connecticut Area 11 Events`);
 
     // Add each event
     for (const event of events) {
