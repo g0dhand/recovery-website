@@ -5,27 +5,32 @@
       class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-4 border-b border-gray-200"
     >
       <div class="flex items-center gap-4">
-        <button
-          class="p-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          aria-label="Previous period"
-          title="Previous month"
-          @click="$refs.fullCalendar.getApi().prev()"
+        <div
+          class="flex items-center gap-2 bg-gray-50 rounded-lg p-2 border border-gray-200 w-80"
         >
-          <Icon name="chevron-left" class="w-5 h-5" />
-        </button>
-        <h3
-          class="text-xl md:text-2xl font-semibold text-gray-900 min-w-0 text-center sm:text-left"
-        >
-          {{ currentTitle }}
-        </h3>
-        <button
-          class="p-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          aria-label="Next period"
-          title="Next month"
-          @click="$refs.fullCalendar.getApi().next()"
-        >
-          <Icon name="chevron-right" class="w-5 h-5" />
-        </button>
+          <button
+            class="p-2 rounded-lg border border-gray-300 hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 flex-shrink-0"
+            aria-label="Previous period"
+            title="Previous month"
+            @click="navigatePrevious"
+          >
+            <Icon name="chevron-left" class="w-5 h-5" />
+          </button>
+          <h3
+            class="font-semibold text-gray-900 text-center px-2 whitespace-nowrap overflow-hidden flex-1 min-w-0"
+            :style="{ fontSize: getTitleFontSize(currentTitle) }"
+          >
+            {{ currentTitle }}
+          </h3>
+          <button
+            class="p-2 rounded-lg border border-gray-300 hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 flex-shrink-0"
+            aria-label="Next period"
+            title="Next month"
+            @click="navigateNext"
+          >
+            <Icon name="chevron-right" class="w-5 h-5" />
+          </button>
+        </div>
       </div>
 
       <div class="flex items-center gap-3 flex-wrap">
@@ -173,9 +178,10 @@ const loading = ref(true);
 const events = ref<Event[]>([]);
 const selectedEvent = ref<Event | null>(null);
 const currentView = ref(props.initialView);
-const currentTitle = ref('');
+const currentTitle = ref('Loading Calendar...');
 const selectedCategory = ref(props.categoryFilter || '');
 const selectedAudience = ref('');
+const fullCalendar = ref(null); // Template ref for the calendar component
 
 // Available views configuration
 const availableViews = [
@@ -342,8 +348,46 @@ function formatCategoryName(category: string): string {
 
 function changeView(viewName: string) {
   currentView.value = viewName;
-  const calendarApi = (this.$refs.fullCalendar as any).getApi();
-  calendarApi.changeView(viewName);
+  const calendarApi = (fullCalendar.value as any)?.getApi();
+  if (calendarApi) {
+    calendarApi.changeView(viewName);
+  }
+}
+
+// Navigation methods
+function navigatePrevious() {
+  const calendarApi = (fullCalendar.value as any)?.getApi();
+  if (calendarApi) {
+    calendarApi.prev();
+    // Update title immediately after navigation
+    currentTitle.value = calendarApi.view.title;
+  }
+}
+
+function navigateNext() {
+  const calendarApi = (fullCalendar.value as any)?.getApi();
+  if (calendarApi) {
+    calendarApi.next();
+    // Update title immediately after navigation
+    currentTitle.value = calendarApi.view.title;
+  }
+}
+
+// Function to calculate appropriate font size based on title length
+function getTitleFontSize(title: string): string {
+  if (!title) return '1.5rem'; // Default size
+
+  const length = title.length;
+
+  if (length <= 10) {
+    return '1.5rem'; // 24px - for short titles like "June 2025"
+  } else if (length <= 15) {
+    return '1.25rem'; // 20px - for medium titles like "September 2025"
+  } else if (length <= 20) {
+    return '1.125rem'; // 18px - for longer titles
+  } else {
+    return '1rem'; // 16px - for very long titles
+  }
 }
 
 function handleEventClick(clickInfo: EventClickArg) {
@@ -373,13 +417,16 @@ function handleDateSelect(selectInfo: DateSelectArg) {
 }
 
 function handleDatesSet(dateInfo: any) {
+  console.log('handleDatesSet called with:', dateInfo.view.title);
   currentTitle.value = dateInfo.view.title;
 }
 
 function applyFilters() {
   // Filters are reactive through computed property
-  const calendarApi = (this.$refs.fullCalendar as any).getApi();
-  calendarApi.refetchEvents();
+  const calendarApi = (fullCalendar.value as any)?.getApi();
+  if (calendarApi) {
+    calendarApi.refetchEvents();
+  }
 }
 
 async function downloadCalendar() {
@@ -402,6 +449,14 @@ function exportSingleEvent(event: Event) {
 
 // Lifecycle
 onMounted(() => {
+  // Initialize title with current month/year
+  const now = new Date();
+  const monthYear = now.toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+  });
+  currentTitle.value = monthYear;
+
   loadEvents();
 });
 
@@ -417,8 +472,10 @@ watch(
 defineExpose({
   refresh: loadEvents,
   goToDate: (date: Date) => {
-    const calendarApi = (this.$refs.fullCalendar as any).getApi();
-    calendarApi.gotoDate(date);
+    const calendarApi = (fullCalendar.value as any)?.getApi();
+    if (calendarApi) {
+      calendarApi.gotoDate(date);
+    }
   },
   changeView,
   getEvents: () => filteredEvents.value,
