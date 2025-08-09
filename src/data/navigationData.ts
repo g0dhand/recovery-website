@@ -82,14 +82,19 @@ export const navigationItems: NavigationItem[] = [
     icon: 'calendar',
     submenu: [
       {
-        href: '/events/calendar',
-        label: 'Events Calendar',
-        title: 'Area 11 events calendar',
+        href: '/events/event-form',
+        label: 'Submit Event',
+        title: 'Submit an event to the calendar',
       },
       {
         href: '/events/non-area-11',
         label: 'Non-Area 11 Events',
         title: 'Events outside of Area 11',
+      },
+      {
+        href: '/events/event-submission-guidelines',
+        label: 'Event Submission Guidelines',
+        title: 'Guidelines for submitting events',
       },
     ],
   },

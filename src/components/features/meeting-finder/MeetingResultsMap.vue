@@ -13,7 +13,7 @@
     <!-- Loading State -->
     <div
       v-if="isLoading || !isMapReady"
-      class="absolute inset-0 h-96 bg-gray-100 flex items-center justify-center"
+      class="absolute top-0 right-0 bottom-0 left-0 h-96 bg-gray-100 flex items-center justify-center"
     >
       <div class="text-center">
         <div
@@ -26,7 +26,7 @@
     <!-- Error State -->
     <div
       v-if="error"
-      class="absolute inset-0 h-96 bg-red-50 border border-red-200 rounded-lg flex items-center justify-center"
+      class="absolute top-0 right-0 bottom-0 left-0 h-96 bg-red-50 border border-red-200 rounded-lg flex items-center justify-center"
     >
       <div class="text-center">
         <p class="text-red-600 mb-2">{{ error }}</p>

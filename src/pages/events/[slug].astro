@@ -1,0 +1,308 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import HeroResponsive from '../../components/common/HeroResponsive.vue';
+import ContentBlockResponsive from '../../components/common/ContentBlockResponsive.vue';
+import CallToActionElement from '../../components/ui/CallToActionElement.vue';
+import Icon from '../../components/ui/Icon.vue';
+import { eventsService } from '../../services/HeadlessEventsService';
+import type { SEOProps } from '../../types/SEOProps';
+import type { Event } from '../../types/events';
+
+export async function getStaticPaths() {
+  const events = eventsService.getAllEvents();
+  
+  return events.map((event) => ({
+    params: { slug: event.slug },
+    props: { event },
+  }));
+}
+
+interface Props {
+  event: Event;
+}
+
+const { event } = Astro.props;
+
+// Generate SEO data for this specific event
+const eventSEO: SEOProps = {
+  title: `${event.title} | Central Texas Area 11`,
+  description: event.description || event.summary || `Join us for ${event.title}`,
+  keywords: [
+    event.title,
+    'Alcoholics Anonymous',
+    'Central Texas',
+    'Area 11',
+    event.category,
+    ...event.tags || []
+  ].join(', '),
+  ogTitle: event.title,
+  ogDescription: event.description || event.summary,
+  ogType: 'event',
+  canonicalURL: `https://www.centraltexasarea11.org/events/${event.slug}`,
+  structuredData: {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: event.title,
+    description: event.description || event.summary,
+    startDate: event.startDate.toISOString(),
+    endDate: event.endDate?.toISOString(),
+    location: event.location.type === 'in-person' ? {
+      '@type': 'Place',
+      name: event.location.name,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: event.location.address,
+        addressLocality: event.location.city,
+        addressRegion: event.location.state,
+        postalCode: event.location.zipCode
+      }
+    } : {
+      '@type': 'VirtualLocation',
+      url: event.location.url
+    },
+    organizer: {
+      '@type': 'Organization',
+      name: 'Central Texas Area 11',
+      url: 'https://www.centraltexasarea11.org'
+    }
+  }
+};
+
+// Format date and time
+const formatEventDate = (event: Event): string => {
+  const options: Intl.DateTimeFormatOptions = {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  };
+  return event.startDate.toLocaleDateString('en-US', options);
+};
+
+const formatEventTime = (event: Event): string => {
+  if (event.allDay) return 'All Day';
+  
+  const startTime = event.startDate.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  });
+  
+  if (event.endDate) {
+    const endTime = event.endDate.toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    });
+    return `${startTime} - ${endTime}`;
+  }
+  
+  return startTime;
+};
+
+const getLocationIcon = (type: string): string => {
+  switch (type) {
+    case 'virtual':
+      return 'video-camera';
+    case 'hybrid':
+      return 'globe-alt';
+    default:
+      return 'map-pin';
+  }
+};
+
+const getCategoryDisplayName = (category: string): string => {
+  return category
+    .split('-')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+};
+---
+
+<Layout seo={eventSEO}>
+  <!-- Hero Section -->
+  <HeroResponsive
+    client:load
+    headline={event.title}
+    subHeadline={`${formatEventDate(event)} • ${formatEventTime(event)}`}
+    copy={event.summary || event.description}
+    theme="dark"
+    headlineSize="4xl"
+    copySize="xl"
+    layout="center"
+    minHeight="60vh"
+  />
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+    <div class="container mx-auto px-4 py-12">
+      
+      <!-- Quick Actions -->
+      <section class="mb-12">
+        <div class="flex flex-wrap gap-4 justify-center">
+          <CallToActionElement
+            client:load
+            copy="← Back to Events"
+            variant="secondary"
+            href="/events"
+            icon="arrow-left"
+          />
+          <CallToActionElement
+            client:load
+            copy="Export to Calendar"
+            variant="primary"
+            icon="calendar"
+            onClick={() => {
+              // This will be handled by JavaScript
+              window.dispatchEvent(new CustomEvent('exportSingleEvent', { detail: { event } }));
+            }}
+          />
+          {event.location.type === 'virtual' && event.location.url && (
+            <CallToActionElement
+              client:load
+              copy="Join Meeting"
+              variant="primary"
+              href={event.location.url}
+              icon="video-camera"
+              target="_blank"
+            />
+          )}
+        </div>
+      </section>
+
+      <div class="grid gap-12 lg:grid-cols-3">
+        <!-- Main Content -->
+        <div class="lg:col-span-2 space-y-8">
+          
+          <!-- Description -->
+          {event.description && (
+            <ContentBlockResponsive
+              client:load
+              headline="About This Event"
+              copy={event.description}
+              headlineSize="2xl"
+              copySize="lg"
+            />
+          )}
+
+          <!-- Additional Details -->
+          {(event.tags && event.tags.length > 0) && (
+            <div class="bg-gray-50 rounded-lg p-6">
+              <h3 class="text-lg font-semibold text-gray-900 mb-4">Event Tags</h3>
+              <div class="flex flex-wrap gap-2">
+                {event.tags.map((tag) => (
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-800">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <!-- Sidebar -->
+        <div class="space-y-6">
+          
+          <!-- Event Details Card -->
+          <div class="bg-white rounded-lg shadow-lg border border-gray-200 p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Event Details</h3>
+            
+            <div class="space-y-4">
+              <!-- Date & Time -->
+              <div class="flex gap-3">
+                <div class="flex-shrink-0 w-5 h-5 text-gray-500 mt-0.5">
+                  <Icon name="calendar" client:load />
+                </div>
+                <div>
+                  <p class="font-medium text-gray-900">{formatEventDate(event)}</p>
+                  <p class="text-gray-600">{formatEventTime(event)}</p>
+                  {event.timezone && (
+                    <p class="text-sm text-gray-500">{event.timezone}</p>
+                  )}
+                </div>
+              </div>
+
+              <!-- Location -->
+              <div class="flex gap-3">
+                <div class="flex-shrink-0 w-5 h-5 text-gray-500 mt-0.5">
+                  <Icon name={getLocationIcon(event.location.type)} client:load />
+                </div>
+                <div>
+                  <p class="font-medium text-gray-900">{event.location.name}</p>
+                  {event.location.type === 'in-person' && (
+                    <div class="text-gray-600">
+                      <p>{event.location.address}</p>
+                      <p>{event.location.city}, {event.location.state} {event.location.zipCode}</p>
+                    </div>
+                  )}
+                  {event.location.type === 'virtual' && event.location.url && (
+                    <a href={event.location.url} target="_blank" class="text-blue-600 hover:text-blue-800">
+                      Join Virtual Meeting
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <!-- Category -->
+              <div class="flex gap-3">
+                <div class="flex-shrink-0 w-5 h-5 text-gray-500 mt-0.5">
+                  <Icon name="tag" client:load />
+                </div>
+                <div>
+                  <p class="font-medium text-gray-900">Category</p>
+                  <p class="text-gray-600">{getCategoryDisplayName(event.category)}</p>
+                </div>
+              </div>
+
+              <!-- Status -->
+              <div class="flex gap-3">
+                <div class="flex-shrink-0 w-5 h-5 text-gray-500 mt-0.5">
+                  <Icon name="information-circle" client:load />
+                </div>
+                <div>
+                  <p class="font-medium text-gray-900">Status</p>
+                  <span class={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                    event.status === 'published' ? 'bg-green-100 text-green-800' : 
+                    event.status === 'cancelled' ? 'bg-red-100 text-red-800' : 
+                    'bg-yellow-100 text-yellow-800'
+                  }`}>
+                    {event.status.charAt(0).toUpperCase() + event.status.slice(1)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Share Card -->
+          <div class="bg-white rounded-lg shadow-lg border border-gray-200 p-6">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Share Event</h3>
+            <div class="space-y-3">
+              <button
+                class="w-full flex items-center gap-3 px-4 py-2 text-left rounded-lg hover:bg-gray-50 transition-colors"
+                onclick="navigator.share ? navigator.share({title: document.title, url: window.location.href}) : navigator.clipboard.writeText(window.location.href)"
+              >
+                <Icon name="share" client:load />
+                <span>Share Event</span>
+              </button>
+              <button
+                class="w-full flex items-center gap-3 px-4 py-2 text-left rounded-lg hover:bg-gray-50 transition-colors"
+                onclick="navigator.clipboard.writeText(window.location.href)"
+              >
+                <Icon name="link" client:load />
+                <span>Copy Link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  // Handle export single event
+  window.addEventListener('exportSingleEvent', (event: CustomEvent) => {
+    // This would integrate with your iCalendar export functionality
+    console.log('Export single event:', event.detail.event);
+  });
+</script>

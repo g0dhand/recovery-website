@@ -79,6 +79,10 @@ const handleClick = () => {
 
   <!-- Render as link when href is provided -->
   <a v-else :href="props.href ?? '#'" :class="linkClasses">
-    {{ props.copy }}
+    <span v-if="props.icon" class="flex items-center space-x-2">
+      <Icon :name="props.icon" class="h-4 w-4" />
+      <span>{{ props.copy }}</span>
+    </span>
+    <span v-else>{{ props.copy }}</span>
   </a>
 </template>

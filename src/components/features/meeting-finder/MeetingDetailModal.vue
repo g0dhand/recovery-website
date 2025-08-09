@@ -1,14 +1,14 @@
 <template>
   <div
     v-if="isOpen"
-    class="fixed inset-0 z-50 overflow-y-auto"
+    class="fixed top-0 right-0 bottom-0 left-0 z-50 overflow-y-auto"
     @click="handleBackdropClick"
   >
     <div
       class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0"
     >
       <div
-        class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"
+        class="fixed top-0 right-0 bottom-0 left-0 bg-gray-500 bg-opacity-75 transition-opacity"
       ></div>
 
       <div

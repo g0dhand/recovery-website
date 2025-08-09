@@ -1,0 +1,426 @@
+<template>
+  <div class="w-full">
+    <!-- Calendar Header -->
+    <div
+      class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-4 border-b border-gray-200"
+    >
+      <div class="flex items-center gap-4">
+        <button
+          class="p-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          aria-label="Previous period"
+          title="Previous month"
+          @click="$refs.fullCalendar.getApi().prev()"
+        >
+          <Icon name="chevron-left" class="w-5 h-5" />
+        </button>
+        <h3
+          class="text-xl md:text-2xl font-semibold text-gray-900 min-w-0 text-center sm:text-left"
+        >
+          {{ currentTitle }}
+        </h3>
+        <button
+          class="p-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          aria-label="Next period"
+          title="Next month"
+          @click="$refs.fullCalendar.getApi().next()"
+        >
+          <Icon name="chevron-right" class="w-5 h-5" />
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 flex-wrap">
+        <div
+          class="flex items-center gap-2 bg-gray-50 rounded-lg p-1 border border-gray-200"
+        >
+          <button
+            v-for="view in availableViews"
+            :key="view.value"
+            :class="[
+              'px-3 py-2 text-sm font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2',
+              {
+                'bg-white text-blue-600 shadow-sm border border-blue-200':
+                  currentView === view.value,
+                'text-gray-600 hover:text-gray-900 hover:bg-gray-100':
+                  currentView !== view.value,
+              },
+            ]"
+            @click="changeView(view.value)"
+          >
+            {{ view.label }}
+          </button>
+        </div>
+
+        <button
+          class="flex items-center gap-2 px-4 py-2 text-sm font-medium bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors shadow-sm"
+          title="Export to Calendar"
+          @click="downloadCalendar"
+        >
+          <Icon name="download" class="w-4 h-4" />
+          Export
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div
+      v-if="showFilters"
+      class="flex flex-wrap gap-4 mb-6 p-4 bg-gray-50 rounded-lg"
+    >
+      <div class="flex flex-col gap-1">
+        <label for="category-filter" class="text-sm font-medium text-gray-700"
+          >Category:</label
+        >
+        <select
+          id="category-filter"
+          v-model="selectedCategory"
+          class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          @change="applyFilters"
+        >
+          <option value="">All Categories</option>
+          <option
+            v-for="category in eventCategories"
+            :key="category"
+            :value="category"
+          >
+            {{ formatCategoryName(category) }}
+          </option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="audience-filter" class="text-sm font-medium text-gray-700"
+          >Audience:</label
+        >
+        <select
+          id="audience-filter"
+          v-model="selectedAudience"
+          class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          @change="applyFilters"
+        >
+          <option value="">All Audiences</option>
+          <option value="newcomers">Newcomers</option>
+          <option value="general">General</option>
+          <option value="young-people">Young People</option>
+          <option value="sponsors">Sponsors</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- FullCalendar Component -->
+    <FullCalendar
+      ref="fullCalendar"
+      :options="calendarOptions"
+      @date-select="handleDateSelect"
+      @dates-set="handleDatesSet"
+    />
+
+    <!-- Event Details Modal -->
+    <EventModal
+      v-if="selectedEvent"
+      :event="selectedEvent"
+      @close="selectedEvent = null"
+      @export="exportSingleEvent"
+    />
+
+    <!-- Loading State -->
+    <div v-if="loading" class="calendar-loading">
+      <div class="loading-spinner"></div>
+      <p>Loading events...</p>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import dayGridPlugin from '@fullcalendar/daygrid';
+import interactionPlugin from '@fullcalendar/interaction';
+import listPlugin from '@fullcalendar/list';
+import timeGridPlugin from '@fullcalendar/timegrid';
+import FullCalendar from '@fullcalendar/vue3';
+import { ref, computed, onMounted, watch } from 'vue';
+import { eventsService } from '../../services/HeadlessEventsService';
+import {
+  downloadEventsAsICS,
+  downloadEventAsICS,
+} from '../../utils/iCalendarExporter';
+import Icon from '../ui/Icon.vue';
+import EventModal from './EventModal.vue';
+import type { Event, EventCategory } from '../../types/events';
+import type {
+  CalendarOptions,
+  EventApi,
+  DateSelectArg,
+  EventClickArg,
+} from '@fullcalendar/core';
+
+// Props
+interface Props {
+  initialView?: string;
+  height?: string | number;
+  showFilters?: boolean;
+  categoryFilter?: EventCategory;
+  featuredOnly?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  initialView: 'dayGridMonth',
+  height: 'auto',
+  showFilters: true,
+  featuredOnly: false,
+});
+
+// Reactive state
+const loading = ref(true);
+const events = ref<Event[]>([]);
+const selectedEvent = ref<Event | null>(null);
+const currentView = ref(props.initialView);
+const currentTitle = ref('');
+const selectedCategory = ref(props.categoryFilter || '');
+const selectedAudience = ref('');
+
+// Available views configuration
+const availableViews = [
+  { value: 'dayGridMonth', label: 'Month' },
+  { value: 'timeGridWeek', label: 'Week' },
+  { value: 'timeGridDay', label: 'Day' },
+  { value: 'listWeek', label: 'List' },
+];
+
+// Event categories for filtering
+const eventCategories: EventCategory[] = [
+  'area-11-meeting',
+  'district-meeting',
+  'workshop',
+  'speaker-series',
+  'fellowship-event',
+  'service-event',
+  'convention',
+  'other',
+];
+
+// FullCalendar configuration
+const calendarOptions = computed<CalendarOptions>(() => ({
+  plugins: [dayGridPlugin, timeGridPlugin, listPlugin, interactionPlugin],
+  initialView: currentView.value,
+  height: props.height,
+  events: filteredEvents.value.map(formatEventForCalendar),
+  headerToolbar: false, // We're using custom header
+  selectable: true,
+  selectMirror: true,
+  dayMaxEvents: true,
+  weekends: true,
+  eventDisplay: 'block',
+  eventClick: (clickInfo) => {
+    // Check if user is holding Ctrl/Cmd key for new tab navigation
+    if (clickInfo.jsEvent.ctrlKey || clickInfo.jsEvent.metaKey) {
+      // Allow default URL navigation in new tab
+      return true;
+    }
+
+    // Otherwise, show modal
+    handleEventClick(clickInfo);
+    return false; // Prevent default navigation
+  },
+  eventTimeFormat: {
+    hour: 'numeric',
+    minute: '2-digit',
+    meridiem: 'short',
+  },
+  slotLabelFormat: {
+    hour: 'numeric',
+    minute: '2-digit',
+    meridiem: 'short',
+  },
+  // Styling
+  themeSystem: 'standard',
+  eventClassNames: (info) => {
+    const event = events.value.find((e) => e.uid === info.event.id);
+    return [
+      'fc-event-custom',
+      `fc-event-${event?.category}`,
+      event?.featured ? 'fc-event-featured' : '',
+    ].filter(Boolean);
+  },
+  // Responsive behavior
+  responsive: true,
+  aspectRatio: 1.8,
+  // Event rendering
+  eventContent: (info) => {
+    const event = events.value.find((e) => e.uid === info.event.id);
+    return {
+      html: `
+        <div class="fc-event-content-custom">
+          <div class="fc-event-time">${info.timeText}</div>
+          <div class="fc-event-title">${info.event.title}</div>
+          ${event?.featured ? '<div class="fc-event-badge">Featured</div>' : ''}
+          ${event?.location.type === 'online' ? '<div class="fc-event-badge online">Online</div>' : ''}
+        </div>
+      `,
+    };
+  },
+}));
+
+// Computed properties
+const filteredEvents = computed(() => {
+  let filtered = [...events.value];
+
+  if (props.featuredOnly) {
+    filtered = filtered.filter((event) => event.featured);
+  }
+
+  if (selectedCategory.value) {
+    filtered = filtered.filter(
+      (event) => event.category === selectedCategory.value
+    );
+  }
+
+  if (selectedAudience.value) {
+    filtered = filtered.filter((event) =>
+      event.targetAudience.includes(selectedAudience.value as any)
+    );
+  }
+
+  return filtered;
+});
+
+// Methods
+function loadEvents() {
+  try {
+    loading.value = true;
+    events.value = eventsService.getAllEvents();
+    console.log('Events loaded:', events.value.length, 'events');
+    console.log(
+      'First few events:',
+      events.value.slice(0, 3).map((e) => ({ uid: e.uid, title: e.title }))
+    );
+  } catch (error) {
+    console.error('Failed to load events:', error);
+  } finally {
+    loading.value = false;
+  }
+}
+
+function formatEventForCalendar(event: Event) {
+  return {
+    id: event.uid,
+    title: event.title,
+    start: event.startDate,
+    end: event.endDate,
+    allDay: event.allDay,
+    url: `/events/${event.slug}`, // Link to individual event page
+    backgroundColor: getCategoryColor(event.category),
+    borderColor: getCategoryColor(event.category),
+    textColor: '#ffffff',
+    extendedProps: {
+      description: event.description,
+      location: event.location,
+      category: event.category,
+      featured: event.featured,
+    },
+  };
+}
+
+function getCategoryColor(category: EventCategory): string {
+  const colors: Record<EventCategory, string> = {
+    'area-11-meeting': '#4f46e5', // indigo
+    'district-meeting': '#6366f1', // indigo-500
+    workshop: '#059669', // emerald
+    'speaker-series': '#be123c', // rose
+    'fellowship-event': '#0891b2', // cyan
+    'service-event': '#d97706', // amber
+    convention: '#dc2626', // red
+    other: '#6b7280', // gray
+  };
+  return colors[category] || colors.other;
+}
+
+function formatCategoryName(category: string): string {
+  return category
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+function changeView(viewName: string) {
+  currentView.value = viewName;
+  const calendarApi = (this.$refs.fullCalendar as any).getApi();
+  calendarApi.changeView(viewName);
+}
+
+function handleEventClick(clickInfo: EventClickArg) {
+  console.log('Event clicked:', clickInfo.event.id, clickInfo.event.title);
+
+  // Prevent any default navigation behavior
+  clickInfo.jsEvent.preventDefault();
+  clickInfo.jsEvent.stopPropagation();
+
+  const eventId = clickInfo.event.id;
+  console.log('Looking for event with ID:', eventId);
+  console.log(
+    'Available events:',
+    events.value.map((e) => ({ uid: e.uid, title: e.title }))
+  );
+  selectedEvent.value =
+    events.value.find((event) => event.uid === eventId) || null;
+  console.log('Selected event:', selectedEvent.value);
+
+  // Return false to prevent any further processing
+  return false;
+}
+
+function handleDateSelect(selectInfo: DateSelectArg) {
+  // Could be used for creating new events in the future
+  console.log('Date selected:', selectInfo);
+}
+
+function handleDatesSet(dateInfo: any) {
+  currentTitle.value = dateInfo.view.title;
+}
+
+function applyFilters() {
+  // Filters are reactive through computed property
+  const calendarApi = (this.$refs.fullCalendar as any).getApi();
+  calendarApi.refetchEvents();
+}
+
+async function downloadCalendar() {
+  const eventsToExport = filteredEvents.value;
+  if (eventsToExport.length === 0) {
+    alert('No events to export');
+    return;
+  }
+
+  const filename = selectedCategory.value
+    ? `aa-area11-${selectedCategory.value}-events`
+    : 'aa-area11-events';
+
+  downloadEventsAsICS(eventsToExport, filename);
+}
+
+function exportSingleEvent(event: Event) {
+  downloadEventAsICS(event);
+}
+
+// Lifecycle
+onMounted(() => {
+  loadEvents();
+});
+
+// Watch for prop changes
+watch(
+  () => props.categoryFilter,
+  (newCategory) => {
+    selectedCategory.value = newCategory || '';
+  }
+);
+
+// Expose methods for parent components
+defineExpose({
+  refresh: loadEvents,
+  goToDate: (date: Date) => {
+    const calendarApi = (this.$refs.fullCalendar as any).getApi();
+    calendarApi.gotoDate(date);
+  },
+  changeView,
+  getEvents: () => filteredEvents.value,
+});
+</script>

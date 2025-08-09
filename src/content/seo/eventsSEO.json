@@ -1,0 +1,64 @@
+{
+  "title": "AA Events & Activities | Central Texas Area 11",
+  "description": "Discover Alcoholics Anonymous events, workshops, conventions, and fellowship opportunities throughout Central Texas Area 11. Find your path to recovery and connection.",
+  "keywords": [
+    "AA events",
+    "alcoholics anonymous activities",
+    "Central Texas Area 11",
+    "recovery workshops",
+    "speaker meetings",
+    "fellowship events",
+    "AA conventions",
+    "sobriety events",
+    "recovery community",
+    "support group activities"
+  ],
+  "jsonLd": [
+    {
+      "@context": "https://schema.org",
+      "@type": "EventSeries",
+      "name": "Central Texas Area 11 AA Events",
+      "description": "Regular Alcoholics Anonymous events, workshops, and fellowship activities in Central Texas Area 11",
+      "url": "https://your-domain.com/events",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Central Texas Area 11 AA",
+        "description": "Alcoholics Anonymous Area 11 serving Central Texas"
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Central Texas",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "TX",
+          "addressCountry": "US"
+        }
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "People in recovery and their families"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AA Events Calendar",
+      "description": "Interactive calendar for browsing AA events and activities",
+      "url": "https://your-domain.com/events",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Interactive event calendar",
+        "Event search and filtering",
+        "Multiple calendar views",
+        "iCalendar export",
+        "Event details and registration"
+      ]
+    }
+  ]
+}

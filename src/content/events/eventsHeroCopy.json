@@ -1,0 +1,32 @@
+{
+  "headline": "AA Events & Activities",
+  "subheadline": "Connect, Learn, and Grow Together",
+  "variant": "compact",
+  "theme": "dark",
+  "headlineThemeVariant": "primary",
+  "subheadlineThemeVariant": "secondary",
+  "image": {
+    "src": "/images/group-therapy-session.jpg",
+    "alt": "Group therapy session representing AA fellowship and recovery community events",
+    "width": 800,
+    "height": 600
+  },
+  "ctas": [
+    {
+      "copy": "Submit an Event",
+      "href": "#calendar",
+      "variant": "primary",
+      "themeVariant": "primary",
+      "theme": "dark",
+      "icon": "calendar"
+    },
+    {
+      "copy": "Event Submission Guidelines",
+      "href": "/meeting-finder",
+      "variant": "secondary",
+      "themeVariant": "secondary",
+      "theme": "dark",
+      "icon": "map-pin"
+    }
+  ]
+}
