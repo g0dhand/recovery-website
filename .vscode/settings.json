@@ -91,6 +91,9 @@
     "editor.insertSpaces": true
   },
 
+  // Astro-specific settings
+  "astro.format.indentFrontmatter": true,
+
   // Vue-specific settings
   "vue.server.hybridMode": true,
 

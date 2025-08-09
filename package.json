@@ -16,6 +16,12 @@
   },
   "dependencies": {
     "@astrojs/vue": "^5.1.0",
+    "@fullcalendar/core": "^6.1.18",
+    "@fullcalendar/daygrid": "^6.1.18",
+    "@fullcalendar/interaction": "^6.1.18",
+    "@fullcalendar/list": "^6.1.18",
+    "@fullcalendar/timegrid": "^6.1.18",
+    "@fullcalendar/vue3": "^6.1.18",
     "@tailwindcss/vite": "^4.1.11",
     "astro": "^5.12.8",
     "date-fns": "^4.1.0",
@@ -36,6 +42,7 @@
     "eslint-plugin-prettier": "^5.5.3",
     "eslint-plugin-vue": "^10.4.0",
     "prettier": "^3.6.2",
+    "prettier-plugin-astro": "^0.14.1",
     "typescript": "^5.8.3"
   }
 }
