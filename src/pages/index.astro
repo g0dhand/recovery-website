@@ -17,21 +17,11 @@ const typedHomeSEO = homeSEO as SEOProps;
 ---
 
 <Layout seo={typedHomeSEO}>
-  <!-- 
-    100% Headless Hero: All theming and content decisions come from homeHeroCopy.json
-    - Content, theme strategy, and visual hierarchy defined in data layer
-    - Zero hardcoded presentation logic in component usage
-  -->
   <HeroResponsive 
     client:load 
     {...typedHeroCopy}
   />
 
-  <!-- 
-    100% Headless ContentBlock: All theming and content decisions come from homeContentBlockCopy.json
-    - Brand colors, visual hierarchy, and content strategy defined in data layer
-    - Complete separation of content and presentation concerns
-  -->
   <ContentBlockResponsive
     client:load
     {...typedContentBlockCopy}
