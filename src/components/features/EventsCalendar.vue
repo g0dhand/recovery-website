@@ -167,7 +167,7 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  initialView: 'dayGridMonth',
+  initialView: 'listYear',
   height: 'auto',
   showFilters: true,
   featuredOnly: false,
@@ -185,10 +185,10 @@ const fullCalendar = ref(null); // Template ref for the calendar component
 
 // Available views configuration
 const availableViews = [
-  { value: 'dayGridMonth', label: 'Month' },
-  { value: 'timeGridWeek', label: 'Week' },
-  { value: 'timeGridDay', label: 'Day' },
   { value: 'listYear', label: 'List' },
+  { value: 'dayGridMonth', label: 'Month' },
+  { value: 'timeGridDay', label: 'Day' },
+  { value: 'timeGridWeek', label: 'Week' },
 ];
 
 // Event categories for filtering
