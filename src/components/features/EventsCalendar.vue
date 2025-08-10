@@ -66,51 +66,6 @@
       </div>
     </div>
 
-    <!-- Filter Controls -->
-    <div
-      v-if="showFilters"
-      class="flex flex-wrap gap-4 mb-6 p-4 bg-gray-50 rounded-lg"
-    >
-      <div class="flex flex-col gap-1">
-        <label for="category-filter" class="text-sm font-medium text-gray-700"
-          >Category:</label
-        >
-        <select
-          id="category-filter"
-          v-model="selectedCategory"
-          class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          @change="applyFilters"
-        >
-          <option value="">All Categories</option>
-          <option
-            v-for="category in eventCategories"
-            :key="category"
-            :value="category"
-          >
-            {{ formatCategoryName(category) }}
-          </option>
-        </select>
-      </div>
-
-      <div class="flex flex-col gap-1">
-        <label for="audience-filter" class="text-sm font-medium text-gray-700"
-          >Audience:</label
-        >
-        <select
-          id="audience-filter"
-          v-model="selectedAudience"
-          class="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-          @change="applyFilters"
-        >
-          <option value="">All Audiences</option>
-          <option value="newcomers">Newcomers</option>
-          <option value="general">General</option>
-          <option value="young-people">Young People</option>
-          <option value="sponsors">Sponsors</option>
-        </select>
-      </div>
-    </div>
-
     <!-- FullCalendar Component -->
     <FullCalendar
       ref="fullCalendar"
@@ -160,15 +115,12 @@ import type {
 interface Props {
   initialView?: string;
   height?: string | number;
-  showFilters?: boolean;
-  categoryFilter?: EventCategory;
   featuredOnly?: boolean;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   initialView: 'listYear',
   height: 'auto',
-  showFilters: true,
   featuredOnly: false,
 });
 
@@ -178,8 +130,6 @@ const events = ref<Event[]>([]);
 const selectedEvent = ref<Event | null>(null);
 const currentView = ref(props.initialView);
 const currentTitle = ref('Loading Calendar...');
-const selectedCategory = ref(props.categoryFilter || '');
-const selectedAudience = ref('');
 const searchQuery = ref('');
 const activeFilter = ref('all');
 const fullCalendar = ref(null); // Template ref for the calendar component
@@ -190,18 +140,6 @@ const availableViews = [
   { value: 'dayGridMonth', label: 'Month' },
   { value: 'timeGridWeek', label: 'Week' },
   { value: 'timeGridDay', label: 'Day' },
-];
-
-// Event categories for filtering
-const eventCategories: EventCategory[] = [
-  'area-11-meeting',
-  'district-meeting',
-  'workshop',
-  'speaker-series',
-  'fellowship-event',
-  'service-event',
-  'convention',
-  'other',
 ];
 
 // FullCalendar configuration
@@ -297,18 +235,6 @@ const filteredEvents = computed(() => {
 
   if (props.featuredOnly) {
     filtered = filtered.filter((event) => event.featured);
-  }
-
-  if (selectedCategory.value) {
-    filtered = filtered.filter(
-      (event) => event.category === selectedCategory.value
-    );
-  }
-
-  if (selectedAudience.value) {
-    filtered = filtered.filter((event) =>
-      event.targetAudience.includes(selectedAudience.value as any)
-    );
   }
 
   // Apply search query filtering
@@ -407,13 +333,6 @@ function getCategoryColor(category: EventCategory): string {
   return colors[category] || colors.other;
 }
 
-function formatCategoryName(category: string): string {
-  return category
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
-
 function changeView(viewName: string) {
   currentView.value = viewName;
   const calendarApi = (fullCalendar.value as any)?.getApi();
@@ -497,14 +416,6 @@ function handleDatesSet(dateInfo: any) {
   currentTitle.value = dateInfo.view.title;
 }
 
-function applyFilters() {
-  // Filters are reactive through computed property
-  const calendarApi = (fullCalendar.value as any)?.getApi();
-  if (calendarApi) {
-    calendarApi.refetchEvents();
-  }
-}
-
 async function downloadCalendar() {
   const eventsToExport = filteredEvents.value;
   if (eventsToExport.length === 0) {
@@ -512,9 +423,11 @@ async function downloadCalendar() {
     return;
   }
 
-  const filename = selectedCategory.value
-    ? `aa-area11-${selectedCategory.value}-events`
-    : 'aa-area11-events';
+  // Create filename based on active filter
+  let filename = 'aa-area11-events';
+  if (activeFilter.value && activeFilter.value !== 'all') {
+    filename = `aa-area11-${activeFilter.value}-events`;
+  }
 
   downloadEventsAsICS(eventsToExport, filename);
 }
@@ -592,14 +505,6 @@ onMounted(async () => {
     );
   });
 });
-
-// Watch for prop changes
-watch(
-  () => props.categoryFilter,
-  (newCategory) => {
-    selectedCategory.value = newCategory || '';
-  }
-);
 
 // Watch for view changes to update title appropriately
 watch(currentView, (newView) => {
