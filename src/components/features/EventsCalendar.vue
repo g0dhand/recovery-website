@@ -186,8 +186,8 @@ const fullCalendar = ref(null); // Template ref for the calendar component
 const availableViews = [
   { value: 'listYear', label: 'List' },
   { value: 'dayGridMonth', label: 'Month' },
-  { value: 'timeGridDay', label: 'Day' },
   { value: 'timeGridWeek', label: 'Week' },
+  { value: 'timeGridDay', label: 'Day' },
 ];
 
 // Event categories for filtering
