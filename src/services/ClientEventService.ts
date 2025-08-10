@@ -1,7 +1,7 @@
 // Client-side compatible event service
 // This service provides event data for client-side components without using astro:content
 
-import type { Event, EventCategory } from '../types/events';
+import type { Event, EventCategory } from '../types/Events';
 
 // Client-side compatible event service
 export class ClientEventService {

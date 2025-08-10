@@ -5,14 +5,14 @@ export interface SEOProps {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
-  ogType?: 'website' | 'article' | 'product' | 'profile';
+  ogType?: 'website' | 'article' | 'product' | 'profile' | 'event';
   ogUrl?: string;
   twitterCard?: 'summary' | 'summary_large_image' | 'app' | 'player';
   twitterSite?: string;
   twitterCreator?: string;
   keywords?: string[];
   robots?: string;
-  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 export interface PageSEOConfig extends SEOProps {

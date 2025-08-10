@@ -40,7 +40,7 @@ export function generateSEO(options: GenerateSEOOptions): SEOProps {
     twitterSite: siteConfig.twitterSite,
     keywords,
     robots: noIndex ? 'noindex, nofollow' : siteConfig.defaultRobots,
-    jsonLd,
+    structuredData: jsonLd,
   };
 }
 

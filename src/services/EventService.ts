@@ -1,15 +1,17 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
-import type {
-  Event,
-  EventCategory,
-  EventStatus,
-  ExternalSource,
-} from '../content/config';
+import { getCollection } from 'astro:content';
+import type { Event, EventCategory, ExternalSource } from '../types/Events';
+import type { CollectionEntry } from 'astro:content';
+
+// Extended Event type that includes slug for internal use
+export type EventWithSlug = Event & {
+  slug: string;
+  url: string;
+};
 
 // Main event service - headless architecture for data abstraction
 export class EventService {
   private static instance: EventService;
-  private eventsCache: Map<string, Event> = new Map();
+  private eventsCache: Map<string, EventWithSlug> = new Map();
   private lastCacheUpdate: Date | null = null;
   private cacheExpiry = 5 * 60 * 1000; // 5 minutes
 
@@ -21,69 +23,76 @@ export class EventService {
   }
 
   // Core data retrieval methods
-  async getAllEvents(): Promise<Event[]> {
+  async getAllEvents(): Promise<EventWithSlug[]> {
     const events = await getCollection('events');
     return events
-      .filter((event) => event.data.status === 'published')
-      .map((event) => ({
-        ...event.data,
-        slug: event.slug,
-        url: `/events/${event.slug}`,
-      }))
+      .filter(
+        (event: CollectionEntry<'events'>) => event.data.status === 'published'
+      )
+      .map(
+        (event: CollectionEntry<'events'>): EventWithSlug => ({
+          ...event.data,
+          slug: event.id,
+          url: `/events/${event.id}`,
+        })
+      )
       .sort((a, b) => a.startDate.getTime() - b.startDate.getTime());
   }
 
-  async getEventBySlug(slug: string): Promise<Event | null> {
+  async getEventBySlug(slug: string): Promise<EventWithSlug | null> {
     const events = await this.getAllEvents();
     return events.find((event) => event.slug === slug) || null;
   }
 
-  async getEventById(uid: string): Promise<Event | null> {
+  async getEventById(uid: string): Promise<EventWithSlug | null> {
     const events = await this.getAllEvents();
     return events.find((event) => event.uid === uid) || null;
   }
 
   // Filtering and querying methods
-  async getEventsByCategory(category: EventCategory): Promise<Event[]> {
+  async getEventsByCategory(category: EventCategory): Promise<EventWithSlug[]> {
     const events = await this.getAllEvents();
     return events.filter((event) => event.category === category);
   }
 
-  async getEventsByDateRange(startDate: Date, endDate: Date): Promise<Event[]> {
+  async getEventsByDateRange(
+    startDate: Date,
+    endDate: Date
+  ): Promise<EventWithSlug[]> {
     const events = await this.getAllEvents();
     return events.filter(
       (event) => event.startDate >= startDate && event.startDate <= endDate
     );
   }
 
-  async getFeaturedEvents(): Promise<Event[]> {
+  async getFeaturedEvents(): Promise<EventWithSlug[]> {
     const events = await this.getAllEvents();
     return events.filter((event) => event.featured);
   }
 
-  async getUpcomingEvents(limit?: number): Promise<Event[]> {
+  async getUpcomingEvents(limit?: number): Promise<EventWithSlug[]> {
     const now = new Date();
     const events = await this.getAllEvents();
     const upcoming = events.filter((event) => event.startDate >= now);
     return limit ? upcoming.slice(0, limit) : upcoming;
   }
 
-  async getEventsByTag(tag: string): Promise<Event[]> {
+  async getEventsByTag(tag: string): Promise<EventWithSlug[]> {
     const events = await this.getAllEvents();
     return events.filter((event) => event.tags.includes(tag));
   }
 
-  async getEventsByAudience(audience: string): Promise<Event[]> {
+  async getEventsByAudience(audience: string): Promise<EventWithSlug[]> {
     const events = await this.getAllEvents();
     return events.filter(
       (event) =>
-        event.targetAudience.includes(audience as any) ||
+        event.targetAudience.includes(audience as Event['targetAudience'][0]) ||
         event.targetAudience.includes('all')
     );
   }
 
   // Search functionality
-  async searchEvents(query: string): Promise<Event[]> {
+  async searchEvents(query: string): Promise<EventWithSlug[]> {
     const events = await this.getAllEvents();
     const searchTerm = query.toLowerCase();
 
@@ -97,13 +106,16 @@ export class EventService {
   }
 
   // Calendar-specific methods
-  async getEventsForMonth(year: number, month: number): Promise<Event[]> {
+  async getEventsForMonth(
+    year: number,
+    month: number
+  ): Promise<EventWithSlug[]> {
     const startDate = new Date(year, month - 1, 1);
     const endDate = new Date(year, month, 0);
     return this.getEventsByDateRange(startDate, endDate);
   }
 
-  async getEventsForWeek(date: Date): Promise<Event[]> {
+  async getEventsForWeek(date: Date): Promise<EventWithSlug[]> {
     const startOfWeek = new Date(date);
     startOfWeek.setDate(date.getDate() - date.getDay());
     startOfWeek.setHours(0, 0, 0, 0);
@@ -117,15 +129,15 @@ export class EventService {
 
   // Recurring events processing
   async getRecurringEventInstances(
-    event: Event,
+    event: EventWithSlug,
     startDate: Date,
     endDate: Date
-  ): Promise<Event[]> {
+  ): Promise<EventWithSlug[]> {
     if (!event.isRecurring || !event.recurringPattern) {
       return [];
     }
 
-    const instances: Event[] = [];
+    const instances: EventWithSlug[] = [];
     const pattern = event.recurringPattern;
     const eventDuration = event.endDate
       ? event.endDate.getTime() - event.startDate.getTime()
@@ -178,15 +190,16 @@ export class EventService {
   // External data integration methods (for headless architecture)
   async syncFromExternalSource(source: ExternalSource): Promise<void> {
     // This method will be implemented to sync from external sources
-    console.log(`Syncing events from ${source}...`);
     // Implementation will depend on the external source
+    // Temporary placeholder for future implementation
+    void source; // Acknowledge the parameter to avoid unused warning
   }
 
   async mergeExternalEvents(
     externalEvents: Partial<Event>[]
-  ): Promise<Event[]> {
+  ): Promise<EventWithSlug[]> {
     const localEvents = await this.getAllEvents();
-    const merged: Event[] = [];
+    const merged: EventWithSlug[] = [];
 
     // Merge logic: external events with externalId take precedence
     for (const externalEvent of externalEvents) {
@@ -197,10 +210,10 @@ export class EventService {
 
         if (existingEvent) {
           // Update existing event with external data
-          merged.push({ ...existingEvent, ...externalEvent } as Event);
+          merged.push({ ...existingEvent, ...externalEvent } as EventWithSlug);
         } else {
           // Add new external event
-          merged.push(externalEvent as Event);
+          merged.push(externalEvent as EventWithSlug);
         }
       }
     }
@@ -218,7 +231,7 @@ export class EventService {
   }
 
   // Utility methods
-  formatEventForExport(event: Event): any {
+  formatEventForExport(event: EventWithSlug): Record<string, unknown> {
     return {
       title: event.title,
       start: event.startDate.toISOString(),

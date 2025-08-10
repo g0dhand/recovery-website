@@ -23,6 +23,7 @@ export type CallToActionElementProps = {
   id?: string;
   icon?: string;
   onClick?: (id?: string) => void;
+  target?: string;
 
   // Enhanced theme properties
   theme?: Theme;

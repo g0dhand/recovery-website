@@ -149,10 +149,9 @@ import {
 } from '../../utils/iCalendarExporter';
 import Icon from '../ui/Icon.vue';
 import EventModal from './EventModal.vue';
-import type { Event, EventCategory } from '../../types/events';
+import type { Event, EventCategory } from '../../types/Events';
 import type {
   CalendarOptions,
-  EventApi,
   DateSelectArg,
   EventClickArg,
 } from '@fullcalendar/core';

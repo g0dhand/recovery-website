@@ -1,7 +1,10 @@
-import type { Event } from '../types/events';
+import type { Event } from '../types/Events';
 
-// Ensure Response type is available for TypeScript (browser context)
-type Response = globalThis.Response;
+/**
+ * Universal iCalendar Exporter
+ * Handles both browser and server-side rendering environments
+ * Note: Some methods are browser-only and will not work in SSR
+ */
 
 // iCalendar/ICS export utilities for cross-platform calendar compatibility
 export class ICalendarExporter {
@@ -242,12 +245,22 @@ export class ICalendarExporter {
   static createDownloadResponse(
     icsContent: string,
     filename: string
-  ): Response {
-    const blob = new Blob([icsContent], {
+  ): globalThis.Response | null {
+    // Check if we're in a browser environment
+    if (typeof globalThis.Response === 'undefined') {
+      return null;
+    }
+
+    // Check if Blob is available
+    if (typeof globalThis.Blob === 'undefined') {
+      return null;
+    }
+
+    const blob = new globalThis.Blob([icsContent], {
       type: 'text/calendar;charset=utf-8',
     });
 
-    return new Response(blob, {
+    return new globalThis.Response(blob, {
       headers: {
         'Content-Type': 'text/calendar;charset=utf-8',
         'Content-Disposition': `attachment; filename="${filename}.ics"`,
@@ -259,12 +272,23 @@ export class ICalendarExporter {
 
 // Utility functions for common use cases
 export function downloadEventAsICS(event: Event): void {
+  // Check browser environment
+  if (
+    typeof window === 'undefined' ||
+    typeof globalThis.Blob === 'undefined' ||
+    typeof globalThis.URL === 'undefined'
+  ) {
+    return;
+  }
+
   const icsContent = ICalendarExporter.generateICS(event);
   const filename = `${event.slug || event.title.replace(/\s+/g, '-').toLowerCase()}`;
 
   // Create download link
-  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
+  const blob = new globalThis.Blob([icsContent], {
+    type: 'text/calendar;charset=utf-8',
+  });
+  const url = globalThis.URL.createObjectURL(blob);
 
   const link = document.createElement('a');
   link.href = url;
@@ -273,18 +297,29 @@ export function downloadEventAsICS(event: Event): void {
   link.click();
   document.body.removeChild(link);
 
-  URL.revokeObjectURL(url);
+  globalThis.URL.revokeObjectURL(url);
 }
 
 export function downloadEventsAsICS(
   events: Event[],
   filename = 'aa-area11-events'
 ): void {
+  // Check browser environment
+  if (
+    typeof window === 'undefined' ||
+    typeof globalThis.Blob === 'undefined' ||
+    typeof globalThis.URL === 'undefined'
+  ) {
+    return;
+  }
+
   const icsContent = ICalendarExporter.generateICSForMultiple(events);
 
   // Create download link
-  const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
+  const blob = new globalThis.Blob([icsContent], {
+    type: 'text/calendar;charset=utf-8',
+  });
+  const url = globalThis.URL.createObjectURL(blob);
 
   const link = document.createElement('a');
   link.href = url;
@@ -293,7 +328,7 @@ export function downloadEventsAsICS(
   link.click();
   document.body.removeChild(link);
 
-  URL.revokeObjectURL(url);
+  globalThis.URL.revokeObjectURL(url);
 }
 
 // Apple Calendar specific optimizations
@@ -306,6 +341,11 @@ export function generateAppleCalendarLink(event: Event): string {
 
 // Google Calendar integration
 export function generateGoogleCalendarLink(event: Event): string {
+  // Check if URLSearchParams is available
+  if (typeof globalThis.URLSearchParams === 'undefined') {
+    return '';
+  }
+
   const startDate = event.startDate
     .toISOString()
     .replace(/[-:]/g, '')
@@ -317,7 +357,7 @@ export function generateGoogleCalendarLink(event: Event): string {
         .replace(/\.\d{3}Z$/, 'Z')
     : startDate;
 
-  const params = new URLSearchParams({
+  const params = new globalThis.URLSearchParams({
     action: 'TEMPLATE',
     text: event.title,
     dates: `${startDate}/${endDate}`,
@@ -332,10 +372,15 @@ export function generateGoogleCalendarLink(event: Event): string {
 
 // Outlook integration
 export function generateOutlookLink(event: Event): string {
+  // Check if URLSearchParams is available
+  if (typeof globalThis.URLSearchParams === 'undefined') {
+    return '';
+  }
+
   const startDate = event.startDate.toISOString();
   const endDate = event.endDate ? event.endDate.toISOString() : startDate;
 
-  const params = new URLSearchParams({
+  const params = new globalThis.URLSearchParams({
     path: '/calendar/action/compose',
     rru: 'addevent',
     subject: event.title,

@@ -6,7 +6,7 @@ import CallToActionElement from '../../components/ui/CallToActionElement.vue';
 import Icon from '../../components/ui/Icon.vue';
 import { eventsService } from '../../services/HeadlessEventsService';
 import type { SEOProps } from '../../types/SEOProps';
-import type { Event } from '../../types/events';
+import type { Event } from '../../types/Events';
 
 export async function getStaticPaths() {
   const events = eventsService.getAllEvents();
@@ -38,7 +38,7 @@ const eventSEO: SEOProps = {
   ogTitle: event.title,
   ogDescription: event.description || event.summary,
   ogType: 'event',
-  canonicalURL: `https://www.centraltexasarea11.org/events/${event.slug}`,
+  canonical: `https://www.centraltexasarea11.org/events/${event.slug}`,
   structuredData: {
     '@context': 'https://schema.org',
     '@type': 'Event',
@@ -124,13 +124,9 @@ const getCategoryDisplayName = (category: string): string => {
   <HeroResponsive
     client:load
     headline={event.title}
-    subHeadline={`${formatEventDate(event)} • ${formatEventTime(event)}`}
-    copy={event.summary || event.description}
+    subheadline={`${formatEventDate(event)} • ${formatEventTime(event)}`}
     theme="light"
-    headlineSize="4xl"
-    copySize="xl"
-    layout="center"
-    minHeight="60vh"
+    headline="4xl"
     variant='compact'
   />
 
@@ -302,8 +298,11 @@ const getCategoryDisplayName = (category: string): string => {
 
 <script>
   // Handle export single event
-  window.addEventListener('exportSingleEvent', (event: CustomEvent) => {
+  window.addEventListener('exportSingleEvent', (domEvent) => {
+    const customEvent = domEvent;
     // This would integrate with your iCalendar export functionality
-    console.log('Export single event:', event.detail.event);
+    if ('detail' in customEvent) {
+      // Export functionality would go here
+    }
   });
 </script>
