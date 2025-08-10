@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import HeroResponsive from '../components/common/HeroResponsive.vue';
 import EventsCalendar from '../components/features/EventsCalendar.vue';
 import EventSearchFilter from '../components/features/EventSearchFilter.vue';
+import HeadlineElement from '../components/ui/HeadlineElement.vue';
+import BodyElement from '../components/ui/BodyElement.vue';
 import Icon from '../components/ui/Icon.vue';
 import CallToActionElement from '../components/ui/CallToActionElement.vue';
 import eventsSEO from '../content/seo/eventsSEO.json';
@@ -37,10 +39,22 @@ const pageContent = eventsPageCopy;
       <!-- Calendar Section -->
       <section class="relative" id="calendar">
         <div class="calendar-header-section mb-6">
-          <h2 class="text-3xl font-bold text-gray-900 mb-2">{pageContent.calendar.heading}</h2>
-          <p class="text-gray-600">
-            {pageContent.calendar.description}
-          </p>
+          <div class="mb-2">
+            <HeadlineElement
+              client:load
+              copy={pageContent.calendar.heading}
+              size="3xl"
+              weight="bold"
+              color="gray-900"
+              as="h2"
+            />
+          </div>
+          <BodyElement
+            client:load
+            copy={pageContent.calendar.description}
+            color="gray-600"
+            as="p"
+          />
         </div>
 
         <!-- Events Calendar Component -->
@@ -55,20 +69,47 @@ const pageContent = eventsPageCopy;
 
       <!-- Featured Events Section -->
       <section class="featured-events-section mt-16">
-        <div class="featured-header  mb-12">
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">{pageContent.featured.heading}</h2>
-          <p class="text-lg text-gray-600">
-            {pageContent.featured.description}
-          </p>
+        <div class="featured-header mb-12">
+          <div class="mb-4">
+            <HeadlineElement
+              client:load
+              copy={pageContent.featured.heading}
+              size="3xl"
+              weight="bold"
+              color="gray-900"
+              as="h2"
+            />
+          </div>
+          <BodyElement
+            client:load
+            copy={pageContent.featured.description}
+            size="lg"
+            color="gray-600"
+            as="p"
+          />
         </div>
 
         <!-- Featured Events Grid -->
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <div class="col-span-full flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 ">
+          <div class="col-span-full flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12">
             <div class="max-w-sm">
               <Icon name="star" client:load class="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <h3 class="text-lg font-semibold text-gray-900 mb-2">{pageContent.featured.placeholder.title}</h3>
-              <p class="text-gray-600">{pageContent.featured.placeholder.description}</p>
+              <div class="mb-2">
+                <HeadlineElement
+                  client:load
+                  copy={pageContent.featured.placeholder.title}
+                  size="lg"
+                  weight="semibold"
+                  color="gray-900"
+                  as="h3"
+                />
+              </div>
+              <BodyElement
+                client:load
+                copy={pageContent.featured.placeholder.description}
+                color="gray-600"
+                as="p"
+              />
             </div>
           </div>
         </div>
@@ -76,11 +117,26 @@ const pageContent = eventsPageCopy;
 
       <!-- Event Categories Info -->
       <section class="categories-info-section mt-16">
-        <div class="categories-header  mb-12">
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">{pageContent.categories.heading}</h2>
-          <p class="text-lg text-gray-600 mb-8">
-            {pageContent.categories.description}
-          </p>
+        <div class="categories-header mb-12">
+          <div class="mb-4">
+            <HeadlineElement
+              client:load
+              copy={pageContent.categories.heading}
+              size="3xl"
+              weight="bold"
+              color="gray-900"
+              as="h2"
+            />
+          </div>
+          <div class="mb-8">
+            <BodyElement
+              client:load
+              copy={pageContent.categories.description}
+              size="lg"
+              color="gray-600"
+              as="p"
+            />
+          </div>
         </div>
 
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -89,8 +145,22 @@ const pageContent = eventsPageCopy;
               <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
                 <Icon name={category.icon} client:load class="w-6 h-6 text-blue-600" />
               </div>
-              <h3 class="text-lg font-semibold text-gray-900 mb-2">{category.title}</h3>
-              <p class="text-gray-600">{category.description}</p>
+              <div class="mb-2">
+                <HeadlineElement
+                  client:load
+                  copy={category.title}
+                  size="lg"
+                  weight="semibold"
+                  color="gray-900"
+                  as="h3"
+                />
+              </div>
+              <BodyElement
+                client:load
+                copy={category.description}
+                color="gray-600"
+                as="p"
+              />
             </div>
           ))}
         </div>
@@ -98,12 +168,27 @@ const pageContent = eventsPageCopy;
 
       <!-- Call to Action Section -->
       <section class="relative mt-16">
-        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-12 ">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-12">
           <div class="cta-content">
-            <h2 class="text-3xl font-bold text-white mb-4">{pageContent.cta.heading}</h2>
-            <p class="text-xl text-blue-100 mb-8">
-              {pageContent.cta.description}
-            </p>
+            <div class="mb-4">
+              <HeadlineElement
+                client:load
+                copy={pageContent.cta.heading}
+                size="3xl"
+                weight="bold"
+                color="white"
+                as="h2"
+              />
+            </div>
+            <div class="mb-8">
+              <BodyElement
+                client:load
+                copy={pageContent.cta.description}
+                size="xl"
+                color="blue-100"
+                as="p"
+              />
+            </div>
             <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <CallToActionElement
                 client:load
