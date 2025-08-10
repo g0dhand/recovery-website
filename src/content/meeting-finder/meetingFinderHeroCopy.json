@@ -1,7 +1,7 @@
 {
   "headline": "Find a Meeting",
   "subheadline": "You are not alone.\nConnect with local A.A. members.\n Find support in your recovery journey.",
-  "variant": "compact",
+  "variant": "small",
   "backgroundColor": "bg-stone-300",
   "image": {
     "src": "/images/group-therapy-session.jpg",

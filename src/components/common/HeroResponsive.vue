@@ -57,6 +57,33 @@ const navigationAttrs = HeroAccessibilityBuilder.getNavigationAttributes();
 const containerClasses = computed(() => {
   const variant = props.variant || 'full';
 
+  // Helper function to get variant-specific classes
+  const getVariantClasses = (breakpoint: 'mobile' | 'tablet' | 'desktop') => {
+    const baseClasses = {
+      mobile: {
+        full: { py: 'py-12', minH: 'min-h-[80vh]' },
+        small: { py: 'py-6', minH: 'min-h-[30vh]' },
+        compact: { py: 'py-4', minH: 'min-h-[20vh]' },
+      },
+      tablet: {
+        full: { py: 'py-16', minH: 'min-h-[85vh]' },
+        small: { py: 'py-8', minH: 'min-h-[35vh]' },
+        compact: { py: 'py-6', minH: 'min-h-[25vh]' },
+      },
+      desktop: {
+        full: { py: 'py-20', minH: 'min-h-screen' },
+        small: { py: 'py-10', minH: 'min-h-[40vh]' },
+        compact: { py: 'py-8', minH: 'min-h-[30vh]' },
+      },
+    };
+
+    return (
+      baseClasses[breakpoint][
+        variant as keyof (typeof baseClasses)[typeof breakpoint]
+      ] || baseClasses[breakpoint].small
+    );
+  };
+
   return getResponsiveClasses({
     mobile: [
       'flex',
@@ -69,8 +96,8 @@ const containerClasses = computed(() => {
       'transition-all',
       'ease-out',
       'duration-1000',
-      variant === 'full' ? 'py-12' : 'py-6',
-      variant === 'full' ? 'min-h-[80vh]' : 'min-h-[30vh]',
+      getVariantClasses('mobile').py,
+      getVariantClasses('mobile').minH,
       props.backgroundColor || '',
       isVisible.value ? 'opacity-100' : 'opacity-95',
     ],
@@ -85,8 +112,8 @@ const containerClasses = computed(() => {
       'transition-all',
       'ease-out',
       'duration-1000',
-      variant === 'full' ? 'py-16' : 'py-8',
-      variant === 'full' ? 'min-h-[85vh]' : 'min-h-[35vh]',
+      getVariantClasses('tablet').py,
+      getVariantClasses('tablet').minH,
       props.backgroundColor || '',
       isVisible.value ? 'opacity-100' : 'opacity-95',
     ],
@@ -101,8 +128,8 @@ const containerClasses = computed(() => {
       'transition-all',
       'ease-out',
       'duration-1000',
-      variant === 'full' ? 'py-20' : 'py-10',
-      variant === 'full' ? 'min-h-screen' : 'min-h-[40vh]',
+      getVariantClasses('desktop').py,
+      getVariantClasses('desktop').minH,
       props.backgroundColor || '',
       isVisible.value ? 'opacity-100' : 'opacity-95',
     ],

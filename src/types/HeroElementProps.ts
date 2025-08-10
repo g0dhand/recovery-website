@@ -1,6 +1,6 @@
 import type { CallToActionElementProps } from './CallToActionElementProps';
 
-export type HeroVariant = 'full' | 'compact';
+export type HeroVariant = 'full' | 'small' | 'compact';
 export type HeroTheme = 'light' | 'dark' | 'auto';
 
 export interface HeroImage {

@@ -82,7 +82,7 @@ export const navigationItems: NavigationItem[] = [
     icon: 'calendar',
     submenu: [
       {
-        href: '/events/event-form',
+        href: '/event-form',
         label: 'Submit Event',
         title: 'Submit an event to the calendar',
       },

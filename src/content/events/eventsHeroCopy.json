@@ -1,7 +1,7 @@
 {
   "headline": "AA Events & Activities",
   "subheadline": "Connect, Learn, and Grow Together",
-  "variant": "compact",
+  "variant": "small",
   "theme": "dark",
   "headlineThemeVariant": "primary",
   "subheadlineThemeVariant": "secondary",
@@ -14,7 +14,7 @@
   "ctas": [
     {
       "copy": "Submit an Event",
-      "href": "#calendar",
+      "href": "/event-form",
       "variant": "primary",
       "themeVariant": "primary",
       "theme": "dark",
