@@ -16,16 +16,9 @@ const typedEventsSEO = eventsSEO as SEOProps;
 const typedEventsHeroCopy = eventsHeroCopy as HeroElementProps;
 const pageContent = eventsPageCopy;
 
-// Filter handler functions
-const handleFilterClick = (filterId?: string) => {
-  // This will be enhanced to communicate with the EventsCalendar component
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(
-      new CustomEvent('eventFilter', {
-        detail: { filter: filterId },
-      })
-    );
-  }
+// Dummy filter click handler to make buttons render as buttons (will be handled by client-side JS)
+const handleFilterClick = () => {
+  // This is handled by client-side JavaScript
 };
 ---
 
@@ -76,42 +69,42 @@ const handleFilterClick = (filterId?: string) => {
                 variant="filter"
                 isSelected={true}
                 id="all"
-                onClick={(id) => handleFilterClick(id)}
+                onClick={handleFilterClick}
               />
               <CallToActionElement
                 client:load
                 copy={pageContent.filters.upcoming}
                 variant="filter"
                 id="upcoming"
-                onClick={(id) => handleFilterClick(id)}
+                onClick={handleFilterClick}
               />
               <CallToActionElement
                 client:load
                 copy={pageContent.filters.workshops}
                 variant="filter"
                 id="workshop"
-                onClick={(id) => handleFilterClick(id)}
+                onClick={handleFilterClick}
               />
               <CallToActionElement
                 client:load
                 copy={pageContent.filters.speakers}
                 variant="filter"
                 id="speaker-series"
-                onClick={(id) => handleFilterClick(id)}
+                onClick={handleFilterClick}
               />
               <CallToActionElement
                 client:load
                 copy={pageContent.filters.conventions}
                 variant="filter"
                 id="convention"
-                onClick={(id) => handleFilterClick(id)}
+                onClick={handleFilterClick}
               />
               <CallToActionElement
                 client:load
                 copy={pageContent.filters.fellowship}
                 variant="filter"
                 id="fellowship-event"
-                onClick={(id) => handleFilterClick(id)}
+                onClick={handleFilterClick}
               />
             </div>
           </div>
@@ -140,7 +133,7 @@ const handleFilterClick = (filterId?: string) => {
 
       <!-- Featured Events Section -->
       <section class="featured-events-section mt-16">
-        <div class="featured-header text-center mb-12">
+        <div class="featured-header  mb-12">
           <h2 class="text-3xl font-bold text-gray-900 mb-4">{pageContent.featured.heading}</h2>
           <p class="text-lg text-gray-600">
             {pageContent.featured.description}
@@ -149,7 +142,7 @@ const handleFilterClick = (filterId?: string) => {
 
         <!-- Featured Events Grid -->
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <div class="col-span-full flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 text-center">
+          <div class="col-span-full flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12 ">
             <div class="max-w-sm">
               <Icon name="star" client:load class="w-12 h-12 text-gray-400 mx-auto mb-4" />
               <h3 class="text-lg font-semibold text-gray-900 mb-2">{pageContent.featured.placeholder.title}</h3>
@@ -161,7 +154,7 @@ const handleFilterClick = (filterId?: string) => {
 
       <!-- Event Categories Info -->
       <section class="categories-info-section mt-16">
-        <div class="categories-header text-center mb-12">
+        <div class="categories-header  mb-12">
           <h2 class="text-3xl font-bold text-gray-900 mb-4">{pageContent.categories.heading}</h2>
           <p class="text-lg text-gray-600 mb-8">
             {pageContent.categories.description}
@@ -183,7 +176,7 @@ const handleFilterClick = (filterId?: string) => {
 
       <!-- Call to Action Section -->
       <section class="relative mt-16">
-        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-12 text-center">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-12 ">
           <div class="cta-content">
             <h2 class="text-3xl font-bold text-white mb-4">{pageContent.cta.heading}</h2>
             <p class="text-xl text-blue-100 mb-8">
@@ -220,7 +213,6 @@ const handleFilterClick = (filterId?: string) => {
   // Client-side functionality for search and filtering
   document.addEventListener('DOMContentLoaded', function () {
     const searchInput = document.getElementById('event-search');
-    const filterChips = document.querySelectorAll('[data-filter]');
   
     // Search functionality
     if (searchInput) {
@@ -228,45 +220,68 @@ const handleFilterClick = (filterId?: string) => {
         triggerEventSearch(this.value);
       });
     }
+
+    // Filter functionality - listen for click events and check for filter IDs
+    let currentActiveFilter = 'all';
+
+    // Since Vue components are client-side, we need to listen for actual DOM events
+    document.addEventListener('click', function (e) {
+      // Check if the clicked element or its parent has one of our filter IDs
+      const target = e.target.closest(
+        '[id="all"], [id="upcoming"], [id="workshop"], [id="speaker-series"], [id="convention"], [id="fellowship-event"]'
+      );
   
-    // Filter chip functionality
-    filterChips.forEach((chip) => {
-      chip.addEventListener('click', function () {
-        const currentChip = this;
+      if (target) {
+        e.preventDefault();
+        const filterId = target.getAttribute('id');
   
-        // Remove active class from all chips and reset styles
-        filterChips.forEach((c) => {
-          c.classList.remove(
-            'bg-blue-600',
-            'text-white',
-            'border-blue-600',
-            'hover:bg-blue-700'
-          );
-          c.classList.add('border-gray-300', 'hover:bg-gray-50');
-        });
+        if (filterId) {
+          console.log('Filter button clicked:', filterId);
   
-        // Add active class to clicked chip
-        currentChip.classList.remove('border-gray-300', 'hover:bg-gray-50');
-        currentChip.classList.add(
+          // Update visual state
+          updateFilterButtonStyles(filterId);
+  
+          // Trigger filter event
+          triggerEventFilter(filterId);
+          currentActiveFilter = filterId;
+        }
+      }
+    });
+
+    function updateFilterButtonStyles(activeFilterId) {
+      const filterButtons = document.querySelectorAll(
+        '[id="all"], [id="upcoming"], [id="workshop"], [id="speaker-series"], [id="convention"], [id="fellowship-event"]'
+      );
+  
+      filterButtons.forEach((button) => {
+        const isActive = button.getAttribute('id') === activeFilterId;
+  
+        // Reset all buttons to inactive state
+        button.classList.remove(
           'bg-blue-600',
-          'text-white',
-          'border-blue-600',
-          'hover:bg-blue-700'
+          'text-blue-100',
+          'border-blue-600'
         );
+        button.classList.add('bg-white', 'text-gray-700', 'border-gray-300');
   
-        // Trigger filter
-        const filterValue = currentChip.dataset.filter;
-        if (filterValue) {
-          triggerEventFilter(filterValue);
+        // Set active button styles
+        if (isActive) {
+          button.classList.remove('bg-white', 'text-gray-700', 'border-gray-300');
+          button.classList.add('bg-blue-600', 'text-blue-100', 'border-blue-600');
         }
       });
-    });
+    }
+
+    // Set initial visual state after Vue components are loaded
+    setTimeout(() => {
+      updateFilterButtonStyles(currentActiveFilter);
+    }, 1000);
   
     // Event communication functions
     function triggerEventSearch(query) {
       window.dispatchEvent(new CustomEvent('eventSearch', { detail: { query } }));
     }
-  
+
     function triggerEventFilter(filter) {
       window.dispatchEvent(
         new CustomEvent('eventFilter', { detail: { filter } })

@@ -66,6 +66,7 @@ const handleClick = () => {
   <!-- Render as button when no href and has onClick -->
   <button
     v-if="isButton"
+    :id="props.id"
     type="button"
     :class="buttonClasses"
     @click="handleClick"
@@ -80,6 +81,7 @@ const handleClick = () => {
   <!-- Render as link when href is provided -->
   <a
     v-else
+    :id="props.id"
     :href="props.href ?? '#'"
     :class="linkClasses"
     :target="props.target"

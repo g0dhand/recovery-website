@@ -141,7 +141,7 @@ import interactionPlugin from '@fullcalendar/interaction';
 import listPlugin from '@fullcalendar/list';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import FullCalendar from '@fullcalendar/vue3';
-import { ref, computed, onMounted, watch } from 'vue';
+import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue';
 import { eventsService } from '../../services/HeadlessEventsService';
 import {
   downloadEventsAsICS,
@@ -180,6 +180,8 @@ const currentView = ref(props.initialView);
 const currentTitle = ref('Loading Calendar...');
 const selectedCategory = ref(props.categoryFilter || '');
 const selectedAudience = ref('');
+const searchQuery = ref('');
+const activeFilter = ref('all');
 const fullCalendar = ref(null); // Template ref for the calendar component
 
 // Available views configuration
@@ -307,6 +309,46 @@ const filteredEvents = computed(() => {
     filtered = filtered.filter((event) =>
       event.targetAudience.includes(selectedAudience.value as any)
     );
+  }
+
+  // Apply search query filtering
+  if (searchQuery.value.trim()) {
+    const query = searchQuery.value.toLowerCase().trim();
+    filtered = filtered.filter((event) => {
+      return (
+        event.title.toLowerCase().includes(query) ||
+        event.description.toLowerCase().includes(query) ||
+        event.location.name.toLowerCase().includes(query) ||
+        event.tags.some((tag) => tag.toLowerCase().includes(query))
+      );
+    });
+  }
+
+  // Apply category filter from search page filter buttons
+  if (activeFilter.value && activeFilter.value !== 'all') {
+    const now = new Date();
+
+    switch (activeFilter.value) {
+      case 'upcoming':
+        filtered = filtered.filter((event) => new Date(event.startDate) >= now);
+        break;
+      case 'workshop':
+        filtered = filtered.filter((event) => event.category === 'workshop');
+        break;
+      case 'speaker-series':
+        filtered = filtered.filter(
+          (event) => event.category === 'speaker-series'
+        );
+        break;
+      case 'convention':
+        filtered = filtered.filter((event) => event.category === 'convention');
+        break;
+      case 'fellowship-event':
+        filtered = filtered.filter(
+          (event) => event.category === 'fellowship-event'
+        );
+        break;
+    }
   }
 
   return filtered;
@@ -508,6 +550,47 @@ onMounted(async () => {
       }
     }, 100);
   }
+
+  // Add event listeners for search functionality
+  const handleEventSearch = (event: CustomEvent) => {
+    console.log('EventsCalendar received search event:', event.detail.query);
+    searchQuery.value = event.detail.query || '';
+    // Refresh calendar when search changes
+    nextTick(() => {
+      const calendarApi = (fullCalendar.value as any)?.getApi();
+      if (calendarApi) {
+        calendarApi.refetchEvents();
+      }
+    });
+  };
+
+  const handleEventFilter = (event: CustomEvent) => {
+    console.log('EventsCalendar received filter event:', event.detail.filter);
+    activeFilter.value = event.detail.filter || 'all';
+    // Refresh calendar when filter changes
+    nextTick(() => {
+      const calendarApi = (fullCalendar.value as any)?.getApi();
+      if (calendarApi) {
+        calendarApi.refetchEvents();
+      }
+    });
+  };
+
+  // Listen for custom events from the search page
+  window.addEventListener('eventSearch', handleEventSearch as EventListener);
+  window.addEventListener('eventFilter', handleEventFilter as EventListener);
+
+  // Cleanup listeners on unmount
+  onUnmounted(() => {
+    window.removeEventListener(
+      'eventSearch',
+      handleEventSearch as EventListener
+    );
+    window.removeEventListener(
+      'eventFilter',
+      handleEventFilter as EventListener
+    );
+  });
 });
 
 // Watch for prop changes
