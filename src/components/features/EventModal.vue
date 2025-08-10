@@ -326,6 +326,73 @@
         </div>
       </div>
 
+      <!-- Attachments Section -->
+      <div
+        v-if="event.attachments && event.attachments.length > 0"
+        class="mt-8 bg-gray-50 rounded-lg p-4 shadow-sm border border-gray-200/50"
+      >
+        <h3 class="text-lg font-semibold text-gray-900 mb-3 flex items-center">
+          <Icon name="document" class="w-5 h-5 mr-2" />
+          Attachments & Downloads
+        </h3>
+        <div class="space-y-3">
+          <div
+            v-for="attachment in event.attachments"
+            :key="attachment.name"
+            class="bg-white rounded border border-gray-200 hover:border-gray-300 transition-colors overflow-hidden"
+          >
+            <!-- Image Preview -->
+            <div v-if="isImageAttachment(attachment.type)" class="w-full">
+              <img
+                :src="attachment.url"
+                :alt="attachment.name"
+                class="w-full h-48 object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- Attachment Info -->
+            <div class="flex items-center justify-between p-3">
+              <div class="flex items-center">
+                <Icon
+                  :name="getAttachmentIcon(attachment.type)"
+                  class="w-5 h-5 mr-3 text-gray-500"
+                />
+                <div>
+                  <p class="font-medium text-gray-900">{{ attachment.name }}</p>
+                  <p class="text-sm text-gray-500 capitalize">
+                    {{ attachment.type }} file
+                  </p>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <!-- View/Open button for images -->
+                <a
+                  v-if="isImageAttachment(attachment.type)"
+                  :href="attachment.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center px-3 py-1 text-sm font-medium text-green-600 hover:text-green-800 rounded border border-green-200 hover:border-green-300 transition-colors"
+                >
+                  <Icon name="eye" class="w-4 h-4 mr-1" />
+                  View
+                </a>
+                <!-- Download button -->
+                <a
+                  :href="attachment.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center px-3 py-1 text-sm font-medium text-blue-600 hover:text-blue-800 rounded border border-blue-200 hover:border-blue-300 transition-colors"
+                >
+                  <Icon name="download" class="w-4 h-4 mr-1" />
+                  Download
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Action Buttons -->
       <div class="mt-8 flex flex-wrap gap-3 justify-center">
         <button
@@ -499,6 +566,42 @@ function formatLocationType(type: string): string {
     default:
       return 'Event';
   }
+}
+
+function getAttachmentIcon(type: string): string {
+  switch (type.toLowerCase()) {
+    case 'pdf':
+      return 'document-text';
+    case 'doc':
+    case 'docx':
+      return 'document';
+    case 'xls':
+    case 'xlsx':
+      return 'table';
+    case 'ppt':
+    case 'pptx':
+      return 'presentation-chart-bar';
+    case 'jpg':
+    case 'jpeg':
+    case 'png':
+    case 'gif':
+      return 'photo';
+    case 'mp3':
+    case 'wav':
+    case 'mp4':
+    case 'avi':
+      return 'play';
+    case 'zip':
+    case 'rar':
+      return 'archive';
+    default:
+      return 'document';
+  }
+}
+
+function isImageAttachment(type: string): boolean {
+  const imageTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp'];
+  return imageTypes.includes(type.toLowerCase());
 }
 
 function exportEvent() {

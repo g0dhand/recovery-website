@@ -379,6 +379,14 @@
       stroke-linejoin="round"
       d="M5 13l4 4L19 7"
     />
+
+    <!-- Arrow Left icon -->
+    <path
+      v-else-if="name === 'arrow-left'"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
+    />
   </svg>
 </template>
 

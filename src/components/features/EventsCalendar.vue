@@ -230,15 +230,25 @@ const calendarOptions = computed<CalendarOptions>(() => ({
     },
   },
   eventClick: (clickInfo) => {
+    console.log('Event clicked in view:', clickInfo.view.type);
+
+    // Always prevent default navigation since we removed URLs
+    clickInfo.jsEvent.preventDefault();
+    clickInfo.jsEvent.stopPropagation();
+
     // Check if user is holding Ctrl/Cmd key for new tab navigation
     if (clickInfo.jsEvent.ctrlKey || clickInfo.jsEvent.metaKey) {
-      // Allow default URL navigation in new tab
-      return true;
+      // Open event page in new tab
+      const slug = clickInfo.event.extendedProps.slug;
+      if (slug) {
+        window.open(`/events/${slug}`, '_blank');
+      }
+      return false;
     }
 
     // Otherwise, show modal
     handleEventClick(clickInfo);
-    return false; // Prevent default navigation
+    return false; // Prevent any default navigation
   },
   eventTimeFormat: {
     hour: 'numeric',
@@ -326,7 +336,8 @@ function formatEventForCalendar(event: Event) {
     start: event.startDate,
     end: event.endDate,
     allDay: event.allDay,
-    url: `/events/${event.slug}`, // Link to individual event page
+    // Remove URL to prevent FullCalendar from treating as links
+    // url: `/events/${event.slug}`, // Link to individual event page
     backgroundColor: getCategoryColor(event.category),
     borderColor: getCategoryColor(event.category),
     textColor: '#ffffff',
@@ -335,6 +346,7 @@ function formatEventForCalendar(event: Event) {
       location: event.location,
       category: event.category,
       featured: event.featured,
+      slug: event.slug, // Store slug in extended props instead
     },
   };
 }
@@ -412,6 +424,8 @@ function getTitleFontSize(title: string): string {
 
 function handleEventClick(clickInfo: EventClickArg) {
   console.log('Event clicked:', clickInfo.event.id, clickInfo.event.title);
+  console.log('View type:', clickInfo.view.type);
+  console.log('JS Event:', clickInfo.jsEvent);
 
   // Prevent any default navigation behavior
   clickInfo.jsEvent.preventDefault();
@@ -524,3 +538,34 @@ defineExpose({
   getEvents: () => filteredEvents.value,
 });
 </script>
+
+<style scoped>
+/* Ensure all calendar events are clickable */
+:deep(.fc-event) {
+  cursor: pointer !important;
+}
+
+/* Specifically style list view events */
+:deep(.fc-list-event) {
+  cursor: pointer !important;
+}
+
+:deep(.fc-list-event:hover) {
+  background-color: rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Style list event titles */
+:deep(.fc-list-event-title) {
+  cursor: pointer !important;
+}
+
+/* Style list event time */
+:deep(.fc-list-event-time) {
+  cursor: pointer !important;
+}
+
+/* Ensure the entire list event row is clickable */
+:deep(.fc-list-event td) {
+  cursor: pointer !important;
+}
+</style>

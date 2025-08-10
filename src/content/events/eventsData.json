@@ -185,6 +185,16 @@
           "name": "Convention Schedule",
           "url": "https://example.com/schedule.pdf",
           "type": "pdf"
+        },
+        {
+          "name": "Convention Venue Photo",
+          "url": "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+          "type": "jpg"
+        },
+        {
+          "name": "Event Flyer",
+          "url": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+          "type": "png"
         }
       ],
       "externalSource": "manual",
@@ -231,6 +241,471 @@
       "uid": "service-workshop-2025-09-12",
       "status": "published",
       "slug": "service-committee-workshop-september-2025"
+    },
+    {
+      "title": "Women's Spiritual Retreat",
+      "description": "A weekend spiritual retreat for women in recovery. Featuring meditation, prayer, fellowship, and sharing in a peaceful setting with experienced female sponsors.",
+      "summary": "Weekend women's spiritual retreat",
+      "startDate": "2025-09-26T18:00:00",
+      "endDate": "2025-09-28T15:00:00",
+      "timezone": "America/Chicago",
+      "allDay": false,
+      "location": {
+        "type": "in-person",
+        "name": "Camp Allen Conference Center",
+        "address": "18800 FM 362",
+        "city": "Navasota",
+        "state": "TX",
+        "zipCode": "77868"
+      },
+      "category": "spiritual-event",
+      "tags": ["women", "spiritual", "retreat", "fellowship", "meditation"],
+      "targetAudience": ["women"],
+      "registrationRequired": true,
+      "registrationUrl": "https://example.com/womens-retreat",
+      "registrationDeadline": "2025-09-20T23:59:59",
+      "cost": {
+        "amount": 125,
+        "currency": "USD",
+        "description": "Includes meals and lodging"
+      },
+      "isRecurring": true,
+      "recurringPattern": {
+        "frequency": "yearly",
+        "interval": 1
+      },
+      "featured": true,
+      "attachments": [
+        {
+          "name": "Retreat Schedule",
+          "url": "https://example.com/retreat-schedule.pdf",
+          "type": "pdf"
+        },
+        {
+          "name": "Retreat Center Photo",
+          "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+          "type": "jpg"
+        }
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "signLanguageAvailable": false,
+        "hearingLoopAvailable": false
+      },
+      "externalSource": "manual",
+      "uid": "womens-retreat-2025-09-26",
+      "status": "published",
+      "slug": "womens-spiritual-retreat-september-2025"
+    },
+    {
+      "title": "Step 1 Workshop",
+      "description": "An intensive workshop focusing on Step 1: 'We admitted we were powerless over alcohol—that our lives had become unmanageable.' Perfect for newcomers and those wanting to deepen their understanding.",
+      "summary": "Step 1 focused workshop for newcomers",
+      "startDate": "2025-10-05T10:00:00",
+      "endDate": "2025-10-05T15:00:00",
+      "timezone": "America/Chicago",
+      "allDay": false,
+      "location": {
+        "type": "in-person",
+        "name": "First United Methodist Church",
+        "address": "1300 Lavaca St",
+        "city": "Austin",
+        "state": "TX",
+        "zipCode": "78701"
+      },
+      "category": "workshop",
+      "tags": ["step-1", "newcomers", "workshop", "foundations"],
+      "targetAudience": ["newcomers", "all"],
+      "registrationRequired": false,
+      "cost": {
+        "amount": 0,
+        "currency": "USD"
+      },
+      "isRecurring": false,
+      "featured": false,
+      "attachments": [
+        {
+          "name": "Step 1 Worksheet",
+          "url": "https://example.com/step1-worksheet.pdf",
+          "type": "pdf"
+        }
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "signLanguageAvailable": true,
+        "hearingLoopAvailable": false
+      },
+      "externalSource": "manual",
+      "uid": "step-1-workshop-2025-10-05",
+      "status": "published",
+      "slug": "step-1-workshop-october-2025"
+    },
+    {
+      "title": "District 12 Gratitude Dinner",
+      "description": "Annual gratitude dinner celebrating recovery and fellowship. Features a keynote speaker, dinner, and an opportunity to share what we're grateful for in recovery.",
+      "summary": "Annual District 12 gratitude celebration",
+      "startDate": "2025-11-23T17:30:00",
+      "endDate": "2025-11-23T21:00:00",
+      "timezone": "America/Chicago",
+      "allDay": false,
+      "location": {
+        "type": "in-person",
+        "name": "Austin Event Center",
+        "address": "9430 Research Blvd",
+        "city": "Austin",
+        "state": "TX",
+        "zipCode": "78759"
+      },
+      "category": "fellowship-event",
+      "tags": ["gratitude", "dinner", "district-12", "speaker", "thanksgiving"],
+      "targetAudience": ["all"],
+      "registrationRequired": true,
+      "registrationUrl": "https://example.com/gratitude-dinner",
+      "registrationDeadline": "2025-11-15T23:59:59",
+      "cost": {
+        "amount": 25,
+        "currency": "USD",
+        "description": "Includes dinner and entertainment"
+      },
+      "isRecurring": true,
+      "recurringPattern": {
+        "frequency": "yearly",
+        "interval": 1,
+        "dayOfWeek": 6,
+        "weekOfMonth": 4
+      },
+      "featured": true,
+      "attachments": [],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "signLanguageAvailable": false,
+        "hearingLoopAvailable": true
+      },
+      "externalSource": "manual",
+      "uid": "district-12-gratitude-2025-11-23",
+      "status": "published",
+      "slug": "district-12-gratitude-dinner-november-2025"
+    },
+    {
+      "title": "Men's Step Study Group",
+      "description": "Ongoing men's step study group meeting weekly to work through the 12 steps together. Closed meeting for men who have completed Step 1.",
+      "summary": "Weekly men's step study meeting",
+      "startDate": "2025-08-14T19:00:00",
+      "endDate": "2025-08-14T20:30:00",
+      "timezone": "America/Chicago",
+      "allDay": false,
+      "location": {
+        "type": "in-person",
+        "name": "St. David's Community Center",
+        "address": "3501 Mills Ave",
+        "city": "Austin",
+        "state": "TX",
+        "zipCode": "78731"
+      },
+      "category": "step-study",
+      "tags": ["men", "step-study", "weekly", "closed"],
+      "targetAudience": ["men"],
+      "registrationRequired": false,
+      "cost": {
+        "amount": 0,
+        "currency": "USD"
+      },
+      "isRecurring": true,
+      "recurringPattern": {
+        "frequency": "weekly",
+        "interval": 1,
+        "daysOfWeek": [3]
+      },
+      "featured": false,
+      "attachments": [],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "signLanguageAvailable": false,
+        "hearingLoopAvailable": false
+      },
+      "externalSource": "manual",
+      "uid": "mens-step-study-weekly",
+      "status": "published",
+      "slug": "mens-step-study-group"
+    },
+    {
+      "title": "Sponsorship Workshop",
+      "description": "Learn about the sponsor-sponsee relationship in AA. Topics include finding a sponsor, being a sponsor, and working the steps together. Open to all members.",
+      "summary": "Workshop on AA sponsorship principles",
+      "startDate": "2025-10-12T14:00:00",
+      "endDate": "2025-10-12T17:00:00",
+      "timezone": "America/Chicago",
+      "allDay": false,
+      "location": {
+        "type": "hybrid",
+        "name": "Highland Baptist Church",
+        "address": "1206 E 38th St",
+        "city": "Austin",
+        "state": "TX",
+        "zipCode": "78722",
+        "onlineDetails": {
+          "platform": "Zoom",
+          "url": "https://zoom.us/j/456789123",
+          "meetingId": "456 789 123",
+          "password": "sponsor2025"
+        }
+      },
+      "category": "workshop",
+      "tags": ["sponsorship", "relationships", "guidance", "step-work"],
+      "targetAudience": ["all"],
+      "registrationRequired": false,
+      "cost": {
+        "amount": 0,
+        "currency": "USD"
+      },
+      "isRecurring": false,
+      "featured": false,
+      "attachments": [
+        {
+          "name": "Sponsorship Guide",
+          "url": "https://example.com/sponsorship-guide.pdf",
+          "type": "pdf"
+        }
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "signLanguageAvailable": true,
+        "hearingLoopAvailable": false
+      },
+      "externalSource": "manual",
+      "uid": "sponsorship-workshop-2025-10-12",
+      "status": "published",
+      "slug": "sponsorship-workshop-october-2025"
+    },
+    {
+      "title": "Intergroup Assembly",
+      "description": "Quarterly Intergroup Assembly meeting for group representatives. Discuss local AA business, upcoming events, and community outreach initiatives.",
+      "summary": "Quarterly Intergroup Assembly meeting",
+      "startDate": "2025-10-19T14:00:00",
+      "endDate": "2025-10-19T16:30:00",
+      "timezone": "America/Chicago",
+      "allDay": false,
+      "location": {
+        "type": "in-person",
+        "name": "Austin Recovery Center",
+        "address": "4201 S Lamar Blvd",
+        "city": "Austin",
+        "state": "TX",
+        "zipCode": "78704"
+      },
+      "category": "intergroup-meeting",
+      "tags": ["intergroup", "assembly", "business", "quarterly"],
+      "targetAudience": ["group-reps", "all"],
+      "registrationRequired": false,
+      "cost": {
+        "amount": 0,
+        "currency": "USD"
+      },
+      "isRecurring": true,
+      "recurringPattern": {
+        "frequency": "quarterly",
+        "interval": 1
+      },
+      "featured": false,
+      "attachments": [
+        {
+          "name": "Assembly Agenda",
+          "url": "https://example.com/assembly-agenda.pdf",
+          "type": "pdf"
+        }
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "signLanguageAvailable": false,
+        "hearingLoopAvailable": false
+      },
+      "externalSource": "manual",
+      "uid": "intergroup-assembly-2025-10-19",
+      "status": "published",
+      "slug": "intergroup-assembly-october-2025"
+    },
+    {
+      "title": "New Year's Eve Alcathon",
+      "description": "24-hour New Year's Eve Alcathon with continuous meetings, fellowship, food, and fun. A sober way to celebrate the new year with your AA family.",
+      "summary": "24-hour New Year's Eve sober celebration",
+      "startDate": "2025-12-31T12:00:00",
+      "endDate": "2026-01-01T12:00:00",
+      "timezone": "America/Chicago",
+      "allDay": true,
+      "location": {
+        "type": "in-person",
+        "name": "Central Texas Alano Club",
+        "address": "2529 S Lamar Blvd",
+        "city": "Austin",
+        "state": "TX",
+        "zipCode": "78704"
+      },
+      "category": "fellowship-event",
+      "tags": ["alcathon", "new-years", "24-hour", "celebration", "sober-fun"],
+      "targetAudience": ["all"],
+      "registrationRequired": false,
+      "cost": {
+        "amount": 0,
+        "currency": "USD"
+      },
+      "isRecurring": true,
+      "recurringPattern": {
+        "frequency": "yearly",
+        "interval": 1
+      },
+      "featured": true,
+      "attachments": [],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "signLanguageAvailable": false,
+        "hearingLoopAvailable": false
+      },
+      "externalSource": "manual",
+      "uid": "nye-alcathon-2025-12-31",
+      "status": "published",
+      "slug": "new-years-eve-alcathon-2025"
+    },
+    {
+      "title": "Digital Sobriety Workshop",
+      "description": "Workshop exploring how to maintain sobriety in the digital age. Topics include social media, online meetings, digital boundaries, and virtual fellowship.",
+      "summary": "Modern recovery in the digital world",
+      "startDate": "2025-11-09T13:00:00",
+      "endDate": "2025-11-09T16:00:00",
+      "timezone": "America/Chicago",
+      "allDay": false,
+      "location": {
+        "type": "online",
+        "name": "Virtual Workshop",
+        "onlineDetails": {
+          "platform": "Zoom",
+          "url": "https://zoom.us/j/789456123",
+          "meetingId": "789 456 123",
+          "password": "digital2025"
+        }
+      },
+      "category": "workshop",
+      "tags": ["digital", "technology", "online-meetings", "modern-recovery"],
+      "targetAudience": ["all"],
+      "registrationRequired": true,
+      "registrationUrl": "https://example.com/digital-workshop",
+      "cost": {
+        "amount": 15,
+        "currency": "USD",
+        "description": "Suggested donation"
+      },
+      "isRecurring": false,
+      "featured": false,
+      "attachments": [
+        {
+          "name": "Digital Recovery Resources",
+          "url": "https://example.com/digital-resources.pdf",
+          "type": "pdf"
+        }
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "signLanguageAvailable": true,
+        "hearingLoopAvailable": true
+      },
+      "externalSource": "manual",
+      "uid": "digital-sobriety-2025-11-09",
+      "status": "published",
+      "slug": "digital-sobriety-workshop-november-2025"
+    },
+    {
+      "title": "Traditions Study Marathon",
+      "description": "Intensive one-day study of all 12 Traditions with experienced AA members. Perfect for those seeking deeper understanding of AA's principles of unity.",
+      "summary": "Comprehensive 12 Traditions study day",
+      "startDate": "2025-11-16T09:00:00",
+      "endDate": "2025-11-16T17:00:00",
+      "timezone": "America/Chicago",
+      "allDay": false,
+      "location": {
+        "type": "in-person",
+        "name": "University United Methodist Church",
+        "address": "2409 Guadalupe St",
+        "city": "Austin",
+        "state": "TX",
+        "zipCode": "78705"
+      },
+      "category": "workshop",
+      "tags": ["traditions", "principles", "unity", "marathon-study"],
+      "targetAudience": ["all"],
+      "registrationRequired": true,
+      "registrationUrl": "https://example.com/traditions-marathon",
+      "cost": {
+        "amount": 20,
+        "currency": "USD",
+        "description": "Includes lunch and materials"
+      },
+      "isRecurring": false,
+      "featured": false,
+      "attachments": [
+        {
+          "name": "Traditions Workbook",
+          "url": "https://example.com/traditions-workbook.pdf",
+          "type": "pdf"
+        }
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "signLanguageAvailable": false,
+        "hearingLoopAvailable": true
+      },
+      "externalSource": "manual",
+      "uid": "traditions-marathon-2025-11-16",
+      "status": "published",
+      "slug": "traditions-study-marathon-november-2025"
+    },
+    {
+      "title": "Young People's Holiday Party",
+      "description": "Annual holiday celebration for young people in AA (ages 18-35). Food, music, gift exchange, and fellowship in a substance-free environment.",
+      "summary": "Holiday party for young people in recovery",
+      "startDate": "2025-12-14T18:00:00",
+      "endDate": "2025-12-14T22:00:00",
+      "timezone": "America/Chicago",
+      "allDay": false,
+      "location": {
+        "type": "in-person",
+        "name": "Eastside Community Center",
+        "address": "2012 E 6th St",
+        "city": "Austin",
+        "state": "TX",
+        "zipCode": "78702"
+      },
+      "category": "fellowship-event",
+      "tags": [
+        "young-people",
+        "holiday",
+        "party",
+        "sober-fun",
+        "gift-exchange"
+      ],
+      "targetAudience": ["young-people"],
+      "registrationRequired": true,
+      "registrationUrl": "https://example.com/ypaa-holiday",
+      "registrationDeadline": "2025-12-10T23:59:59",
+      "cost": {
+        "amount": 10,
+        "currency": "USD",
+        "description": "Includes dinner and activities"
+      },
+      "isRecurring": true,
+      "recurringPattern": {
+        "frequency": "yearly",
+        "interval": 1
+      },
+      "featured": true,
+      "attachments": [],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "signLanguageAvailable": false,
+        "hearingLoopAvailable": false
+      },
+      "externalSource": "manual",
+      "uid": "ypaa-holiday-2025-12-14",
+      "status": "published",
+      "slug": "young-peoples-holiday-party-december-2025"
     }
   ]
 }

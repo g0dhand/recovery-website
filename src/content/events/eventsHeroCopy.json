@@ -6,10 +6,10 @@
   "headlineThemeVariant": "primary",
   "subheadlineThemeVariant": "secondary",
   "image": {
-    "src": "/images/group-therapy-session.jpg",
-    "alt": "Group therapy session representing AA fellowship and recovery community events",
-    "width": 800,
-    "height": 600
+    "src": "/images/aa-fellowship-gathering.jpg",
+    "alt": "Community fellowship gathering representing AA events, picnics, and social activities where people come together in recovery",
+    "width": 1200,
+    "height": 800
   },
   "ctas": [
     {

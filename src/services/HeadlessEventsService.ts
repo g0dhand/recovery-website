@@ -1,5 +1,5 @@
 // Headless Events Service - loads from JSON data
-import eventsData from '../data/eventsData.json';
+import eventsData from '../content/events/eventsData.json';
 import type { Event, EventCategory } from '../types/Events';
 
 export class EventsService {
