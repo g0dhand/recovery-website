@@ -1,8 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HeroResponsive from '../components/common/HeroResponsive.vue';
-import ContentBlockResponsive from '../components/common/ContentBlockResponsive.vue';
 import EventsCalendar from '../components/features/EventsCalendar.vue';
+import EventSearchFilter from '../components/features/EventSearchFilter.vue';
 import Icon from '../components/ui/Icon.vue';
 import CallToActionElement from '../components/ui/CallToActionElement.vue';
 import eventsSEO from '../content/seo/eventsSEO.json';
@@ -15,11 +15,6 @@ import type { HeroElementProps } from '../types/HeroElementProps';
 const typedEventsSEO = eventsSEO as SEOProps;
 const typedEventsHeroCopy = eventsHeroCopy as HeroElementProps;
 const pageContent = eventsPageCopy;
-
-// Dummy filter click handler to make buttons render as buttons (will be handled by client-side JS)
-const handleFilterClick = () => {
-  // This is handled by client-side JavaScript
-};
 ---
 
 <Layout seo={typedEventsSEO}>
@@ -33,83 +28,11 @@ const handleFilterClick = () => {
     <div class="container mx-auto px-4 py-6">
       
       <!-- Search and Filter Section -->
-      <section class="relative mb-12">
-        <ContentBlockResponsive
-          client:load
-          headline={pageContent.search.heading}
-          copy={pageContent.search.description}
-          headlineSize="3xl"
-          headlineWeight="bold"
-          headlineAs="h2"
-          copySize="lg"
-          copyWeight="normal"
-        />
-
-        <!-- Search Bar -->
-        <div class="max-w-screen-lg mx-auto">
-          <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
-            <div class="relative mb-6">
-              <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5 z-10">
-                <Icon name="magnifying-glass" client:load />
-              </div>
-              <input
-                type="text"
-                id="event-search"
-                placeholder={pageContent.search.placeholder}
-                class="w-full pl-12 pr-4 py-4 text-lg border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-500"
-                autocomplete="off"
-              />
-            </div>
-            
-            <!-- Quick Filters -->
-            <div class="flex flex-wrap gap-3 justify-center">
-              <CallToActionElement
-                client:load
-                copy={pageContent.filters.all}
-                variant="filter"
-                isSelected={true}
-                id="all"
-                onClick={handleFilterClick}
-              />
-              <CallToActionElement
-                client:load
-                copy={pageContent.filters.upcoming}
-                variant="filter"
-                id="upcoming"
-                onClick={handleFilterClick}
-              />
-              <CallToActionElement
-                client:load
-                copy={pageContent.filters.workshops}
-                variant="filter"
-                id="workshop"
-                onClick={handleFilterClick}
-              />
-              <CallToActionElement
-                client:load
-                copy={pageContent.filters.speakers}
-                variant="filter"
-                id="speaker-series"
-                onClick={handleFilterClick}
-              />
-              <CallToActionElement
-                client:load
-                copy={pageContent.filters.conventions}
-                variant="filter"
-                id="convention"
-                onClick={handleFilterClick}
-              />
-              <CallToActionElement
-                client:load
-                copy={pageContent.filters.fellowship}
-                variant="filter"
-                id="fellowship-event"
-                onClick={handleFilterClick}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <EventSearchFilter
+        client:load
+        searchContent={pageContent.search}
+        filterLabels={pageContent.filters}
+      />
 
       <!-- Calendar Section -->
       <section class="relative" id="calendar">
@@ -209,85 +132,8 @@ const handleFilterClick = () => {
 <!-- eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-argument -->
 <script>
   // @ts-nocheck
-  // Client-side functionality for search and filtering
+  // Smooth scroll for internal links
   document.addEventListener('DOMContentLoaded', function () {
-    const searchInput = document.getElementById('event-search');
-  
-    // Search functionality
-    if (searchInput) {
-      searchInput.addEventListener('input', function () {
-        triggerEventSearch(this.value);
-      });
-    }
-
-    // Filter functionality - listen for click events and check for filter IDs
-    let currentActiveFilter = 'all';
-
-    // Since Vue components are client-side, we need to listen for actual DOM events
-    document.addEventListener('click', function (e) {
-      // Check if the clicked element or its parent has one of our filter IDs
-      const target = e.target.closest(
-        '[id="all"], [id="upcoming"], [id="workshop"], [id="speaker-series"], [id="convention"], [id="fellowship-event"]'
-      );
-  
-      if (target) {
-        e.preventDefault();
-        const filterId = target.getAttribute('id');
-  
-        if (filterId) {
-          console.log('Filter button clicked:', filterId);
-  
-          // Update visual state
-          updateFilterButtonStyles(filterId);
-  
-          // Trigger filter event
-          triggerEventFilter(filterId);
-          currentActiveFilter = filterId;
-        }
-      }
-    });
-
-    function updateFilterButtonStyles(activeFilterId) {
-      const filterButtons = document.querySelectorAll(
-        '[id="all"], [id="upcoming"], [id="workshop"], [id="speaker-series"], [id="convention"], [id="fellowship-event"]'
-      );
-  
-      filterButtons.forEach((button) => {
-        const isActive = button.getAttribute('id') === activeFilterId;
-  
-        // Reset all buttons to inactive state
-        button.classList.remove(
-          'bg-blue-600',
-          'text-blue-100',
-          'border-blue-600'
-        );
-        button.classList.add('bg-white', 'text-gray-700', 'border-gray-300');
-  
-        // Set active button styles
-        if (isActive) {
-          button.classList.remove('bg-white', 'text-gray-700', 'border-gray-300');
-          button.classList.add('bg-blue-600', 'text-blue-100', 'border-blue-600');
-        }
-      });
-    }
-
-    // Set initial visual state after Vue components are loaded
-    setTimeout(() => {
-      updateFilterButtonStyles(currentActiveFilter);
-    }, 1000);
-  
-    // Event communication functions
-    function triggerEventSearch(query) {
-      window.dispatchEvent(new CustomEvent('eventSearch', { detail: { query } }));
-    }
-
-    function triggerEventFilter(filter) {
-      window.dispatchEvent(
-        new CustomEvent('eventFilter', { detail: { filter } })
-      );
-    }
-  
-    // Smooth scroll for internal links
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener('click', function (e) {
         e.preventDefault();
