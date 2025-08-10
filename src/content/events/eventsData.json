@@ -70,7 +70,20 @@
       },
       "isRecurring": false,
       "featured": true,
-      "attachments": [],
+      "attachments": [
+        {
+          "name": "Big Book Study Materials",
+          "url": "/images/big-book-study.jpg",
+          "type": "jpg",
+          "description": "Reference materials for the Big Book study workshop"
+        },
+        {
+          "name": "Workshop Guidelines",
+          "url": "/images/workshop-materials.jpg",
+          "type": "jpg",
+          "description": "Workshop setup and study materials"
+        }
+      ],
       "externalSource": "manual",
       "uid": "big-book-workshop-2025-08-22",
       "status": "published",
@@ -108,7 +121,14 @@
         "daysOfWeek": [3]
       },
       "featured": false,
-      "attachments": [],
+      "attachments": [
+        {
+          "name": "Speaker Event Setup",
+          "url": "/images/speaker-podium.jpg",
+          "type": "jpg",
+          "description": "Speaker sharing experience, strength, and hope"
+        }
+      ],
       "externalSource": "manual",
       "uid": "district-6-speaker-2025-08-28",
       "status": "published",
@@ -142,7 +162,14 @@
       },
       "isRecurring": false,
       "featured": true,
-      "attachments": [],
+      "attachments": [
+        {
+          "name": "BBQ Fellowship Event",
+          "url": "/images/barbecue-gathering.jpg",
+          "type": "jpg",
+          "description": "Young people enjoying fellowship and food at the annual BBQ"
+        }
+      ],
       "externalSource": "manual",
       "uid": "ypaa-bbq-2025-09-05",
       "status": "published",
@@ -279,12 +306,14 @@
         {
           "name": "Retreat Schedule",
           "url": "https://example.com/retreat-schedule.pdf",
-          "type": "pdf"
+          "type": "pdf",
+          "description": "Complete weekend schedule and agenda"
         },
         {
           "name": "Retreat Center Photo",
-          "url": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-          "type": "jpg"
+          "url": "/images/nature-retreat.jpg",
+          "type": "jpg",
+          "description": "Beautiful nature setting for spiritual reflection and fellowship"
         }
       ],
       "accessibility": {
