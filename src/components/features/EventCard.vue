@@ -1,3 +1,108 @@
+<script setup lang="ts">
+import OptimizedImage from '../common/OptimizedImage.vue';
+import BodyElement from '../ui/BodyElement.vue';
+import CallToActionElement from '../ui/CallToActionElement.vue';
+import HeadlineElement from '../ui/HeadlineElement.vue';
+import Icon from '../ui/Icon.vue';
+import type { Event, EventCategory, EventLocation } from '../../types/Events';
+
+interface Props {
+  event: Event;
+}
+
+const props = defineProps<Props>();
+
+// Emits
+const emit = defineEmits<{
+  click: [event: Event];
+  'button-click': [event: Event];
+}>();
+
+// Event handlers
+const handleCardClick = () => {
+  emit('click', props.event);
+};
+
+// Utility functions
+const getCategoryDisplayName = (category: EventCategory): string => {
+  const categoryMap: Record<EventCategory, string> = {
+    'area-11-meeting': 'Area 11',
+    'district-meeting': 'District',
+    workshop: 'Workshop',
+    'speaker-series': 'Speaker',
+    convention: 'Convention',
+    'fellowship-event': 'Fellowship',
+    'service-event': 'Service',
+    other: 'Event',
+  };
+  return categoryMap[category] || category;
+};
+
+const getDateLabel = (date: Date): string => {
+  const eventDate = new Date(date);
+  const now = new Date();
+  const diffTime = eventDate.getTime() - now.getTime();
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+  if (diffDays === 0) {
+    return 'Today';
+  } else if (diffDays === 1) {
+    return 'Tomorrow';
+  } else if (diffDays > 1 && diffDays <= 7) {
+    return `In ${diffDays} days`;
+  } else {
+    return eventDate.toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    });
+  }
+};
+
+const getTimeLabel = (date: Date): string => {
+  const eventDate = new Date(date);
+  return eventDate.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  });
+};
+
+const getLocationDetails = (location: EventLocation): string => {
+  if (location.type === 'online') {
+    return 'Online Event';
+  } else if (location.type === 'hybrid') {
+    return `${location.city}, ${location.state} • Hybrid Event`;
+  } else {
+    return `${location.city}, ${location.state}`;
+  }
+};
+
+const getCostLabel = (cost: { amount: number; currency: string }): string => {
+  if (cost.amount === 0) {
+    return 'Free Event';
+  }
+  return `$${cost.amount}`;
+};
+
+const getCostDescription = (cost: {
+  amount: number;
+  description?: string;
+}): string => {
+  if (cost.amount === 0) {
+    return 'No registration required';
+  }
+  return cost.description || 'Registration fee';
+};
+
+const getFirstImageAttachment = (attachments?: any[]) => {
+  return attachments?.find(
+    (attachment) =>
+      attachment.type === 'image' ||
+      attachment.url?.match(/\.(jpg|jpeg|png|gif|webp)$/i)
+  );
+};
+</script>
 <template>
   <div
     class="group relative bg-white rounded-2xl shadow-sm border border-gray-200/60 overflow-hidden hover:shadow-xl hover:border-gray-300/60 transition-all duration-500 cursor-pointer"
@@ -186,7 +291,7 @@
             copy="View Details"
             variant="primary"
             size="small"
-            :on-click="() => handleButtonClick()"
+            :href="'/events/' + event.slug"
           />
         </div>
       </div>
@@ -198,117 +303,6 @@
     ></div>
   </div>
 </template>
-
-<script setup lang="ts">
-import OptimizedImage from '../common/OptimizedImage.vue';
-import BodyElement from '../ui/BodyElement.vue';
-import CallToActionElement from '../ui/CallToActionElement.vue';
-import HeadlineElement from '../ui/HeadlineElement.vue';
-import Icon from '../ui/Icon.vue';
-import type { Event, EventCategory, EventLocation } from '../../types/Events';
-
-interface Props {
-  event: Event;
-}
-
-const props = defineProps<Props>();
-
-// Emits
-const emit = defineEmits<{
-  click: [event: Event];
-  'button-click': [event: Event];
-}>();
-
-// Event handlers
-const handleCardClick = () => {
-  emit('click', props.event);
-};
-
-const handleButtonClick = (e?: MouseEvent) => {
-  e?.stopPropagation?.();
-  emit('button-click', props.event);
-};
-
-// Utility functions
-const getCategoryDisplayName = (category: EventCategory): string => {
-  const categoryMap: Record<EventCategory, string> = {
-    'area-11-meeting': 'Area 11',
-    'district-meeting': 'District',
-    workshop: 'Workshop',
-    'speaker-series': 'Speaker',
-    convention: 'Convention',
-    'fellowship-event': 'Fellowship',
-    'service-event': 'Service',
-    other: 'Event',
-  };
-  return categoryMap[category] || category;
-};
-
-const getDateLabel = (date: Date): string => {
-  const eventDate = new Date(date);
-  const now = new Date();
-  const diffTime = eventDate.getTime() - now.getTime();
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-  if (diffDays === 0) {
-    return 'Today';
-  } else if (diffDays === 1) {
-    return 'Tomorrow';
-  } else if (diffDays > 1 && diffDays <= 7) {
-    return `In ${diffDays} days`;
-  } else {
-    return eventDate.toLocaleDateString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-    });
-  }
-};
-
-const getTimeLabel = (date: Date): string => {
-  const eventDate = new Date(date);
-  return eventDate.toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  });
-};
-
-const getLocationDetails = (location: EventLocation): string => {
-  if (location.type === 'online') {
-    return 'Online Event';
-  } else if (location.type === 'hybrid') {
-    return `${location.city}, ${location.state} • Hybrid Event`;
-  } else {
-    return `${location.city}, ${location.state}`;
-  }
-};
-
-const getCostLabel = (cost: { amount: number; currency: string }): string => {
-  if (cost.amount === 0) {
-    return 'Free Event';
-  }
-  return `$${cost.amount}`;
-};
-
-const getCostDescription = (cost: {
-  amount: number;
-  description?: string;
-}): string => {
-  if (cost.amount === 0) {
-    return 'No registration required';
-  }
-  return cost.description || 'Registration fee';
-};
-
-const getFirstImageAttachment = (attachments?: any[]) => {
-  return attachments?.find(
-    (attachment) =>
-      attachment.type === 'image' ||
-      attachment.url?.match(/\.(jpg|jpeg|png|gif|webp)$/i)
-  );
-};
-</script>
 
 <style scoped>
 .line-clamp-2 {
