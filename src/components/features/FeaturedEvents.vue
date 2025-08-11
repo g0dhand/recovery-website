@@ -1,3 +1,33 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue';
+import { getFeaturedEvents } from '../../services/ClientEventService';
+import BodyElement from '../ui/BodyElement.vue';
+import HeadlineElement from '../ui/HeadlineElement.vue';
+import Icon from '../ui/Icon.vue';
+import EventCard from './EventCard.vue';
+import type { Event } from '../../types/Events';
+
+// Reactive state
+const featuredEvents = ref<Event[]>([]);
+const loading = ref(true);
+const error = ref(false);
+
+// Load featured events on mount
+onMounted(async () => {
+  try {
+    loading.value = true;
+    error.value = false;
+    const events = await getFeaturedEvents();
+    featuredEvents.value = events;
+  } catch (err) {
+    console.error('Failed to load featured events:', err);
+    error.value = true;
+  } finally {
+    loading.value = false;
+  }
+});
+</script>
+
 <template>
   <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-start">
     <!-- Loading State -->
@@ -56,8 +86,6 @@
       v-else-if="featuredEvents.length > 0"
       :key="event.uid"
       :event="event"
-      @click="handleEventClick"
-      @button-click="handleEventClick"
     />
 
     <!-- Empty State -->
@@ -83,43 +111,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { ref, onMounted } from 'vue';
-import { getFeaturedEvents } from '../../services/ClientEventService';
-import BodyElement from '../ui/BodyElement.vue';
-import HeadlineElement from '../ui/HeadlineElement.vue';
-import Icon from '../ui/Icon.vue';
-import EventCard from './EventCard.vue';
-import type { Event } from '../../types/Events';
-
-// Reactive state
-const featuredEvents = ref<Event[]>([]);
-const loading = ref(true);
-const error = ref(false);
-
-// Event handlers
-const handleEventClick = (event: Event) => {
-  // Dispatch custom event for parent components to handle
-  window.dispatchEvent(
-    new CustomEvent('openEventModal', {
-      detail: { event },
-    })
-  );
-};
-
-// Load featured events on mount
-onMounted(async () => {
-  try {
-    loading.value = true;
-    error.value = false;
-    const events = await getFeaturedEvents();
-    featuredEvents.value = events;
-  } catch (err) {
-    console.error('Failed to load featured events:', err);
-    error.value = true;
-  } finally {
-    loading.value = false;
-  }
-});
-</script>

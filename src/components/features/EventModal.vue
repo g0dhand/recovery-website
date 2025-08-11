@@ -1,3 +1,194 @@
+<script setup lang="ts">
+import Icon from '../ui/Icon.vue';
+import ModalElement from '../ui/ModalElement.vue';
+import type { Event } from '../../types/Events';
+
+// Props and emits
+interface Props {
+  event: Event;
+}
+
+const props = defineProps<Props>();
+
+const emit = defineEmits<{
+  close: [];
+  export: [event: Event];
+}>();
+
+// Modal style classes - matching the meeting modal pattern
+const modalBackdropClasses =
+  'fixed inset-0 z-50 bg-gray-900/50 flex items-center justify-center p-4';
+const modalContentClasses =
+  'relative bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden';
+const modalCloseButtonClasses =
+  'absolute top-4 right-4 text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-full p-2';
+const modalBodyClasses = 'overflow-y-auto max-h-[80vh]';
+
+// Modal attributes - matching the meeting modal pattern
+const modalBackdropAttributes = {};
+const modalContentAttributes = {};
+const modalCloseButtonAttributes = {};
+
+// Methods
+function formatEventDate(event: Event): string {
+  const startDate = new Date(event.startDate);
+  const endDate = event.endDate ? new Date(event.endDate) : null;
+
+  const formatOptions: Intl.DateTimeFormatOptions = {
+    weekday: 'long',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  };
+
+  if (endDate && startDate.toDateString() !== endDate.toDateString()) {
+    return `${startDate.toLocaleDateString('en-US', formatOptions)} - ${endDate.toLocaleDateString('en-US', formatOptions)}`;
+  }
+
+  return startDate.toLocaleDateString('en-US', formatOptions);
+}
+
+function formatEventTime(event: Event): string {
+  if (event.allDay) return 'All Day';
+
+  const startTime = new Date(event.startDate).toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  });
+
+  if (event.endDate) {
+    const endTime = new Date(event.endDate).toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    });
+    return `${startTime} - ${endTime}`;
+  }
+
+  return startTime;
+}
+
+function formatDate(date: Date): string {
+  return new Date(date).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}
+
+function formatAddress(location: any): string {
+  const parts = [
+    location.address,
+    location.city,
+    location.state,
+    location.zipCode,
+  ].filter(Boolean);
+
+  return parts.join(', ');
+}
+
+function formatDescription(description: string): string {
+  // Basic HTML formatting for line breaks
+  return description.replace(/\n/g, '<br>');
+}
+
+function formatCategoryName(category: string): string {
+  return category
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+function formatAudienceName(audience: string): string {
+  return audience
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+function getLocationIcon(type: string): string {
+  switch (type) {
+    case 'online':
+      return 'globe';
+    case 'hybrid':
+      return 'globe';
+    default:
+      return 'map-pin';
+  }
+}
+
+function formatLocationType(type: string): string {
+  switch (type) {
+    case 'online':
+      return 'Online Event';
+    case 'hybrid':
+      return 'Hybrid Event';
+    case 'in-person':
+      return 'In-Person Event';
+    default:
+      return 'Event';
+  }
+}
+
+function getAttachmentIcon(type: string): string {
+  switch (type.toLowerCase()) {
+    case 'pdf':
+      return 'document-text';
+    case 'doc':
+    case 'docx':
+      return 'document';
+    case 'xls':
+    case 'xlsx':
+      return 'table';
+    case 'ppt':
+    case 'pptx':
+      return 'presentation-chart-bar';
+    case 'jpg':
+    case 'jpeg':
+    case 'png':
+    case 'gif':
+      return 'photo';
+    case 'mp3':
+    case 'wav':
+    case 'mp4':
+    case 'avi':
+      return 'play';
+    case 'zip':
+    case 'rar':
+      return 'archive';
+    default:
+      return 'document';
+  }
+}
+
+function isImageAttachment(type: string): boolean {
+  const imageTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp'];
+  return imageTypes.includes(type.toLowerCase());
+}
+
+function exportEvent() {
+  emit('export', props.event);
+}
+
+function shareEvent() {
+  if (navigator.share) {
+    // Use native sharing if available
+    navigator.share({
+      title: props.event.title,
+      text: props.event.description,
+      url: props.event.url || window.location.href,
+    });
+  } else {
+    // Fallback to copying URL
+    const url = props.event.url || window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+      alert('Event URL copied to clipboard!');
+    });
+  }
+}
+</script>
+
 <template>
   <ModalElement
     :is-visible="true"
@@ -434,194 +625,3 @@
     </div>
   </ModalElement>
 </template>
-
-<script setup lang="ts">
-import Icon from '../ui/Icon.vue';
-import ModalElement from '../ui/ModalElement.vue';
-import type { Event } from '../../types/Events';
-
-// Props and emits
-interface Props {
-  event: Event;
-}
-
-const props = defineProps<Props>();
-
-const emit = defineEmits<{
-  close: [];
-  export: [event: Event];
-}>();
-
-// Modal style classes - matching the meeting modal pattern
-const modalBackdropClasses =
-  'fixed inset-0 z-50 bg-gray-900/50 flex items-center justify-center p-4';
-const modalContentClasses =
-  'relative bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden';
-const modalCloseButtonClasses =
-  'absolute top-4 right-4 text-gray-400 hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded-full p-2';
-const modalBodyClasses = 'overflow-y-auto max-h-[80vh]';
-
-// Modal attributes - matching the meeting modal pattern
-const modalBackdropAttributes = {};
-const modalContentAttributes = {};
-const modalCloseButtonAttributes = {};
-
-// Methods
-function formatEventDate(event: Event): string {
-  const startDate = new Date(event.startDate);
-  const endDate = event.endDate ? new Date(event.endDate) : null;
-
-  const formatOptions: Intl.DateTimeFormatOptions = {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  };
-
-  if (endDate && startDate.toDateString() !== endDate.toDateString()) {
-    return `${startDate.toLocaleDateString('en-US', formatOptions)} - ${endDate.toLocaleDateString('en-US', formatOptions)}`;
-  }
-
-  return startDate.toLocaleDateString('en-US', formatOptions);
-}
-
-function formatEventTime(event: Event): string {
-  if (event.allDay) return 'All Day';
-
-  const startTime = new Date(event.startDate).toLocaleTimeString('en-US', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  });
-
-  if (event.endDate) {
-    const endTime = new Date(event.endDate).toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    });
-    return `${startTime} - ${endTime}`;
-  }
-
-  return startTime;
-}
-
-function formatDate(date: Date): string {
-  return new Date(date).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  });
-}
-
-function formatAddress(location: any): string {
-  const parts = [
-    location.address,
-    location.city,
-    location.state,
-    location.zipCode,
-  ].filter(Boolean);
-
-  return parts.join(', ');
-}
-
-function formatDescription(description: string): string {
-  // Basic HTML formatting for line breaks
-  return description.replace(/\n/g, '<br>');
-}
-
-function formatCategoryName(category: string): string {
-  return category
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
-
-function formatAudienceName(audience: string): string {
-  return audience
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-}
-
-function getLocationIcon(type: string): string {
-  switch (type) {
-    case 'online':
-      return 'globe';
-    case 'hybrid':
-      return 'globe';
-    default:
-      return 'map-pin';
-  }
-}
-
-function formatLocationType(type: string): string {
-  switch (type) {
-    case 'online':
-      return 'Online Event';
-    case 'hybrid':
-      return 'Hybrid Event';
-    case 'in-person':
-      return 'In-Person Event';
-    default:
-      return 'Event';
-  }
-}
-
-function getAttachmentIcon(type: string): string {
-  switch (type.toLowerCase()) {
-    case 'pdf':
-      return 'document-text';
-    case 'doc':
-    case 'docx':
-      return 'document';
-    case 'xls':
-    case 'xlsx':
-      return 'table';
-    case 'ppt':
-    case 'pptx':
-      return 'presentation-chart-bar';
-    case 'jpg':
-    case 'jpeg':
-    case 'png':
-    case 'gif':
-      return 'photo';
-    case 'mp3':
-    case 'wav':
-    case 'mp4':
-    case 'avi':
-      return 'play';
-    case 'zip':
-    case 'rar':
-      return 'archive';
-    default:
-      return 'document';
-  }
-}
-
-function isImageAttachment(type: string): boolean {
-  const imageTypes = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp'];
-  return imageTypes.includes(type.toLowerCase());
-}
-
-function exportEvent() {
-  emit('export', props.event);
-}
-
-function shareEvent() {
-  if (navigator.share) {
-    // Use native sharing if available
-    navigator.share({
-      title: props.event.title,
-      text: props.event.description,
-      url: props.event.url || window.location.href,
-    });
-  } else {
-    // Fallback to copying URL
-    const url = props.event.url || window.location.href;
-    navigator.clipboard.writeText(url).then(() => {
-      alert('Event URL copied to clipboard!');
-    });
-  }
-}
-</script>
