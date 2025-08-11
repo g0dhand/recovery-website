@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import HeroResponsive from '../components/common/HeroResponsive.vue';
 import EventsCalendar from '../components/features/EventsCalendar.vue';
 import EventSearchFilter from '../components/features/EventSearchFilter.vue';
-import EventPageManager from '../components/features/EventPageManager.vue';
 import HeadlineElement from '../components/ui/HeadlineElement.vue';
 import BodyElement from '../components/ui/BodyElement.vue';
 import Icon from '../components/ui/Icon.vue';
@@ -13,6 +12,7 @@ import eventsHeroCopy from '../content/events/eventsHeroCopy.json';
 import eventsPageCopy from '../content/events/eventsPageCopy.json';
 import type { SEOProps } from '../types/SEOProps';
 import type { HeroElementProps } from '../types/HeroElementProps';
+import FeaturedEvents from '../components/features/FeaturedEvents.vue';
 
 // Type the imported JSON data
 const typedEventsSEO = eventsSEO as SEOProps;
@@ -52,8 +52,8 @@ const pageContent = eventsPageCopy;
           />
         </div>
 
-        <!-- Featured Events Grid -->
-        <EventPageManager client:load />
+        <!-- Featured Events Component -->
+        <FeaturedEvents client:load/>
       </section>
       
       <!-- Search and Filter Section -->
