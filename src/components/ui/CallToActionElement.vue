@@ -21,7 +21,8 @@ const buttonClasses = computed(() => {
       props.themeVariant,
       props.theme,
       props.isSelected,
-      props.isDarkTheme
+      props.isDarkTheme,
+      props.size
     );
   }
 
@@ -31,7 +32,8 @@ const buttonClasses = computed(() => {
       props.themeVariant,
       'light',
       props.isSelected,
-      props.isDarkTheme
+      props.isDarkTheme,
+      props.size
     );
   }
 
@@ -40,7 +42,8 @@ const buttonClasses = computed(() => {
     props.variant,
     props.color,
     props.isDarkTheme,
-    props.isSelected
+    props.isSelected,
+    props.size
   );
 });
 

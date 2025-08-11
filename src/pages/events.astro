@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import HeroResponsive from '../components/common/HeroResponsive.vue';
 import EventsCalendar from '../components/features/EventsCalendar.vue';
 import EventSearchFilter from '../components/features/EventSearchFilter.vue';
+import EventPageManager from '../components/features/EventPageManager.vue';
 import HeadlineElement from '../components/ui/HeadlineElement.vue';
 import BodyElement from '../components/ui/BodyElement.vue';
 import Icon from '../components/ui/Icon.vue';
@@ -28,6 +29,32 @@ const pageContent = eventsPageCopy;
   <!-- Main Content -->
   <main class="relative z-10">
     <div class="container mx-auto px-4 py-6">
+
+      <!-- Featured Events Section -->
+      <section class="featured-events-section mt-16">
+        <div class="featured-header mb-12">
+          <div class="mb-4">
+            <HeadlineElement
+              client:load
+              copy={pageContent.featured.heading}
+              size="3xl"
+              weight="bold"
+              color="gray-900"
+              as="h2"
+            />
+          </div>
+          <BodyElement
+            client:load
+            copy={pageContent.featured.description}
+            size="lg"
+            color="gray-600"
+            as="p"
+          />
+        </div>
+
+        <!-- Featured Events Grid -->
+        <EventPageManager client:load />
+      </section>
       
       <!-- Search and Filter Section -->
       <EventSearchFilter
@@ -67,53 +94,7 @@ const pageContent = eventsPageCopy;
         </div>
       </section>
 
-      <!-- Featured Events Section -->
-      <section class="featured-events-section mt-16">
-        <div class="featured-header mb-12">
-          <div class="mb-4">
-            <HeadlineElement
-              client:load
-              copy={pageContent.featured.heading}
-              size="3xl"
-              weight="bold"
-              color="gray-900"
-              as="h2"
-            />
-          </div>
-          <BodyElement
-            client:load
-            copy={pageContent.featured.description}
-            size="lg"
-            color="gray-600"
-            as="p"
-          />
-        </div>
-
-        <!-- Featured Events Grid -->
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <div class="col-span-full flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12">
-            <div class="max-w-sm">
-              <Icon name="star" client:load class="w-12 h-12 text-gray-400 mx-auto mb-4" />
-              <div class="mb-2">
-                <HeadlineElement
-                  client:load
-                  copy={pageContent.featured.placeholder.title}
-                  size="lg"
-                  weight="semibold"
-                  color="gray-900"
-                  as="h3"
-                />
-              </div>
-              <BodyElement
-                client:load
-                copy={pageContent.featured.placeholder.description}
-                color="gray-600"
-                as="p"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       <!-- Event Categories Info -->
       <section class="categories-info-section mt-16">

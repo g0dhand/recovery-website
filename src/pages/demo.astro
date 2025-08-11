@@ -270,5 +270,125 @@ const pathImage = {
         </div>
       </div>
     </section>
+
+    <!-- Button Size Demo Section -->
+    <section class="mb-16">
+      <div class="text-center py-8 bg-gray-100">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Button Sizes</h2>
+        <p class="text-lg text-gray-600">Different button sizes for various use cases</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto p-8">
+        <div class="space-y-12">
+          <!-- Primary Button Sizes -->
+          <div>
+            <h3 class="text-xl font-semibold mb-6 text-gray-900">Primary Button Sizes</h3>
+            <div class="flex flex-wrap items-end gap-6">
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-3">Small</p>
+                <CallToActionElement 
+                  client:load
+                  copy="Get Started"
+                  variant="primary"
+                  size="small"
+                  icon="arrow-right"
+                />
+              </div>
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-3">Medium (default)</p>
+                <CallToActionElement 
+                  client:load
+                  copy="Get Started"
+                  variant="primary"
+                  size="medium"
+                  icon="arrow-right"
+                />
+              </div>
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-3">Large</p>
+                <CallToActionElement 
+                  client:load
+                  copy="Get Started"
+                  variant="primary"
+                  size="large"
+                  icon="arrow-right"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Button Sizes -->
+          <div>
+            <h3 class="text-xl font-semibold mb-6 text-gray-900">Secondary Button Sizes</h3>
+            <div class="flex flex-wrap items-end gap-6">
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-3">Small</p>
+                <CallToActionElement 
+                  client:load
+                  copy="Learn More"
+                  variant="secondary"
+                  size="small"
+                />
+              </div>
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-3">Medium</p>
+                <CallToActionElement 
+                  client:load
+                  copy="Learn More"
+                  variant="secondary"
+                  size="medium"
+                />
+              </div>
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-3">Large</p>
+                <CallToActionElement 
+                  client:load
+                  copy="Learn More"
+                  variant="secondary"
+                  size="large"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Outline Button Sizes -->
+          <div>
+            <h3 class="text-xl font-semibold mb-6 text-gray-900">Outline Button Sizes</h3>
+            <div class="flex flex-wrap items-end gap-6">
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-3">Small</p>
+                <CallToActionElement 
+                  client:load
+                  copy="Contact Us"
+                  variant="outline"
+                  size="small"
+                  icon="phone"
+                />
+              </div>
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-3">Medium</p>
+                <CallToActionElement 
+                  client:load
+                  copy="Contact Us"
+                  variant="outline"
+                  size="medium"
+                  icon="phone"
+                />
+              </div>
+              <div class="text-center">
+                <p class="text-sm text-gray-600 mb-3">Large</p>
+                <CallToActionElement 
+                  client:load
+                  copy="Contact Us"
+                  variant="outline"
+                  size="large"
+                  icon="phone"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>

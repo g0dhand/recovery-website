@@ -1,4 +1,7 @@
-import type { ButtonVariant } from '../types/CallToActionElementProps';
+import type {
+  ButtonVariant,
+  ButtonSize,
+} from '../types/CallToActionElementProps';
 
 // Theme support for buttons
 export type Theme = 'light' | 'dark' | 'auto';
@@ -28,13 +31,20 @@ export interface ThemeButtonConfig {
 
 export class ButtonStyleBuilder {
   private static readonly baseClasses =
-    'px-8 py-4 rounded-lg font-bold transition-all duration-300 ease-out transform cursor-pointer select-none flex items-center justify-center text-center relative overflow-hidden';
+    'rounded-lg font-bold transition-all duration-300 ease-out transform cursor-pointer select-none inline-flex items-center justify-center text-center relative overflow-hidden whitespace-nowrap';
   private static readonly focusClasses =
     'focus:outline-none focus:ring-4 focus:ring-teal-300 focus:ring-opacity-50';
   private static readonly interactionClasses =
     'hover:scale-105 active:scale-95';
   private static readonly shimmerClasses =
     'before:absolute before:inset-0 before:-translate-x-full before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent hover:before:translate-x-full before:transition-transform before:duration-700';
+
+  // Size configurations
+  private static readonly sizeConfigs: Record<ButtonSize, string> = {
+    small: 'px-4 py-2 text-sm',
+    medium: 'px-6 py-3 text-base',
+    large: 'px-8 py-4 text-lg',
+  };
 
   // Theme-aware button configurations
   private static readonly themeConfigs: Record<
@@ -180,19 +190,18 @@ export class ButtonStyleBuilder {
     variant: ButtonVariant = 'primary',
     customColor?: string,
     isDarkTheme = false,
-    isSelected = false
+    isSelected = false,
+    size: ButtonSize = 'medium'
   ): string[] {
     const config = this.variantConfigs[variant];
+    const sizeClasses = this.sizeConfigs[size];
 
     // Special handling for filter variant
     if (variant === 'filter') {
       const baseClasses = [
         'inline-flex',
         'items-center',
-        'px-4',
-        'py-2',
         'border',
-        'text-sm',
         'font-medium',
         'rounded-full',
         'transition-all',
@@ -203,6 +212,8 @@ export class ButtonStyleBuilder {
         'focus:ring-teal-500',
         'transform',
         'hover:scale-105',
+        'whitespace-nowrap',
+        sizeClasses,
       ];
 
       if (isSelected) {
@@ -240,6 +251,7 @@ export class ButtonStyleBuilder {
 
     const classes = [
       this.baseClasses,
+      sizeClasses,
       this.focusClasses,
       this.interactionClasses,
       baseClass,
@@ -263,7 +275,7 @@ export class ButtonStyleBuilder {
       classes.push(customColor);
     }
 
-    return classes;
+    return classes.flat().filter(Boolean);
   }
 
   static getAvailableVariants(): ButtonVariant[] {
@@ -277,15 +289,18 @@ export class ButtonStyleBuilder {
     variant: 'primary' | 'secondary' | 'outline' | 'ghost' = 'primary',
     theme: Theme = 'light',
     isSelected = false,
-    isDarkContext = false
+    isDarkContext = false,
+    size: ButtonSize = 'medium'
   ): string[] {
     const themeConfig = this.themeConfigs[variant];
+    const sizeClasses = this.sizeConfigs[size];
     // Resolve theme: if "auto", use isDarkContext to determine light/dark
     const resolvedTheme =
       theme === 'auto' ? (isDarkContext ? 'dark' : 'light') : theme;
 
     const classes = [
       this.baseClasses,
+      sizeClasses,
       'focus:outline-none focus:ring-4 focus:ring-opacity-50',
       this.interactionClasses,
       themeConfig.base[resolvedTheme],
@@ -303,7 +318,7 @@ export class ButtonStyleBuilder {
       classes.push('transform scale-105 shadow-lg');
     }
 
-    return classes;
+    return classes.flat().filter(Boolean);
   }
 
   /**
