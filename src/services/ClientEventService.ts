@@ -80,7 +80,10 @@ export class ClientEventService {
 
   async getFeaturedEvents(): Promise<Event[]> {
     const events = await this.getAllEvents();
-    return events.filter((event) => event.featured);
+    return events
+      .filter((event) => event.featured)
+      .sort((a, b) => a.startDate.getTime() - b.startDate.getTime())
+      .slice(0, 3);
   }
 
   async getUpcomingEvents(limit?: number): Promise<Event[]> {
