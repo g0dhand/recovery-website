@@ -148,11 +148,7 @@ const imageClasses = computed(() => ['w-full', 'md:flex-[1.5]', 'relative']);
               ? textConfigs.subheadline.size
               : textConfigs.headline.size
           "
-          :weight="
-            'subheadline' in textConfigs
-              ? textConfigs.subheadline.weight
-              : 'semibold'
-          "
+          :responsive-weight="textConfigs.headline.weight"
           :theme-color-variant="headlineSubThemeVariant"
           :theme="resolvedTheme"
           as="h3"
