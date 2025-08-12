@@ -1,16 +1,58 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { computed, ref, onMounted } from 'vue';
+import { useResponsiveDesign } from '../../composables/useResponsiveDesign';
 import { getFeaturedEvents } from '../../services/ClientEventService';
 import BodyElement from '../ui/BodyElement.vue';
 import HeadlineElement from '../ui/HeadlineElement.vue';
 import Icon from '../ui/Icon.vue';
 import EventCard from './EventCard.vue';
 import type { Event } from '../../types/Events';
+import type { FeaturedEventsProps } from '../../types/FeaturedEventsProps';
+
+// Props with intelligent defaults
+interface Props extends FeaturedEventsProps {}
+
+const props = withDefaults(defineProps<Props>(), {
+  maxEvents: 3,
+  showLoadingState: true,
+  showErrorState: true,
+});
+
+// Modern responsive design approach
+const { getResponsiveClasses } = useResponsiveDesign({
+  breakpoints: {
+    tablet: 768,
+    desktop: 1024,
+  },
+});
 
 // Reactive state
 const featuredEvents = ref<Event[]>([]);
 const loading = ref(true);
 const error = ref(false);
+
+// Responsive classes using the composable
+const containerClasses = computed(() =>
+  getResponsiveClasses({
+    mobile: ['py-8', 'px-4', 'max-w-7xl', 'mx-auto'],
+    desktop: ['py-16', 'px-6', 'max-w-7xl', 'mx-auto'],
+  })
+);
+
+const headerClasses = computed(() =>
+  getResponsiveClasses({
+    mobile: ['text-center', 'mb-8'],
+    desktop: ['text-left', 'mb-12'],
+  })
+);
+
+const gridClasses = computed(() =>
+  getResponsiveClasses({
+    mobile: ['grid', 'gap-4', 'grid-cols-1'],
+    tablet: ['grid', 'gap-6', 'md:grid-cols-2'],
+    desktop: ['grid', 'gap-6', 'lg:grid-cols-3', 'items-start'],
+  })
+);
 
 // Load featured events on mount
 onMounted(async () => {
@@ -29,85 +71,86 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 items-start">
+  <section
+    :id="props.id"
+    :class="[props.className, 'featured-events-section', ...containerClasses]"
+  >
+    <!-- Section Header -->
+    <div :class="headerClasses">
+      <HeadlineElement
+        as="h2"
+        size="3xl"
+        weight="bold"
+        color="primary"
+        class="mb-4"
+        :copy="props.heading || 'Featured Events'"
+      />
+      <BodyElement
+        size="lg"
+        color="secondary"
+        class="max-w-2xl"
+        :copy="props.description || ''"
+      />
+    </div>
+
     <!-- Loading State -->
     <div
-      v-if="loading"
-      class="col-span-full flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12"
+      v-if="loading && props.showLoadingState"
+      :class="[...gridClasses, 'animate-pulse']"
     >
-      <div class="max-w-sm text-center">
-        <Icon
-          name="clock"
-          class="w-12 h-12 text-gray-400 mx-auto mb-4 animate-spin"
-        />
-        <HeadlineElement
-          copy="Loading Featured Events..."
-          size="lg"
-          weight="semibold"
-          color="gray-900"
-          as="h3"
-        />
-        <BodyElement
-          copy="Please wait while we fetch the latest events."
-          color="gray-600"
-          as="p"
-        />
-      </div>
+      <div
+        v-for="i in props.maxEvents"
+        :key="i"
+        class="bg-slate-200 rounded-xl h-96"
+      ></div>
     </div>
 
     <!-- Error State -->
-    <div
-      v-else-if="error"
-      class="col-span-full flex items-center justify-center bg-red-50 border-2 border-dashed border-red-300 rounded-lg p-12"
-    >
-      <div class="max-w-sm text-center">
-        <Icon
-          name="exclamation-triangle"
-          class="w-12 h-12 text-red-400 mx-auto mb-4"
-        />
-        <HeadlineElement
-          copy="Unable to Load Events"
-          size="lg"
-          weight="semibold"
-          color="red-900"
-          as="h3"
-        />
-        <BodyElement
-          copy="There was an error loading featured events. Please try again later."
-          color="red-600"
-          as="p"
-        />
-      </div>
+    <div v-else-if="error && props.showErrorState" class="text-center py-12">
+      <Icon
+        name="exclamation-triangle"
+        size="2xl"
+        class="mx-auto mb-4 text-amber-500"
+      />
+      <BodyElement
+        size="lg"
+        weight="medium"
+        color="secondary"
+        class="mb-4"
+        copy="Unable to load featured events"
+      />
+      <BodyElement
+        size="base"
+        color="secondary"
+        copy="Please try again later or contact support if the problem persists."
+      />
     </div>
 
-    <!-- Featured Events -->
-    <EventCard
-      v-for="event in featuredEvents"
-      v-else-if="featuredEvents.length > 0"
-      :key="event.uid"
-      :event="event"
-    />
-
-    <!-- Empty State -->
-    <div
-      v-else
-      class="col-span-full flex items-center justify-center bg-gray-50 border-2 border-dashed border-gray-300 rounded-lg p-12"
-    >
-      <div class="max-w-sm text-center">
-        <Icon name="star" class="w-12 h-12 text-gray-400 mx-auto mb-4" />
-        <HeadlineElement
-          copy="No Featured Events"
-          size="lg"
-          weight="semibold"
-          color="gray-900"
-          as="h3"
-        />
-        <BodyElement
-          copy="There are currently no featured events to display. Check back soon for exciting upcoming events!"
-          color="gray-600"
-          as="p"
-        />
-      </div>
+    <!-- No Events State -->
+    <div v-else-if="featuredEvents.length === 0" class="text-center py-12">
+      <Icon name="calendar" size="2xl" class="mx-auto mb-4 text-slate-400" />
+      <BodyElement
+        size="lg"
+        weight="medium"
+        color="secondary"
+        class="mb-2"
+        copy="No featured events at this time"
+      />
+      <BodyElement
+        size="base"
+        color="secondary"
+        copy="Check back soon for upcoming community events and gatherings."
+      />
     </div>
-  </div>
+
+    <!-- Events Grid -->
+    <div v-else :class="gridClasses">
+      <EventCard
+        v-for="event in featuredEvents"
+        :key="event.uid"
+        :event="event"
+        :show-featured-badge="true"
+      />
+    </div>
+  </section>
 </template>

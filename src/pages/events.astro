@@ -29,32 +29,6 @@ const pageContent = eventsPageCopy;
   <!-- Main Content -->
   <main class="relative z-10">
     <div class="container mx-auto px-4 py-6">
-
-      <!-- Featured Events Section -->
-      <section class="featured-events-section mt-16">
-        <div class="featured-header mb-12">
-          <div class="mb-4">
-            <HeadlineElement
-              client:load
-              copy={pageContent.featured.heading}
-              size="3xl"
-              weight="bold"
-              color="gray-900"
-              as="h2"
-            />
-          </div>
-          <BodyElement
-            client:load
-            copy={pageContent.featured.description}
-            size="lg"
-            color="gray-600"
-            as="p"
-          />
-        </div>
-
-        <!-- Featured Events Component -->
-        <FeaturedEvents client:load/>
-      </section>
       
       <!-- Search and Filter Section -->
       <EventSearchFilter
