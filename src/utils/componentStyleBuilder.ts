@@ -388,7 +388,17 @@ export class ComponentStyleBuilder {
         'text-center',
       ],
 
+      flexLeft: [
+        'flex',
+        'flex-col',
+        'items-start',
+        'justify-start',
+        'text-left',
+      ],
+
       flexCenterRow: ['flex', 'flex-row', 'items-center', 'justify-center'],
+
+      flexLeftRow: ['flex', 'flex-row', 'items-start', 'justify-start'],
 
       flexCenterRowWrap: [
         'flex',
@@ -396,6 +406,14 @@ export class ComponentStyleBuilder {
         'flex-wrap',
         'items-center',
         'justify-center',
+      ],
+
+      flexLeftRowWrap: [
+        'flex',
+        'flex-row',
+        'flex-wrap',
+        'items-start',
+        'justify-start',
       ],
 
       position: ['relative', 'overflow-hidden'],

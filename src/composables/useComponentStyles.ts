@@ -19,6 +19,7 @@ export interface UseComponentStylesOptions {
   theme?: ComponentThemeConfig;
   variant?: ComponentVariantConfig;
   animation?: AnimationConfig;
+  layout?: 'center' | 'left';
   customBreakpoints?: {
     tablet?: number;
     desktop?: number;
@@ -35,6 +36,7 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
     theme = {},
     variant = {},
     animation = {},
+    layout = 'center',
     customBreakpoints = {},
   } = options;
 
@@ -60,6 +62,10 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
   const layoutClasses = ComponentStyleBuilder.getLayoutClasses();
   const animationClasses = ComponentStyleBuilder.getAnimationClasses(animation);
 
+  // Choose flex classes based on layout preference
+  const flexClasses =
+    layout === 'left' ? layoutClasses.flexLeft : layoutClasses.flexCenter;
+
   // Get container variants
   const containerVariants =
     ComponentStyleBuilder.getContainerVariants(componentType);
@@ -79,19 +85,19 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
     if (!variantConfig) {
       return getResponsiveClasses({
         mobile: [
-          ...layoutClasses.flexCenter,
+          ...flexClasses,
           ...layoutClasses.position,
           ...widthClasses,
           ...paddingClasses,
         ],
         tablet: [
-          ...layoutClasses.flexCenter,
+          ...flexClasses,
           ...layoutClasses.position,
           ...widthClasses,
           ...tabletPaddingClasses,
         ],
         desktop: [
-          ...layoutClasses.flexCenter,
+          ...flexClasses,
           ...layoutClasses.position,
           ...widthClasses,
           ...desktopPaddingClasses,
@@ -101,7 +107,7 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
 
     return getResponsiveClasses({
       mobile: [
-        ...layoutClasses.flexCenter,
+        ...flexClasses,
         ...layoutClasses.position,
         ...animationClasses.base,
         variantConfig.mobile.py,
@@ -112,7 +118,7 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
         ...paddingClasses,
       ],
       tablet: [
-        ...layoutClasses.flexCenter,
+        ...flexClasses,
         ...layoutClasses.position,
         ...animationClasses.base,
         variantConfig.tablet.py,
@@ -123,7 +129,7 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
         ...tabletPaddingClasses,
       ],
       desktop: [
-        ...layoutClasses.flexCenter,
+        ...flexClasses,
         ...layoutClasses.position,
         ...animationClasses.base,
         variantConfig.desktop.py,

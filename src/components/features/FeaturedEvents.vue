@@ -27,6 +27,7 @@ const { containerClasses } = useComponentStyles({
   componentType: 'featuredEvents',
   variant: { variant: 'small' },
   theme: { theme: 'light' },
+  layout: 'left',
 });
 
 // Responsive design for grid classes
@@ -37,16 +38,16 @@ const { getResponsiveClasses } = useResponsiveDesign({
 // Grid classes for events layout
 const gridClasses = computed(() =>
   getResponsiveClasses({
-    mobile: ['grid', 'gap-4', 'grid-cols-1'],
-    tablet: ['grid', 'gap-6', 'md:grid-cols-2'],
-    desktop: ['grid', 'gap-6', 'lg:grid-cols-3', 'items-start'],
+    mobile: ['grid', 'gap-4', 'grid-cols-1', 'w-full'],
+    tablet: ['grid', 'gap-6', 'md:grid-cols-2', 'w-full', 'items-stretch'],
+    desktop: ['grid', 'gap-6', 'lg:grid-cols-3', 'w-full', 'items-stretch'],
   })
 );
 
 // Header classes for section header
 const headerClasses = computed(() =>
   getResponsiveClasses({
-    mobile: ['text-center', 'mb-8'],
+    mobile: ['text-left', 'mb-8'],
     desktop: ['text-left', 'mb-12'],
   })
 );
