@@ -66,7 +66,12 @@ export class ComponentStyleBuilder {
    * Get predefined container variants for different component types
    */
   static getContainerVariants(
-    componentType: 'hero' | 'contentBlock' | 'banner' | 'card'
+    componentType:
+      | 'hero'
+      | 'contentBlock'
+      | 'banner'
+      | 'card'
+      | 'featuredEvents'
   ): Record<string, ResponsiveContainerVariants> {
     const variants = {
       hero: {
@@ -135,6 +140,23 @@ export class ComponentStyleBuilder {
           mobile: { py: 'py-3', minH: 'min-h-[10vh]' },
           tablet: { py: 'py-4', minH: 'min-h-[12vh]' },
           desktop: { py: 'py-6', minH: 'min-h-[15vh]' },
+        },
+      },
+      featuredEvents: {
+        full: {
+          mobile: { py: 'py-8', minH: 'min-h-[40vh]' },
+          tablet: { py: 'py-12', minH: 'min-h-[50vh]' },
+          desktop: { py: 'py-16', minH: 'min-h-[60vh]' },
+        },
+        small: {
+          mobile: { py: 'py-6', minH: 'min-h-[30vh]' },
+          tablet: { py: 'py-8', minH: 'min-h-[35vh]' },
+          desktop: { py: 'py-10', minH: 'min-h-[40vh]' },
+        },
+        compact: {
+          mobile: { py: 'py-4', minH: 'min-h-[20vh]' },
+          tablet: { py: 'py-6', minH: 'min-h-[25vh]' },
+          desktop: { py: 'py-8', minH: 'min-h-[30vh]' },
         },
       },
     };
@@ -224,6 +246,34 @@ export class ComponentStyleBuilder {
             xs: 'semibold',
             md: 'bold',
           }),
+        },
+        body: {
+          size: TextStyleBuilder.createResponsiveSize({
+            xs: 'sm',
+            md: 'base',
+          }),
+          weight: 'normal' as const,
+        },
+      },
+      featuredEvents: {
+        headline: {
+          size: TextStyleBuilder.createResponsiveSize({
+            xs: '2xl',
+            sm: '3xl',
+            md: '4xl',
+          }),
+          weight: TextStyleBuilder.createResponsiveWeight({
+            xs: 'bold',
+            md: 'extrabold',
+          }),
+        },
+        subheadline: {
+          size: TextStyleBuilder.createResponsiveSize({
+            xs: 'base',
+            sm: 'lg',
+            md: 'xl',
+          }),
+          weight: 'normal' as const,
         },
         body: {
           size: TextStyleBuilder.createResponsiveSize({

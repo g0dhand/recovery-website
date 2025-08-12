@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+import { useComponentStyles } from '../../composables/useComponentStyles';
 import { useFeaturedEvents } from '../../composables/useFeaturedEvents';
-import { useFeaturedEventsLayout } from '../../composables/useFeaturedEventsLayout';
+import { useResponsiveDesign } from '../../composables/useResponsiveDesign';
 import { FEATURED_EVENTS_CONTENT } from '../../constants/featuredEventsConstants';
 import BodyElement from '../ui/BodyElement.vue';
 import HeadlineElement from '../ui/HeadlineElement.vue';
@@ -20,9 +22,34 @@ const props = withDefaults(defineProps<Props>(), {
 // Data management (Single Responsibility)
 const { featuredEvents, loading, error } = useFeaturedEvents(props.maxEvents);
 
-// Layout management (Single Responsibility)
-const { containerClasses, headerClasses, gridClasses } =
-  useFeaturedEventsLayout();
+// Centralized styling system
+const { containerClasses } = useComponentStyles({
+  componentType: 'featuredEvents',
+  variant: { variant: 'small' },
+  theme: { theme: 'light' },
+});
+
+// Responsive design for grid classes
+const { getResponsiveClasses } = useResponsiveDesign({
+  breakpoints: { tablet: 768, desktop: 1024 },
+});
+
+// Grid classes for events layout
+const gridClasses = computed(() =>
+  getResponsiveClasses({
+    mobile: ['grid', 'gap-4', 'grid-cols-1'],
+    tablet: ['grid', 'gap-6', 'md:grid-cols-2'],
+    desktop: ['grid', 'gap-6', 'lg:grid-cols-3', 'items-start'],
+  })
+);
+
+// Header classes for section header
+const headerClasses = computed(() =>
+  getResponsiveClasses({
+    mobile: ['text-center', 'mb-8'],
+    desktop: ['text-left', 'mb-12'],
+  })
+);
 
 // Content resolution (DRY principle)
 const heading = props.heading || FEATURED_EVENTS_CONTENT.defaults.heading;
