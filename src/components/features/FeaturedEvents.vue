@@ -38,9 +38,9 @@ const { getResponsiveClasses } = useResponsiveDesign({
 // Grid classes for events layout
 const gridClasses = computed(() =>
   getResponsiveClasses({
-    mobile: ['grid', 'gap-4', 'grid-cols-1', 'w-full'],
-    tablet: ['grid', 'gap-6', 'md:grid-cols-2', 'w-full', 'items-stretch'],
-    desktop: ['grid', 'gap-6', 'lg:grid-cols-3', 'w-full', 'items-stretch'],
+    mobile: ['grid', 'gap-4', 'grid-cols-1', 'w-full', 'items-start'],
+    tablet: ['grid', 'gap-6', 'md:grid-cols-2', 'w-full', 'items-start'],
+    desktop: ['grid', 'gap-6', 'lg:grid-cols-3', 'w-full', 'items-start'],
   })
 );
 
