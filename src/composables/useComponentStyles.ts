@@ -199,7 +199,10 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
         ...animationClasses.scale,
       ],
       tablet: [
-        ...layoutClasses.flexCenterRowWrap,
+        'flex',
+        'flex-row',
+        'flex-wrap',
+        'items-start',
         layoutClasses.spacing.tablet.gap,
         ...animationClasses.base,
         ...animationClasses.zIndex,
