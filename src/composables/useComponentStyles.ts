@@ -9,7 +9,13 @@ import { useResponsiveDesign } from './useResponsiveDesign';
 import type { Theme } from '../utils/textStyles';
 
 export interface UseComponentStylesOptions {
-  componentType: 'hero' | 'contentBlock' | 'banner' | 'card' | 'featuredEvents';
+  componentType:
+    | 'hero'
+    | 'contentBlock'
+    | 'banner'
+    | 'card'
+    | 'featuredEvents'
+    | 'dailyReflections';
   theme?: ComponentThemeConfig;
   variant?: ComponentVariantConfig;
   animation?: AnimationConfig;

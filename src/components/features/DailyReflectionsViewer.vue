@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue';
-import { useDailyReflectionsStyles } from '../../composables/useDailyReflectionsStyles';
+import { useComponentStyles } from '../../composables/useComponentStyles';
 import { useDateSelection } from '../../composables/useDateSelection';
 import { useReflectionData } from '../../composables/useReflectionData';
 import { parseDailyReflectionsCsv } from '../../utils/parseDailyReflectionsCsv';
@@ -59,9 +59,12 @@ const {
   reflectionSource,
 } = useReflectionData(reflections, selectedMonth, selectedDay);
 
-// Styling
-const { containerClasses, wrapperClasses, contentClasses } =
-  useDailyReflectionsStyles(props);
+// Centralized styling system
+const { containerClasses } = useComponentStyles({
+  componentType: 'dailyReflections',
+  variant: { variant: 'small' },
+  theme: { theme: props.theme || 'light' },
+});
 
 // Additional reading section classes for prose styling
 const readingSectionClasses = computed(() => {
@@ -73,6 +76,34 @@ const readingSectionClasses = computed(() => {
 
   return baseClasses.join(' ');
 });
+
+// Wrapper classes for card styling
+const wrapperClasses = computed(() => {
+  const baseClasses = [
+    'rounded-2xl',
+    'border',
+    'shadow-lg',
+    'overflow-hidden',
+    'transition-all',
+    'duration-300',
+  ];
+
+  if (props.theme === 'dark') {
+    baseClasses.push('border-gray-700', 'bg-gray-800');
+  } else {
+    baseClasses.push('border-gray-200', 'bg-white');
+  }
+
+  return baseClasses;
+});
+
+// Content classes for padding and spacing
+const contentClasses = computed(() => [
+  'p-6',
+  'space-y-6',
+  'md:p-8',
+  'md:space-y-8',
+]);
 </script>
 
 <template>
