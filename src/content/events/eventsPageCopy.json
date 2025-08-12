@@ -1,4 +1,8 @@
 {
+  "searchSection": {
+    "headline": "Find Events",
+    "copy": "Discover meetings, workshops, conventions, and fellowship events throughout Connecticut. Use our search and filter tools to find opportunities that match your interests and support your recovery journey."
+  },
   "search": {
     "heading": "Find Events",
     "description": "Search by event name, location, or category to find the perfect opportunity for your recovery journey.",

@@ -12,7 +12,7 @@ import eventsHeroCopy from '../content/events/eventsHeroCopy.json';
 import eventsPageCopy from '../content/events/eventsPageCopy.json';
 import type { SEOProps } from '../types/SEOProps';
 import type { HeroElementProps } from '../types/HeroElementProps';
-import FeaturedEvents from '../components/features/FeaturedEvents.vue';
+import ContentBlockResponsive from '../components/common/ContentBlockResponsive.vue';
 
 // Type the imported JSON data
 const typedEventsSEO = eventsSEO as SEOProps;
@@ -29,6 +29,17 @@ const pageContent = eventsPageCopy;
   <!-- Main Content -->
   <main class="relative z-10">
     <div class="container mx-auto px-4 py-6">
+
+    <ContentBlockResponsive
+      client:load
+      headline={pageContent.searchSection.headline}
+      copy={pageContent.searchSection.copy}
+      headline-size="3xl"
+      headline-weight="bold"
+      headline-as="h2"
+      copy-size="lg"
+      copy-weight="normal"
+    />
       
       <!-- Search and Filter Section -->
       <EventSearchFilter
