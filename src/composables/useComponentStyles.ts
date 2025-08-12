@@ -62,11 +62,34 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
   // Container classes
   const containerClasses = computed(() => {
     const variantConfig = containerVariants[selectedVariant];
+
+    // Hero components should be full-width, others should be constrained
+    const isHero = componentType === 'hero';
+    const widthClasses = isHero ? [] : ['max-w-7xl', 'mx-auto'];
+    const paddingClasses = isHero ? [] : ['px-4']; // Mobile padding
+    const tabletPaddingClasses = isHero ? [] : ['px-6']; // Tablet padding
+    const desktopPaddingClasses = isHero ? [] : ['px-8']; // Desktop padding
+
     if (!variantConfig) {
       return getResponsiveClasses({
-        mobile: [...layoutClasses.flexCenter, ...layoutClasses.position],
-        tablet: [...layoutClasses.flexCenter, ...layoutClasses.position],
-        desktop: [...layoutClasses.flexCenter, ...layoutClasses.position],
+        mobile: [
+          ...layoutClasses.flexCenter,
+          ...layoutClasses.position,
+          ...widthClasses,
+          ...paddingClasses,
+        ],
+        tablet: [
+          ...layoutClasses.flexCenter,
+          ...layoutClasses.position,
+          ...widthClasses,
+          ...tabletPaddingClasses,
+        ],
+        desktop: [
+          ...layoutClasses.flexCenter,
+          ...layoutClasses.position,
+          ...widthClasses,
+          ...desktopPaddingClasses,
+        ],
       });
     }
 
@@ -79,6 +102,8 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
         variantConfig.mobile.minH,
         variant.backgroundColor || '',
         ...animationClasses.fadeIn,
+        ...widthClasses,
+        ...paddingClasses,
       ],
       tablet: [
         ...layoutClasses.flexCenter,
@@ -88,6 +113,8 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
         variantConfig.tablet.minH,
         variant.backgroundColor || '',
         ...animationClasses.fadeIn,
+        ...widthClasses,
+        ...tabletPaddingClasses,
       ],
       desktop: [
         ...layoutClasses.flexCenter,
@@ -97,6 +124,8 @@ export function useComponentStyles(options: UseComponentStylesOptions) {
         variantConfig.desktop.minH,
         variant.backgroundColor || '',
         ...animationClasses.fadeIn,
+        ...widthClasses,
+        ...desktopPaddingClasses,
       ],
     });
   });
