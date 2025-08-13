@@ -1,19 +1,15 @@
 import type { CallToActionElementProps } from './CallToActionElementProps';
+import type { OptimizedImageProps } from '../components/common/OptimizedImage.vue';
 
 export type HeroVariant = 'full' | 'small' | 'compact';
 export type HeroTheme = 'light' | 'dark' | 'auto';
 
-export interface HeroImage {
-  src: string;
-  alt: string;
-  width?: number;
-  height?: number;
-}
-
 export interface HeroElementProps {
   headline: string;
   subheadline?: string;
-  image?: HeroImage;
+  image?: OptimizedImageProps;
+  overlayImage?: OptimizedImageProps;
+  overlayText?: string;
   variant?: HeroVariant;
   backgroundColor?: string;
   ctas?: Array<{
