@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useComponentStyles } from '../../composables/useComponentStyles';
+import { createDefaultTheme } from '../../types/UniversalTheme';
+import { useUniversalThemeAdapter } from '../../utils/universalThemeAdapter';
 import BodyElement from '../ui/BodyElement.vue';
 import CallToActionElement from '../ui/CallToActionElement.vue';
 import HeadlineElement from '../ui/HeadlineElement.vue';
@@ -8,25 +10,30 @@ import OptimizedImage from './OptimizedImage.vue';
 import type { ContentBlockProps } from '../../types/ContentBlockProps';
 
 const props = withDefaults(defineProps<ContentBlockProps>(), {
-  headlineSize: '3xl', // Main content block headlines (not hero-level)
-  headlineWeight: 'bold',
-  headlineColor: 'primary',
-  headlineColorVariant: 'dark',
   headlineAs: 'h2',
-  subHeadlineSize: 'xl', // Subheadlines should be smaller than main headline
-  subHeadlineWeight: 'semibold',
-  copySize: 'lg', // Body copy should be readable but not oversized
-  copyWeight: 'normal',
   layout: 'image-left',
-  theme: 'light', // Default theme for content blocks
+  theme: () => createDefaultTheme('contentBlock'),
 });
 
 const containerRef = ref<globalThis.HTMLElement>();
-
-// Animation state - could be enhanced with intersection observer
 const isVisible = computed(() => true);
 
-// Centralized styling system - replaces ~100+ lines of styling logic!
+// Merge default theme with user overrides
+const resolvedThemeConfig = computed(() => ({
+  ...createDefaultTheme('contentBlock'),
+  ...props.theme,
+  hasImage: Boolean(props.image),
+  layout: props.layout,
+}));
+
+// Adapt universal theme to existing styling system
+const adaptedStylesConfig = computed(() =>
+  useUniversalThemeAdapter(resolvedThemeConfig.value, {
+    isVisible: isVisible.value,
+  })
+);
+
+// Centralized styling - now driven by universal theme config
 const {
   resolvedTheme,
   headlineThemeVariant,
@@ -35,26 +42,7 @@ const {
   containerClasses,
   ctaClasses,
   textConfigs,
-} = useComponentStyles({
-  componentType: 'contentBlock',
-  theme: {
-    theme: props.theme,
-    headlineThemeVariant: props.headlineThemeVariant,
-    subheadlineThemeVariant: props.subHeadlineThemeVariant as
-      | 'primary'
-      | 'secondary'
-      | 'muted',
-    copyThemeVariant: props.copyThemeVariant,
-  },
-  variant: {
-    variant: 'small', // Content blocks are typically smaller than hero
-    hasImage: Boolean(props.image),
-  },
-  animation: {
-    isVisible: isVisible.value,
-    duration: 800, // Slightly faster than hero
-  },
-});
+} = useComponentStyles(adaptedStylesConfig.value);
 
 // Type-safe theme variant for HeadlineElement component
 const headlineSubThemeVariant = computed(() => {
@@ -64,45 +52,6 @@ const headlineSubThemeVariant = computed(() => {
 // Computed properties for layout and content
 const hasImage = computed(() => Boolean(props.image));
 const hasCtas = computed(() => Boolean(props.ctas && props.ctas.length > 0));
-
-// Custom layout classes for content blocks with images
-const layoutClasses = computed(() => {
-  if (!hasImage.value) {
-    return ['flex', 'flex-col', 'items-center', 'gap-4'];
-  }
-
-  const baseClasses = ['flex', 'items-center', 'gap-4'];
-
-  // Responsive layout: mobile always stacked, desktop respects layout prop
-  if (props.layout === 'image-right') {
-    return [
-      ...baseClasses,
-      'flex-col', // Mobile: stacked
-      'md:flex-row-reverse', // Desktop: image on right
-      'md:gap-8',
-    ];
-  }
-
-  return [
-    ...baseClasses,
-    'flex-col', // Mobile: stacked
-    'md:flex-row', // Desktop: image on left
-    'md:gap-8',
-  ];
-});
-
-const contentClasses = computed(() => [
-  'flex-1',
-  'bg-white',
-  'p-4',
-  'rounded',
-  'flex',
-  'flex-col',
-  'gap-4',
-  hasImage.value ? 'text-center md:text-left' : 'text-center',
-]);
-
-const imageClasses = computed(() => ['w-full', 'md:flex-[1.5]', 'relative']);
 </script>
 
 <template>
@@ -111,9 +60,25 @@ const imageClasses = computed(() => ['w-full', 'md:flex-[1.5]', 'relative']);
     ref="containerRef"
     :class="[...containerClasses, props.className]"
   >
-    <div :class="layoutClasses">
+    <!-- Layout wrapper - responsive flex container -->
+    <div
+      :class="[
+        'flex',
+        'items-center',
+        'gap-4',
+        hasImage
+          ? [
+              'flex-col', // Mobile: always stacked
+              props.layout === 'image-right'
+                ? 'md:flex-row-reverse' // Desktop: image on right
+                : 'md:flex-row', // Desktop: image on left
+              'md:gap-8', // Larger gap on desktop
+            ]
+          : ['flex-col', 'items-center'], // No image: center everything
+      ]"
+    >
       <!-- Image Section (appears first in DOM for mobile-first) -->
-      <div v-if="hasImage" :class="imageClasses">
+      <div v-if="hasImage" :class="['w-full', 'md:flex-[1.5]', 'relative']">
         <div
           class="rounded overflow-hidden relative z-10 transform md:-translate-y-5"
         >
@@ -130,7 +95,18 @@ const imageClasses = computed(() => ['w-full', 'md:flex-[1.5]', 'relative']);
       </div>
 
       <!-- Content Section -->
-      <div :class="contentClasses">
+      <div
+        :class="[
+          'flex-1',
+          'bg-white',
+          'p-4',
+          'rounded',
+          'flex',
+          'flex-col',
+          'gap-4',
+          hasImage ? 'text-center md:text-left' : 'text-center',
+        ]"
+      >
         <HeadlineElement
           :copy="props.headline"
           :responsive-size="textConfigs.headline.size"

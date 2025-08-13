@@ -1,6 +1,20 @@
 <template>
   <div class="w-full">
-    <!-- Calendar Header -->
+    <!-- Calendar Header Section -->
+    <div v-if="headerContent" class="calendar-header-section mb-6">
+      <div class="mb-2">
+        <HeadlineElement
+          :copy="headerContent.heading"
+          size="3xl"
+          weight="bold"
+          color="gray-900"
+          as="h2"
+        />
+      </div>
+      <BodyElement :copy="headerContent.description" color="gray-600" as="p" />
+    </div>
+
+    <!-- Calendar Controls Header -->
     <div
       class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 pb-4 border-b border-gray-200"
     >
@@ -102,6 +116,8 @@ import {
   downloadEventsAsICS,
   downloadEventAsICS,
 } from '../../utils/iCalendarExporter';
+import BodyElement from '../ui/BodyElement.vue';
+import HeadlineElement from '../ui/HeadlineElement.vue';
 import Icon from '../ui/Icon.vue';
 import EventModal from './EventModal.vue';
 import type { Event, EventCategory } from '../../types/Events';
@@ -112,16 +128,23 @@ import type {
 } from '@fullcalendar/core';
 
 // Props
+interface HeaderContent {
+  heading: string;
+  description: string;
+}
+
 interface Props {
   initialView?: string;
   height?: string | number;
   featuredOnly?: boolean;
+  headerContent?: HeaderContent;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   initialView: 'listYear',
   height: 'auto',
   featuredOnly: false,
+  headerContent: undefined,
 });
 
 // Reactive state

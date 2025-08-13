@@ -1,0 +1,16 @@
+{
+  "search": {
+    "heading": "Find Events",
+    "description": "Search by event name, location, or category to find the perfect opportunity for your recovery journey.",
+    "placeholder": "Search events by name, location, or keyword...",
+    "clearLabel": "Clear search"
+  },
+  "filters": {
+    "all": "All Events",
+    "upcoming": "Upcoming",
+    "workshops": "Workshops",
+    "speakers": "Speakers",
+    "conventions": "Conventions",
+    "fellowship": "Fellowship"
+  }
+}

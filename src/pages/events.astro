@@ -3,21 +3,26 @@ import Layout from '../layouts/Layout.astro';
 import HeroResponsive from '../components/common/HeroResponsive.vue';
 import EventsCalendar from '../components/features/EventsCalendar.vue';
 import EventSearchFilter from '../components/features/EventSearchFilter.vue';
-import HeadlineElement from '../components/ui/HeadlineElement.vue';
-import BodyElement from '../components/ui/BodyElement.vue';
-import Icon from '../components/ui/Icon.vue';
-import CallToActionElement from '../components/ui/CallToActionElement.vue';
 import eventsSEO from '../content/seo/eventsSEO.json';
 import eventsHeroCopy from '../content/events/eventsHeroCopy.json';
-import eventsPageCopy from '../content/events/eventsPageCopy.json';
+import eventsContentBlockCopy from '../content/events/eventsContentBlockCopy.json';
+import eventSearchFilterCopy from '../content/events/eventSearchFilterCopy.json';
+import eventCalendarCopy from '../content/events/eventCalendarCopy.json';
+
 import type { SEOProps } from '../types/SEOProps';
 import type { HeroElementProps } from '../types/HeroElementProps';
+
 import ContentBlockResponsive from '../components/common/ContentBlockResponsive.vue';
+import type { ContentBlockProps } from '../types/ContentBlockProps';
+import type { EventSearchFilterProps } from '../types/EventSearchFilterProps';
+import type { EventCalendarProps } from '../types/EventCalendarProps';
 
 // Type the imported JSON data
 const typedEventsSEO = eventsSEO as SEOProps;
 const typedEventsHeroCopy = eventsHeroCopy as HeroElementProps;
-const pageContent = eventsPageCopy;
+const typedEventsContentBlockCopy = eventsContentBlockCopy as ContentBlockProps;
+const typedEventSearchFilterCopy = eventSearchFilterCopy as EventSearchFilterProps;
+const typedEventCalendarCopy = eventCalendarCopy as EventCalendarProps;
 ---
 
 <Layout seo={typedEventsSEO}>
@@ -32,148 +37,28 @@ const pageContent = eventsPageCopy;
 
     <ContentBlockResponsive
       client:load
-      headline={pageContent.searchSection.headline}
-      copy={pageContent.searchSection.copy}
-      headline-size="3xl"
-      headline-weight="bold"
-      headline-as="h2"
-      copy-size="lg"
-      copy-weight="normal"
+      headline={typedEventsContentBlockCopy.headline}
+      copy={typedEventsContentBlockCopy.copy}
+      theme={typedEventsContentBlockCopy.theme}
     />
       
       <!-- Search and Filter Section -->
       <EventSearchFilter
         client:load
-        searchContent={pageContent.search}
-        filterLabels={pageContent.filters}
+        searchContent={typedEventSearchFilterCopy.search}
+        filterLabels={typedEventSearchFilterCopy.filters}
       />
 
       <!-- Calendar Section -->
       <section class="relative" id="calendar">
-        <div class="calendar-header-section mb-6">
-          <div class="mb-2">
-            <HeadlineElement
-              client:load
-              copy={pageContent.calendar.heading}
-              size="3xl"
-              weight="bold"
-              color="gray-900"
-              as="h2"
-            />
-          </div>
-          <BodyElement
-            client:load
-            copy={pageContent.calendar.description}
-            color="gray-600"
-            as="p"
-          />
-        </div>
-
         <!-- Events Calendar Component -->
         <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
           <EventsCalendar
             client:load
             initialView="listYear"
             height="700px"
+            headerContent={typedEventCalendarCopy}
           />
-        </div>
-      </section>
-
-      
-
-      <!-- Event Categories Info -->
-      <section class="categories-info-section mt-16">
-        <div class="categories-header mb-12">
-          <div class="mb-4">
-            <HeadlineElement
-              client:load
-              copy={pageContent.categories.heading}
-              size="3xl"
-              weight="bold"
-              color="gray-900"
-              as="h2"
-            />
-          </div>
-          <div class="mb-8">
-            <BodyElement
-              client:load
-              copy={pageContent.categories.description}
-              size="lg"
-              color="gray-600"
-              as="p"
-            />
-          </div>
-        </div>
-
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {pageContent.categories.items.map((category) => (
-            <div class="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-300">
-              <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <Icon name={category.icon} client:load class="w-6 h-6 text-blue-600" />
-              </div>
-              <div class="mb-2">
-                <HeadlineElement
-                  client:load
-                  copy={category.title}
-                  size="lg"
-                  weight="semibold"
-                  color="gray-900"
-                  as="h3"
-                />
-              </div>
-              <BodyElement
-                client:load
-                copy={category.description}
-                color="gray-600"
-                as="p"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <!-- Call to Action Section -->
-      <section class="relative mt-16">
-        <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl p-12">
-          <div class="cta-content">
-            <div class="mb-4">
-              <HeadlineElement
-                client:load
-                copy={pageContent.cta.heading}
-                size="3xl"
-                weight="bold"
-                color="white"
-                as="h2"
-              />
-            </div>
-            <div class="mb-8">
-              <BodyElement
-                client:load
-                copy={pageContent.cta.description}
-                size="xl"
-                color="blue-100"
-                as="p"
-              />
-            </div>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <CallToActionElement
-                client:load
-                copy={pageContent.cta.buttons.export}
-                variant="primary"
-                theme="light"
-                icon="calendar"
-                onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})}
-              />
-              <CallToActionElement
-                client:load
-                copy={pageContent.cta.buttons.meetings}
-                variant="secondary"
-                theme="dark"
-                href="/meeting-finder"
-                icon="map-pin"
-              />
-            </div>
-          </div>
         </div>
       </section>
     </div>

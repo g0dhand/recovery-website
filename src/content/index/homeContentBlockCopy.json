@@ -3,10 +3,6 @@
   "headline": "Do you have a drinking problem?",
   "subHeadline": "Take our short quiz to find out.",
   "copy": "If you think you might have a problem with alcohol, you're not alone. Many people struggle with similar issues, and help is available if we're willing to be honest with ourselves. A.A. has a solution. That isn't an empty promise. A.A. has been helping alcoholics recover for more than 80 years. A.A.'s program of recovery is built on the simple foundation of one alcoholic sharing with another.  If your drinking is out of control, A.A. can help.",
-  "theme": "light",
-  "headlineThemeVariant": "primary",
-  "subHeadlineThemeVariant": "secondary",
-  "copyThemeVariant": "muted",
   "ctas": [
     {
       "copy": "Take the Quiz",
@@ -29,5 +25,33 @@
     "width": 1200,
     "height": 1080
   },
-  "layout": "image-right"
+  "layout": "image-right",
+  "theme": {
+    "componentType": "contentBlock",
+    "mode": "light",
+    "variant": "small",
+    "animation": {
+      "enabled": true,
+      "duration": 800,
+      "staggerDelay": 100
+    },
+    "responsive": {
+      "breakpoint": "md",
+      "behavior": "stack"
+    },
+    "elements": {
+      "headline": {
+        "variant": "primary",
+        "emphasis": "high"
+      },
+      "subheadline": {
+        "variant": "secondary",
+        "emphasis": "medium"
+      },
+      "body": {
+        "variant": "muted",
+        "emphasis": "medium"
+      }
+    }
+  }
 }

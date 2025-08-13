@@ -1,59 +1,27 @@
-import type { ButtonVariant, Theme } from './CallToActionElementProps';
-import type { ColorVariant, SemanticColor } from '../utils/colorBuilder';
-import type {
-  HeadlineElement,
-  TextSize,
-  TextWeight,
-} from '../utils/textStyles';
-
-export interface ContentBlockImage {
-  src: string;
-  alt: string;
-  width?: number;
-  height?: number;
-}
-
-export interface ContentBlockCTA {
-  copy: string;
-  href?: string;
-  variant?: ButtonVariant;
-  themeVariant?: 'primary' | 'secondary' | 'outline' | 'ghost';
-  theme?: Theme;
-}
+import type { CallToActionElementProps } from './CallToActionElementProps';
+import type { UniversalThemeConfig, BaseContentProps } from './UniversalTheme';
+import type { OptimizedImageProps } from '../components/common/OptimizedImage.vue';
+import type { HeadlineElement } from '../utils/textStyles';
 
 export type ContentBlockLayout = 'image-left' | 'image-right';
-export type ContentBlockTheme = 'light' | 'dark' | 'auto';
 
-export interface ContentBlockProps {
-  id?: string;
+/**
+ * Content-focused interface for ContentBlockResponsive
+ * All styling concerns are handled through the universal theme system
+ */
+export interface ContentBlockProps extends BaseContentProps {
+  // Content properties only
   headline: string;
-  headlineSize?: TextSize;
-  headlineWeight?: TextWeight;
-  headlineColor?: SemanticColor | string;
-  headlineColorVariant?: ColorVariant;
   headlineAs?: HeadlineElement;
-
   subHeadline?: string;
-  subHeadlineSize?: TextSize;
-  subHeadlineWeight?: TextWeight;
-  subHeadlineColor?: SemanticColor | string;
-  subHeadlineColorVariant?: ColorVariant;
-
   copy: string;
-  copySize?: TextSize;
-  copyWeight?: TextWeight;
-  copyColor?: SemanticColor | string;
-  copyColorVariant?: ColorVariant;
-
-  ctas?: ContentBlockCTA[];
-
-  image?: ContentBlockImage;
+  ctas?: Pick<
+    CallToActionElementProps,
+    'copy' | 'href' | 'variant' | 'themeVariant' | 'theme'
+  >[];
+  image?: Pick<OptimizedImageProps, 'src' | 'alt' | 'width' | 'height'>;
   layout?: ContentBlockLayout;
-  className?: string;
 
-  // Theme props for headless component flexibility
-  theme?: ContentBlockTheme;
-  headlineThemeVariant?: 'primary' | 'secondary' | 'accent';
-  subHeadlineThemeVariant?: 'primary' | 'secondary' | 'accent';
-  copyThemeVariant?: 'primary' | 'secondary' | 'muted';
+  // Universal theming replaces all style-specific props
+  theme?: UniversalThemeConfig;
 }
