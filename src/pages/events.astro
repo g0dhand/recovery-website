@@ -4,10 +4,7 @@ import HeroResponsive from '../components/common/HeroResponsive.vue';
 import EventsCalendar from '../components/features/EventsCalendar.vue';
 import EventSearchFilter from '../components/features/EventSearchFilter.vue';
 import eventsSEO from '../content/seo/eventsSEO.json';
-import eventsHeroCopy from '../content/events/eventsHeroCopy.json';
-import eventsContentBlockCopy from '../content/events/eventsContentBlockCopy.json';
-import eventSearchFilterCopy from '../content/events/eventSearchFilterCopy.json';
-import eventCalendarCopy from '../content/events/eventCalendarCopy.json';
+import eventsPageCopy from '../content/events/eventsPageCopy.json';
 
 import type { SEOProps } from '../types/SEOProps';
 import type { HeroElementProps } from '../types/HeroElementProps';
@@ -19,10 +16,10 @@ import type { EventCalendarProps } from '../types/EventCalendarProps';
 
 // Type the imported JSON data
 const typedEventsSEO = eventsSEO as SEOProps;
-const typedEventsHeroCopy = eventsHeroCopy as HeroElementProps;
-const typedEventsContentBlockCopy = eventsContentBlockCopy as ContentBlockProps;
-const typedEventSearchFilterCopy = eventSearchFilterCopy as EventSearchFilterProps;
-const typedEventCalendarCopy = eventCalendarCopy as EventCalendarProps;
+const typedEventsHeroCopy = eventsPageCopy.hero as HeroElementProps;
+const typedEventsContentBlockCopy = eventsPageCopy.contentBlock as ContentBlockProps;
+const typedEventSearchFilterCopy = eventsPageCopy.searchAndFilters as EventSearchFilterProps;
+const typedEventCalendarCopy = eventsPageCopy.calendar as EventCalendarProps;
 ---
 
 <Layout seo={typedEventsSEO}>

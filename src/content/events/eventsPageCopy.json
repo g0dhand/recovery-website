@@ -1,10 +1,82 @@
 {
-  "cta": {
-    "heading": "Never Miss an Event",
-    "description": "Subscribe to our calendar or follow us to stay updated on all AA events in Connecticut.",
-    "buttons": {
-      "export": "Export Calendar",
-      "meetings": "Find Meetings"
+  "hero": {
+    "headline": "AA Events & Activities",
+    "subheadline": "Connect, Learn, and Grow Together",
+    "variant": "small",
+    "theme": "dark",
+    "headlineThemeVariant": "primary",
+    "subheadlineThemeVariant": "secondary",
+    "image": {
+      "src": "/images/aa-fellowship-gathering.jpg",
+      "alt": "Community fellowship gathering representing AA events, picnics, and social activities where people come together in recovery",
+      "width": 1200,
+      "height": 800
+    },
+    "ctas": [
+      {
+        "copy": "Submit an Event",
+        "href": "/event-form",
+        "variant": "primary",
+        "themeVariant": "primary",
+        "theme": "dark",
+        "icon": "calendar"
+      },
+      {
+        "copy": "Event Submission Guidelines",
+        "href": "/meeting-finder",
+        "variant": "secondary",
+        "themeVariant": "secondary",
+        "theme": "dark",
+        "icon": "map-pin"
+      }
+    ]
+  },
+  "contentBlock": {
+    "headline": "Find Events",
+    "copy": "Discover meetings, workshops, conventions, and fellowship events throughout Connecticut. Use our search and filter tools to find opportunities that match your interests and support your recovery journey.",
+    "theme": {
+      "componentType": "contentBlock",
+      "mode": "light",
+      "variant": "small",
+      "animation": {
+        "enabled": true,
+        "duration": 600,
+        "staggerDelay": 100
+      },
+      "responsive": {
+        "breakpoint": "md",
+        "behavior": "stack"
+      },
+      "elements": {
+        "headline": {
+          "variant": "primary",
+          "emphasis": "high"
+        },
+        "body": {
+          "variant": "muted",
+          "emphasis": "medium"
+        }
+      }
+    }
+  },
+  "calendar": {
+    "heading": "Event Calendar",
+    "description": "View events by month, week, day, or in a simple list format. Click any event for details."
+  },
+  "searchAndFilters": {
+    "search": {
+      "heading": "Find Events",
+      "description": "Search by event name, location, or category to find the perfect opportunity for your recovery journey.",
+      "placeholder": "Search events by name, location, or keyword...",
+      "clearLabel": "Clear search"
+    },
+    "filters": {
+      "all": "All Events",
+      "upcoming": "Upcoming",
+      "workshops": "Workshops",
+      "speakers": "Speakers",
+      "conventions": "Conventions",
+      "fellowship": "Fellowship"
     }
   }
 }
