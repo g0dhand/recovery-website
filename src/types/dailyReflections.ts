@@ -1,4 +1,4 @@
-import type { Theme } from '../utils/textStyles';
+import type { UniversalThemeConfig, BaseContentProps } from './UniversalTheme';
 
 export interface DailyReflection {
   id: number;
@@ -10,28 +10,22 @@ export interface DailyReflection {
   thought: string;
 }
 
-export interface DailyReflectionsProps {
+/**
+ * Content-focused interface for DailyReflectionsViewer
+ * All styling concerns are handled through the universal theme system
+ */
+export interface DailyReflectionsProps extends BaseContentProps {
   // Data props
   reflection?: DailyReflection | null;
   date?: Date;
+
+  // Display behavior
   showDate?: boolean;
-
-  // Theme props for headless component flexibility
-  theme?: Theme;
-  titleThemeVariant?: 'primary' | 'secondary' | 'accent';
-  reflectionTitleThemeVariant?: 'primary' | 'secondary' | 'accent';
-  dateThemeVariant?: 'primary' | 'secondary' | 'muted';
-  readingThemeVariant?: 'primary' | 'secondary' | 'muted';
-  sourceThemeVariant?: 'primary' | 'secondary' | 'muted';
-  thoughtThemeVariant?: 'primary' | 'secondary' | 'muted';
-
-  // Layout props
-  className?: string;
-  id?: string;
-
-  // Component behavior
-  autoLoadToday?: boolean;
   showTitle?: boolean;
   showSource?: boolean;
   showDatePicker?: boolean;
+  autoLoadToday?: boolean;
+
+  // Universal theming replaces all style-specific props
+  theme?: UniversalThemeConfig;
 }

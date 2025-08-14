@@ -3,7 +3,9 @@ import { ref, onMounted, computed } from 'vue';
 import { useComponentStyles } from '../../composables/useComponentStyles';
 import { useDateSelection } from '../../composables/useDateSelection';
 import { useReflectionData } from '../../composables/useReflectionData';
+import { createDefaultTheme } from '../../types/UniversalTheme';
 import { parseDailyReflectionsCsv } from '../../utils/parseDailyReflectionsCsv';
+import { useUniversalThemeAdapter } from '../../utils/universalThemeAdapter';
 import BodyElement from '../ui/BodyElement.vue';
 import HeadlineElement from '../ui/HeadlineElement.vue';
 import type {
@@ -18,12 +20,6 @@ const props = withDefaults(defineProps<DailyReflectionsProps>(), {
   showTitle: true,
   showSource: true,
   autoLoadToday: true,
-  titleThemeVariant: 'primary',
-  reflectionTitleThemeVariant: 'accent',
-  dateThemeVariant: 'muted',
-  readingThemeVariant: 'primary',
-  sourceThemeVariant: 'muted',
-  thoughtThemeVariant: 'secondary',
 });
 
 // Reflections data from CSV
@@ -59,18 +55,58 @@ const {
   reflectionSource,
 } = useReflectionData(reflections, selectedMonth, selectedDay);
 
-// Centralized styling system
-const { containerClasses } = useComponentStyles({
-  componentType: 'dailyReflections',
-  variant: { variant: 'small' },
-  theme: { theme: props.theme || 'light' },
+const isVisible = computed(() => true);
+
+// Merge default theme with user overrides
+const resolvedThemeConfig = computed(() => {
+  const defaultTheme = createDefaultTheme('dailyReflections');
+
+  // If user provides a theme prop, merge it with defaults
+  if (props.theme) {
+    return {
+      ...defaultTheme,
+      ...props.theme,
+      componentType: 'dailyReflections' as const,
+    };
+  }
+
+  return defaultTheme;
+});
+
+// Adapt universal theme to existing styling system
+const adaptedStylesConfig = computed(() =>
+  useUniversalThemeAdapter(resolvedThemeConfig.value, {
+    isVisible: isVisible.value,
+  })
+);
+
+// Centralized styling - now driven by universal theme config
+const {
+  resolvedTheme,
+  headlineThemeVariant,
+  subheadlineThemeVariant,
+  copyThemeVariant,
+  containerClasses,
+} = useComponentStyles(adaptedStylesConfig.value);
+
+// Type-safe theme variants for HeadlineElement and BodyElement components
+const typedHeadlineThemeVariant = computed(() => {
+  return headlineThemeVariant.value as 'primary' | 'secondary' | 'accent';
+});
+
+const typedSubheadlineThemeVariant = computed(() => {
+  return subheadlineThemeVariant.value as 'primary' | 'secondary' | 'accent';
+});
+
+const typedCopyThemeVariant = computed(() => {
+  return copyThemeVariant.value as 'primary' | 'secondary' | 'muted';
 });
 
 // Additional reading section classes for prose styling
 const readingSectionClasses = computed(() => {
   const baseClasses = ['prose', 'prose-sm', 'max-w-none', 'leading-relaxed'];
 
-  if (props.theme === 'dark') {
+  if (resolvedTheme.value === 'dark') {
     baseClasses.push('prose-invert');
   }
 
@@ -88,7 +124,7 @@ const wrapperClasses = computed(() => {
     'duration-300',
   ];
 
-  if (props.theme === 'dark') {
+  if (resolvedTheme.value === 'dark') {
     baseClasses.push('border-gray-700', 'bg-gray-800');
   } else {
     baseClasses.push('border-gray-200', 'bg-white');
@@ -119,8 +155,8 @@ const contentClasses = computed(() => [
           :copy="'Daily Reflections'"
           :as="'h2'"
           :responsive-size="{ xs: '3xl', sm: '4xl', md: '5xl' }"
-          :theme-color-variant="props.titleThemeVariant"
-          :theme="props.theme"
+          :theme-color-variant="typedHeadlineThemeVariant"
+          :theme="resolvedTheme"
           class="mb-8 font-bold tracking-tight"
         />
 
@@ -134,7 +170,7 @@ const contentClasses = computed(() => [
             <div
               class="inline-flex items-center px-6 py-3 rounded-2xl border-2 backdrop-blur-sm transition-all duration-300"
               :class="
-                props.theme === 'dark'
+                resolvedTheme === 'dark'
                   ? 'bg-gradient-to-r from-slate-800/90 to-slate-700/90 border-slate-600/50 text-white shadow-lg shadow-slate-900/20'
                   : 'bg-gradient-to-r from-white/90 to-slate-50/90 border-slate-200/60 text-slate-800 shadow-lg shadow-slate-900/10'
               "
@@ -187,7 +223,7 @@ const contentClasses = computed(() => [
               v-if="isToday"
               class="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold transition-all duration-300"
               :class="
-                props.theme === 'dark'
+                resolvedTheme === 'dark'
                   ? 'bg-emerald-900/40 text-emerald-300 border border-emerald-700/50'
                   : 'bg-emerald-100/80 text-emerald-700 border border-emerald-200/60'
               "
@@ -226,7 +262,7 @@ const contentClasses = computed(() => [
                 type="date"
                 class="px-4 py-2 border-2 rounded-xl shadow-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-400"
                 :class="
-                  props.theme === 'dark'
+                  resolvedTheme === 'dark'
                     ? 'bg-slate-800/80 border-slate-600 text-white hover:border-slate-500'
                     : 'bg-white/80 border-slate-300 text-slate-700 hover:border-slate-400'
                 "
@@ -238,7 +274,7 @@ const contentClasses = computed(() => [
                 <button
                   class="px-3 py-1.5 text-sm font-medium rounded-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                   :class="
-                    props.theme === 'dark'
+                    resolvedTheme === 'dark'
                       ? 'bg-slate-700/60 hover:bg-slate-600/80 border border-slate-600 text-slate-200 hover:text-white'
                       : 'bg-slate-100/80 hover:bg-slate-200/80 border border-slate-200 text-slate-600 hover:text-slate-700'
                   "
@@ -259,8 +295,8 @@ const contentClasses = computed(() => [
           :copy="reflectionTitle"
           :as="'h3'"
           :responsive-size="{ xs: 'lg', sm: 'xl', md: '2xl' }"
-          :theme-color-variant="props.reflectionTitleThemeVariant"
-          :theme="props.theme"
+          :theme-color-variant="typedSubheadlineThemeVariant"
+          :theme="resolvedTheme"
           class="font-semibold leading-tight mb-8"
         />
 
@@ -270,8 +306,8 @@ const contentClasses = computed(() => [
             :copy="reflectionContent"
             :as="'div'"
             :responsive-size="{ xs: 'base', sm: 'lg', md: 'lg' }"
-            :theme-color-variant="props.readingThemeVariant"
-            :theme="props.theme"
+            :theme-color-variant="typedCopyThemeVariant"
+            :theme="resolvedTheme"
             class="text-left mb-4 leading-relaxed"
           />
 
@@ -284,8 +320,8 @@ const contentClasses = computed(() => [
               :copy="'— ' + reflectionSource"
               :as="'div'"
               :responsive-size="{ xs: 'sm', sm: 'sm', md: 'base' }"
-              :theme-color-variant="props.sourceThemeVariant"
-              :theme="props.theme"
+              :theme-color-variant="typedCopyThemeVariant"
+              :theme="resolvedTheme"
               class="italic font-medium"
             />
           </footer>
@@ -300,8 +336,8 @@ const contentClasses = computed(() => [
             :copy="reflectionThought"
             :as="'div'"
             :responsive-size="{ xs: 'base', sm: 'lg', md: 'lg' }"
-            :theme-color-variant="props.thoughtThemeVariant"
-            :theme="props.theme"
+            :theme-color-variant="typedCopyThemeVariant"
+            :theme="resolvedTheme"
             class="leading-relaxed"
           />
         </div>
@@ -312,8 +348,8 @@ const contentClasses = computed(() => [
     <div v-else class="text-center py-12">
       <BodyElement
         copy="No reflection found for this date."
-        :theme-color-variant="'muted'"
-        :theme="props.theme"
+        :theme-color-variant="typedCopyThemeVariant"
+        :theme="resolvedTheme"
         class="text-lg"
       />
     </div>
