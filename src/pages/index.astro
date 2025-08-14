@@ -2,9 +2,7 @@
 import ContentBlockResponsive from '../components/common/ContentBlockResponsive.vue';
 import DailyReflectionViewer from '../components/features/DailyReflectionsViewer.vue';
 import HeroResponsive from '../components/common/HeroResponsive.vue';
-import contentBlockCopy from '../content/index/homeContentBlockCopy.json';
-import heroCopy from '../content/index/homeHeroCopy.json';
-import featuredEventsCopy from '../content/index/homeFeaturedEventsCopy.json';
+import homePageCopy from '../content/index/homePageCopy.json';
 import homeSEO from '../content/seo/homeSEO.json';
 import Layout from '../layouts/Layout.astro';
 import type { ContentBlockProps } from '../types/ContentBlockProps';
@@ -14,10 +12,10 @@ import type { FeaturedEventsProps } from '../types/FeaturedEventsProps';
 import FeaturedEvents from '../components/features/FeaturedEvents.vue';
 
 // Type the imported JSON data
-const typedHeroCopy = heroCopy as HeroElementProps;
-const typedContentBlockCopy = contentBlockCopy as ContentBlockProps;
+const typedHeroCopy = homePageCopy.hero as HeroElementProps;
+const typedContentBlockCopy = homePageCopy.contentBlock as ContentBlockProps;
 const typedHomeSEO = homeSEO as SEOProps;
-const typedFeaturedEvents = featuredEventsCopy as FeaturedEventsProps;
+const typedFeaturedEvents = homePageCopy.featuredEvents as FeaturedEventsProps;
 ---
 
 <Layout seo={typedHomeSEO}>

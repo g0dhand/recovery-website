@@ -261,7 +261,7 @@ const contentClasses = computed(() => [
           :responsive-size="{ xs: 'lg', sm: 'xl', md: '2xl' }"
           :theme-color-variant="props.reflectionTitleThemeVariant"
           :theme="props.theme"
-          class="text-center font-semibold leading-tight mb-8"
+          class="font-semibold leading-tight mb-8"
         />
 
         <!-- Reading Section -->
@@ -272,13 +272,13 @@ const contentClasses = computed(() => [
             :responsive-size="{ xs: 'base', sm: 'lg', md: 'lg' }"
             :theme-color-variant="props.readingThemeVariant"
             :theme="props.theme"
-            class="mb-4 leading-relaxed"
+            class="text-left mb-4 leading-relaxed"
           />
 
           <!-- Source Attribution -->
           <footer
             v-if="props.showSource && reflectionSource"
-            class="border-l-4 border-slate-300 pl-4 my-6"
+            class="text-left border-l-4 border-slate-300 pl-4 my-6"
           >
             <BodyElement
               :copy="'— ' + reflectionSource"
@@ -294,7 +294,7 @@ const contentClasses = computed(() => [
         <!-- Reflection/Thought Section -->
         <div
           v-if="reflectionThought"
-          class="mt-8 p-6 rounded-xl backdrop-blur-sm border border-slate-200/50 bg-slate-50/15 dark:bg-slate-800/10"
+          class="text-left mt-8 p-6 rounded-xl backdrop-blur-sm border border-slate-200/50 bg-slate-50/15 dark:bg-slate-800/10"
         >
           <BodyElement
             :copy="reflectionThought"
