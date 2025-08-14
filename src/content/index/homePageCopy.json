@@ -2,10 +2,6 @@
   "hero": {
     "headline": "Welcome to Alcoholics Anonymous\nArea 11: Connecticut",
     "subheadline": "Let Connecticut's recovery community empower you with the tools and support you need to reclaim your life.",
-    "variant": "full",
-    "theme": "auto",
-    "headlineThemeVariant": "primary",
-    "subheadlineThemeVariant": "primary",
     "image": {
       "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920&h=1080&fit=crop&crop=center&auto=format&q=80",
       "alt": "Bright forest path with sunlight streaming through trees, representing hope and new beginnings",
@@ -34,7 +30,32 @@
         "themeVariant": "ghost",
         "theme": "auto"
       }
-    ]
+    ],
+    "theme": {
+      "componentType": "hero",
+      "mode": "dark",
+      "variant": "full",
+      "animation": {
+        "enabled": true,
+        "duration": 1000,
+        "staggerDelay": 150
+      },
+      "responsive": {
+        "breakpoint": "lg",
+        "behavior": "side-by-side"
+      },
+      "elements": {
+        "headline": {
+          "variant": "primary",
+          "emphasis": "high"
+        },
+        "subheadline": {
+          "variant": "primary",
+          "emphasis": "medium"
+        }
+      },
+      "hasImage": true
+    }
   },
   "contentBlock": {
     "id": "drinking-problem",
@@ -90,11 +111,67 @@
           "variant": "muted",
           "emphasis": "medium"
         }
-      }
+      },
+      "hasImage": true,
+      "layout": "image-right"
     }
   },
   "featuredEvents": {
     "heading": "Upcoming Featured Events",
-    "description": "Check out our featured events happening this month."
+    "description": "Check out our featured events happening this month.",
+    "theme": {
+      "componentType": "featuredEvents",
+      "mode": "light",
+      "variant": "small",
+      "animation": {
+        "enabled": true,
+        "duration": 600,
+        "staggerDelay": 100
+      },
+      "responsive": {
+        "breakpoint": "md",
+        "behavior": "stack"
+      },
+      "elements": {
+        "headline": {
+          "variant": "primary",
+          "emphasis": "medium"
+        },
+        "body": {
+          "variant": "muted",
+          "emphasis": "medium"
+        }
+      }
+    }
+  },
+  "dailyReflections": {
+    "showTitle": true,
+    "showDate": true,
+    "showDatePicker": true,
+    "showSource": true,
+    "autoLoadToday": true,
+    "theme": {
+      "componentType": "dailyReflections",
+      "mode": "light",
+      "variant": "small",
+      "animation": {
+        "enabled": true,
+        "duration": 800
+      },
+      "responsive": {
+        "breakpoint": "md",
+        "behavior": "stack"
+      },
+      "elements": {
+        "headline": {
+          "variant": "primary",
+          "emphasis": "medium"
+        },
+        "body": {
+          "variant": "muted",
+          "emphasis": "medium"
+        }
+      }
+    }
   }
 }

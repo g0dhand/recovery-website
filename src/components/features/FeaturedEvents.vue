@@ -4,6 +4,8 @@ import { useComponentStyles } from '../../composables/useComponentStyles';
 import { useFeaturedEvents } from '../../composables/useFeaturedEvents';
 import { useResponsiveDesign } from '../../composables/useResponsiveDesign';
 import { FEATURED_EVENTS_CONTENT } from '../../constants/featuredEventsConstants';
+import { createDefaultTheme } from '../../types/UniversalTheme';
+import { useUniversalThemeAdapter } from '../../utils/universalThemeAdapter';
 import BodyElement from '../ui/BodyElement.vue';
 import HeadlineElement from '../ui/HeadlineElement.vue';
 import Icon from '../ui/Icon.vue';
@@ -22,12 +24,46 @@ const props = withDefaults(defineProps<Props>(), {
 // Data management (Single Responsibility)
 const { featuredEvents, loading, error } = useFeaturedEvents(props.maxEvents);
 
-// Centralized styling system
-const { containerClasses } = useComponentStyles({
-  componentType: 'featuredEvents',
-  variant: { variant: 'small' },
-  theme: { theme: 'light' },
-  layout: 'left',
+const isVisible = computed(() => true);
+
+// Merge default theme with user overrides
+const resolvedThemeConfig = computed(() => {
+  const defaultTheme = createDefaultTheme('featuredEvents');
+
+  // If user provides a theme prop, merge it with defaults
+  if (props.theme) {
+    return {
+      ...defaultTheme,
+      ...props.theme,
+      componentType: 'featuredEvents' as const,
+    };
+  }
+
+  return defaultTheme;
+});
+
+// Adapt universal theme to existing styling system
+const adaptedStylesConfig = computed(() =>
+  useUniversalThemeAdapter(resolvedThemeConfig.value, {
+    isVisible: isVisible.value,
+  })
+);
+
+// Centralized styling - now driven by universal theme config
+const {
+  resolvedTheme,
+  headlineThemeVariant,
+  copyThemeVariant,
+  containerClasses,
+} = useComponentStyles(adaptedStylesConfig.value);
+
+// Type-safe theme variants for HeadlineElement and BodyElement components
+const typedHeadlineThemeVariant = computed(() => {
+  return headlineThemeVariant.value as 'primary' | 'secondary' | 'accent';
+});
+
+const typedCopyThemeVariant = computed(() => {
+  return copyThemeVariant.value as 'primary' | 'secondary' | 'muted';
 });
 
 // Responsive design for grid classes
@@ -45,12 +81,17 @@ const gridClasses = computed(() =>
 );
 
 // Header classes for section header
-const headerClasses = computed(() =>
-  getResponsiveClasses({
-    mobile: ['text-left', 'mb-8'],
-    desktop: ['text-left', 'mb-12'],
-  })
-);
+const headerClasses = computed(() => [
+  'w-full', // Take full width
+  'flex',
+  'flex-col',
+  'text-center', // Mobile: center align
+  'md:text-left', // Tablet and up: left align
+  'md:items-start', // Desktop: align items to start
+  'mb-8',
+  'md:mb-10',
+  'lg:mb-12',
+]);
 
 // Content resolution (DRY principle)
 const heading = props.heading || FEATURED_EVENTS_CONTENT.defaults.heading;
@@ -67,16 +108,17 @@ const description =
     <div :class="headerClasses">
       <HeadlineElement
         as="h2"
-        size="3xl"
-        weight="bold"
-        color="primary"
-        class="mb-4"
+        :responsive-size="{ xs: '2xl', sm: '3xl', md: '3xl' }"
+        :theme-color-variant="typedHeadlineThemeVariant"
+        :theme="resolvedTheme"
+        class="mb-4 font-bold"
         :copy="heading"
       />
       <BodyElement
-        size="lg"
-        color="secondary"
-        class="max-w-2xl"
+        :responsive-size="{ xs: 'base', sm: 'lg', md: 'lg' }"
+        :theme-color-variant="typedCopyThemeVariant"
+        :theme="resolvedTheme"
+        class="max-w-2xl mx-auto md:mx-0"
         :copy="description"
       />
     </div>
@@ -101,15 +143,16 @@ const description =
         class="mx-auto mb-4 text-amber-500"
       />
       <BodyElement
-        size="lg"
-        weight="medium"
-        color="secondary"
-        class="mb-4"
+        :responsive-size="{ xs: 'base', sm: 'lg', md: 'lg' }"
+        :theme-color-variant="typedCopyThemeVariant"
+        :theme="resolvedTheme"
+        class="mb-4 font-medium"
         :copy="FEATURED_EVENTS_CONTENT.states.error.heading"
       />
       <BodyElement
-        size="base"
-        color="secondary"
+        :responsive-size="{ xs: 'sm', sm: 'base', md: 'base' }"
+        :theme-color-variant="typedCopyThemeVariant"
+        :theme="resolvedTheme"
         :copy="FEATURED_EVENTS_CONTENT.states.error.description"
       />
     </div>
@@ -122,15 +165,16 @@ const description =
         class="mx-auto mb-4 text-slate-400"
       />
       <BodyElement
-        size="lg"
-        weight="medium"
-        color="secondary"
-        class="mb-2"
+        :responsive-size="{ xs: 'base', sm: 'lg', md: 'lg' }"
+        :theme-color-variant="typedCopyThemeVariant"
+        :theme="resolvedTheme"
+        class="mb-2 font-medium"
         :copy="FEATURED_EVENTS_CONTENT.states.empty.heading"
       />
       <BodyElement
-        size="base"
-        color="secondary"
+        :responsive-size="{ xs: 'sm', sm: 'base', md: 'base' }"
+        :theme-color-variant="typedCopyThemeVariant"
+        :theme="resolvedTheme"
         :copy="FEATURED_EVENTS_CONTENT.states.empty.description"
       />
     </div>

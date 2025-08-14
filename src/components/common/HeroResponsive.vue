@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useComponentStyles } from '../../composables/useComponentStyles';
+import { createDefaultTheme } from '../../types/UniversalTheme';
 import { HeroAccessibilityBuilder } from '../../utils/heroAccessibility';
+import { useUniversalThemeAdapter } from '../../utils/universalThemeAdapter';
 import BodyElement from '../ui/BodyElement.vue';
 import CallToActionElement from '../ui/CallToActionElement.vue';
 import HeadlineElement from '../ui/HeadlineElement.vue';
@@ -10,12 +12,27 @@ import type { ButtonVariant } from '../../types/CallToActionElementProps';
 import type { HeroElementProps } from '../../types/HeroElementProps';
 import type { ResponsiveTextSize } from '../../utils/textStyles';
 
-const props = defineProps<HeroElementProps>();
+const props = withDefaults(defineProps<HeroElementProps>(), {
+  theme: () => createDefaultTheme('hero'),
+});
 
-// Animation state (simplified - could be enhanced with intersection observer)
-const isVisible = computed(() => true); // For now, always visible. Can be enhanced with scroll detection.
+const isVisible = computed(() => true);
 
-// Centralized styling system - replaces ~200 lines of styling logic!
+// Merge default theme with user overrides
+const resolvedThemeConfig = computed(() => ({
+  ...createDefaultTheme('hero'),
+  ...props.theme,
+  hasImage: Boolean(props.image),
+}));
+
+// Adapt universal theme to existing styling system
+const adaptedStylesConfig = computed(() =>
+  useUniversalThemeAdapter(resolvedThemeConfig.value, {
+    isVisible: isVisible.value,
+  })
+);
+
+// Centralized styling - now driven by universal theme config
 const {
   resolvedTheme,
   headlineThemeVariant,
@@ -26,23 +43,7 @@ const {
   ctaClasses,
   backgroundClasses,
   textConfigs,
-} = useComponentStyles({
-  componentType: 'hero',
-  theme: {
-    theme: props.theme,
-    headlineThemeVariant: props.headlineThemeVariant,
-    subheadlineThemeVariant: props.subheadlineThemeVariant,
-  },
-  variant: {
-    variant: props.variant,
-    backgroundColor: props.backgroundColor,
-    hasImage: !!props.image,
-  },
-  animation: {
-    isVisible: isVisible.value,
-    duration: 1000,
-  },
-});
+} = useComponentStyles(adaptedStylesConfig.value);
 
 // Computed weight for subheadline to handle type casting
 const subheadlineWeight = computed(() => {

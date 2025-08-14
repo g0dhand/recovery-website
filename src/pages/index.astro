@@ -9,6 +9,7 @@ import type { ContentBlockProps } from '../types/ContentBlockProps';
 import type { HeroElementProps } from '../types/HeroElementProps';
 import type { SEOProps } from '../types/SEOProps';
 import type { FeaturedEventsProps } from '../types/FeaturedEventsProps';
+import type { DailyReflectionsProps } from '../types/dailyReflections';
 import FeaturedEvents from '../components/features/FeaturedEvents.vue';
 
 // Type the imported JSON data
@@ -16,6 +17,7 @@ const typedHeroCopy = homePageCopy.hero as HeroElementProps;
 const typedContentBlockCopy = homePageCopy.contentBlock as ContentBlockProps;
 const typedHomeSEO = homeSEO as SEOProps;
 const typedFeaturedEvents = homePageCopy.featuredEvents as FeaturedEventsProps;
+const typedDailyReflections = homePageCopy.dailyReflections as DailyReflectionsProps;
 ---
 
 <Layout seo={typedHomeSEO}>
@@ -37,5 +39,6 @@ const typedFeaturedEvents = homePageCopy.featuredEvents as FeaturedEventsProps;
 
   <DailyReflectionViewer
     client:load
+    {...typedDailyReflections}
   />
 </Layout>

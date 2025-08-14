@@ -1,16 +1,20 @@
 import type { CallToActionElementProps } from './CallToActionElementProps';
+import type { UniversalThemeConfig, BaseContentProps } from './UniversalTheme';
 import type { OptimizedImageProps } from '../components/common/OptimizedImage.vue';
 
 export type HeroVariant = 'full' | 'small' | 'compact';
 export type HeroTheme = 'light' | 'dark' | 'auto';
 
-export interface HeroElementProps {
+/**
+ * Content-focused interface for HeroResponsive
+ * All styling concerns are handled through the universal theme system
+ */
+export interface HeroElementProps extends BaseContentProps {
   headline: string;
   subheadline?: string;
   image?: OptimizedImageProps;
   overlayImage?: OptimizedImageProps;
   overlayText?: string;
-  variant?: HeroVariant;
   backgroundColor?: string;
   ctas?: Array<{
     copy: string;
@@ -19,8 +23,7 @@ export interface HeroElementProps {
     themeVariant?: CallToActionElementProps['themeVariant'];
     theme?: CallToActionElementProps['theme'];
   }>;
-  // Theme props for headless component flexibility
-  theme?: HeroTheme;
-  headlineThemeVariant?: 'primary' | 'secondary' | 'accent';
-  subheadlineThemeVariant?: 'primary' | 'secondary' | 'muted';
+
+  // Universal theming replaces all style-specific props
+  theme?: UniversalThemeConfig;
 }
