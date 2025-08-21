@@ -84,8 +84,8 @@ export class GeolocationService {
 
     const defaultOptions: GeolocationPositionOptions = {
       enableHighAccuracy: options.enableHighAccuracy ?? true,
-      timeout: options.timeout ?? 10000, // 10 seconds
-      maximumAge: options.maximumAge ?? 300000, // 5 minutes
+      timeout: options.timeout ?? 15000, // 15 seconds - longer for better accuracy
+      maximumAge: options.maximumAge ?? 60000, // 1 minute - shorter cache
     };
 
     return new Promise((resolve, reject) => {

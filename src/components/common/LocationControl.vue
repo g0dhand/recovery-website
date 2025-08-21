@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue';
 import { useGeolocation } from '../../composables/useGeolocation';
+import { useResponsiveDesign } from '../../composables/useResponsiveDesign';
+import { ColorBuilder } from '../../utils/colorBuilder';
+import BodyElement from '../ui/BodyElement.vue';
+import HeadlineElement from '../ui/HeadlineElement.vue';
 import type { GeolocationError } from '../../services/GeolocationService';
 
 // Props
@@ -34,58 +38,71 @@ const {
   retry: retryLocation,
 } = useGeolocation();
 
-// Computed Classes with responsive design and dark mode support
+// Use responsive design system
+const { getResponsiveClasses } = useResponsiveDesign({
+  breakpoints: { tablet: 768, desktop: 1024 },
+});
+
+// Universal status badge utility
+const getStatusBadgeClasses = (type: 'active' | 'denied' | 'inactive') => {
+  const baseClasses = [
+    'inline-flex items-center',
+    'px-2 sm:px-2.5 py-0.5',
+    'rounded-full text-xs font-medium',
+  ];
+
+  switch (type) {
+    case 'active':
+      return [
+        ...baseClasses,
+        'bg-green-100 text-green-800',
+        'dark:bg-green-900 dark:text-green-200',
+      ];
+    case 'denied':
+      return [
+        ...baseClasses,
+        'bg-red-100 text-red-800',
+        'dark:bg-red-900 dark:text-red-200',
+      ];
+    case 'inactive':
+      return [
+        ...baseClasses,
+        'bg-gray-100 text-gray-800',
+        'dark:bg-gray-700 dark:text-gray-300',
+      ];
+  }
+};
+
+// Responsive container classes using universal patterns
 const containerClasses = computed(() => [
-  'location-control',
-  'bg-white dark:bg-gray-800',
-  'rounded-lg border border-gray-200 dark:border-gray-700',
-  'p-3 sm:p-4 lg:p-6',
+  'bg-white',
+  'rounded-lg border border-gray-200',
   'transition-all duration-200',
+  ...getResponsiveClasses({
+    mobile: ['p-3'],
+    tablet: ['p-4'],
+    desktop: ['p-6'],
+  }),
 ]);
 
-const headerClasses = computed(() => [
-  'flex items-center justify-between',
-  'mb-3 sm:mb-4',
-]);
+// Header section with responsive spacing
+const headerClasses = computed(() =>
+  getResponsiveClasses({
+    mobile: ['flex items-center justify-between', 'mb-3'],
+    tablet: ['mb-4'],
+    desktop: ['mb-4'],
+  })
+);
 
+// Simple computed classes for basic styling
 const titleSectionClasses = computed(() => [
-  'flex items-center',
-  'space-x-2 sm:space-x-3',
+  'flex items-center space-x-2 sm:space-x-3',
 ]);
 
 const iconClasses = computed(() => [
   'h-4 w-4 sm:h-5 sm:w-5',
-  'text-blue-600 dark:text-blue-400',
+  ColorBuilder.getColor('primary'),
   'flex-shrink-0',
-]);
-
-const titleClasses = computed(() => [
-  'text-sm sm:text-base font-semibold',
-  'text-gray-900 dark:text-white',
-]);
-
-const activeBadgeClasses = computed(() => [
-  'inline-flex items-center',
-  'px-2 sm:px-2.5 py-0.5',
-  'rounded-full text-xs font-medium',
-  'bg-green-100 text-green-800',
-  'dark:bg-green-900 dark:text-green-200',
-]);
-
-const deniedBadgeClasses = computed(() => [
-  'inline-flex items-center',
-  'px-2 sm:px-2.5 py-0.5',
-  'rounded-full text-xs font-medium',
-  'bg-red-100 text-red-800',
-  'dark:bg-red-900 dark:text-red-200',
-]);
-
-const inactiveBadgeClasses = computed(() => [
-  'inline-flex items-center',
-  'px-2 sm:px-2.5 py-0.5',
-  'rounded-full text-xs font-medium',
-  'bg-gray-100 text-gray-800',
-  'dark:bg-gray-700 dark:text-gray-300',
 ]);
 
 const loadingContainerClasses = computed(() => [
@@ -104,78 +121,34 @@ const locationInfoClasses = computed(() => [
   'text-sm text-gray-600 dark:text-gray-300',
 ]);
 
-const locationTextClasses = computed(() => ['mb-1']);
-
-const accuracyTextClasses = computed(() => [
-  'text-xs text-gray-500 dark:text-gray-400',
-]);
-
-const buttonGroupClasses = computed(() => [
-  'flex flex-col sm:flex-row',
-  'space-y-2 sm:space-y-0 sm:space-x-2',
-]);
-
-const baseButtonClasses = computed(() => [
-  'inline-flex items-center justify-center',
-  'px-3 py-2 border shadow-sm',
-  'text-xs sm:text-sm font-medium rounded-md',
-  'focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500',
-  'transition-colors duration-200',
-  'disabled:opacity-50 disabled:cursor-not-allowed',
-]);
-
-const secondaryButtonClasses = computed(() => [
-  ...baseButtonClasses.value,
-  'flex-1',
-  'border-gray-300 dark:border-gray-600',
-  'text-gray-700 dark:text-gray-300',
-  'bg-white dark:bg-gray-700',
-  'hover:bg-gray-50 dark:hover:bg-gray-600',
-]);
-
-const primaryButtonClasses = computed(() => [
-  ...baseButtonClasses.value,
-  'w-full',
-  'border-transparent text-white',
-  'bg-blue-600 hover:bg-blue-700',
-  'disabled:bg-gray-400',
-]);
-
-const retryButtonClasses = computed(() => [
-  ...baseButtonClasses.value,
-  'w-full',
-  'border-gray-300 dark:border-gray-600',
-  'text-gray-700 dark:text-gray-300',
-  'bg-white dark:bg-gray-700',
-  'hover:bg-gray-50 dark:hover:bg-gray-600',
-]);
-
 const errorContainerClasses = computed(() => [
-  'text-sm text-red-600 dark:text-red-400',
+  ColorBuilder.getColor('error'),
+  'text-sm',
 ]);
 
-const errorMessageClasses = computed(() => ['font-medium']);
+const footerClasses = computed(() =>
+  getResponsiveClasses({
+    mobile: ['mt-3 pt-3', 'border-t border-gray-200 dark:border-gray-700'],
+    tablet: ['mt-4 pt-4'],
+    desktop: ['mt-4 pt-4'],
+  })
+);
+
+// Status badge computed classes
+const activeBadgeClasses = computed(() => getStatusBadgeClasses('active'));
+const deniedBadgeClasses = computed(() => getStatusBadgeClasses('denied'));
+const inactiveBadgeClasses = computed(() => getStatusBadgeClasses('inactive'));
+
+// Additional simple text styling classes
+const locationTextClasses = computed(() => ['mb-1']);
 
 const errorHelpClasses = computed(() => [
   'text-xs mt-1 text-red-500 dark:text-red-300',
 ]);
 
-const descriptionClasses = computed(() => [
-  'text-sm text-gray-600 dark:text-gray-300',
-]);
-
-const footerClasses = computed(() => [
-  'mt-3 sm:mt-4 pt-3 sm:pt-4',
-  'border-t border-gray-200 dark:border-gray-700',
-]);
-
 const distanceInfoClasses = computed(() => [
   'flex flex-col sm:flex-row sm:items-center sm:justify-between',
   'space-y-2 sm:space-y-0',
-]);
-
-const distanceTextClasses = computed(() => [
-  'text-xs text-gray-500 dark:text-gray-400',
 ]);
 
 const sortButtonClasses = computed(() => [
@@ -197,15 +170,15 @@ watch(
 const enable = async () => {
   await requestLocation({
     enableHighAccuracy: true,
-    timeout: 10000,
-    maximumAge: 300000, // 5 minutes
+    timeout: 15000, // Longer timeout for better accuracy
+    maximumAge: 60000, // 1 minute - shorter cache for more accurate reads
   });
 };
 
 const refresh = async () => {
   await requestLocation({
     enableHighAccuracy: true,
-    timeout: 10000,
+    timeout: 15000, // Longer timeout for better accuracy
     maximumAge: 0, // Force fresh location
   });
 };
@@ -216,6 +189,19 @@ const disable = () => {
 
 const retry = () => {
   retryLocation();
+};
+
+const getAccuracyColor = (accuracy: number) => {
+  if (accuracy <= 20) return 'text-green-600 dark:text-green-400';
+  if (accuracy <= 100) return 'text-yellow-600 dark:text-yellow-400';
+  return 'text-red-600 dark:text-red-400';
+};
+
+const getAccuracyLabel = (accuracy: number) => {
+  if (accuracy <= 20) return 'Excellent';
+  if (accuracy <= 50) return 'Good';
+  if (accuracy <= 100) return 'Fair';
+  return 'Poor';
 };
 
 const getErrorMessage = (geolocationError: GeolocationError): string => {
@@ -255,10 +241,16 @@ const getErrorMessage = (geolocationError: GeolocationError): string => {
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
-            d="M15 11a3 3 0 11-6 0 3 3 0 616 0z"
+            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
           />
         </svg>
-        <h3 :class="titleClasses">Your Location</h3>
+        <HeadlineElement
+          copy="Your Location"
+          as="h3"
+          size="sm"
+          weight="semibold"
+          theme-color-variant="primary"
+        />
       </div>
 
       <!-- Location Status Badge -->
@@ -277,122 +269,152 @@ const getErrorMessage = (geolocationError: GeolocationError): string => {
     <!-- Loading State -->
     <div v-if="isLoading" :class="loadingContainerClasses">
       <div :class="spinnerClasses"></div>
-      <span>Getting your location...</span>
+      <BodyElement
+        copy="Getting your location..."
+        as="span"
+        size="sm"
+        theme-color-variant="secondary"
+      />
     </div>
 
     <!-- Location Active State -->
     <div v-else-if="hasLocationAccess && location" :class="contentSpacing">
+      <!-- Location Information Card -->
       <div :class="locationInfoClasses">
-        <p :class="locationTextClasses">
-          Location detected for distance sorting
-        </p>
-        <p :class="accuracyTextClasses">
-          Accuracy: ~{{ Math.round(location.accuracy || 0) }}m
-        </p>
-      </div>
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <p :class="locationTextClasses">
+              Location detected for distance sorting
+            </p>
+            <div class="mt-1 flex items-center space-x-2">
+              <p :class="['text-xs', getAccuracyColor(location.accuracy || 0)]">
+                Accuracy: ~{{ Math.round(location.accuracy || 0) }}m ({{
+                  getAccuracyLabel(location.accuracy || 0)
+                }})
+              </p>
+            </div>
+          </div>
 
-      <div :class="buttonGroupClasses">
-        <button :class="secondaryButtonClasses" @click="refresh">
-          <svg
-            class="w-3 h-3 mr-1"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-            />
-          </svg>
-          Refresh
-        </button>
-        <button :class="secondaryButtonClasses" @click="disable">
-          <svg
-            class="w-3 h-3 mr-1"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
-          Disable
-        </button>
+          <!-- Quick Actions -->
+          <div class="flex items-center space-x-2 ml-4">
+            <button
+              v-if="(location.accuracy || 0) > 100"
+              :class="[
+                'text-xs px-2 py-1 rounded text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors',
+              ]"
+              @click="refresh"
+            >
+              Improve
+            </button>
+            <button
+              :class="[
+                'text-xs px-2 py-1 rounded text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-900/20 transition-colors',
+              ]"
+              @click="refresh"
+            >
+              Refresh
+            </button>
+            <button
+              :class="[
+                'text-xs px-2 py-1 rounded text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors',
+              ]"
+              @click="disable"
+            >
+              Disable
+            </button>
+          </div>
+        </div>
+
+        <!-- Poor accuracy tip -->
+        <div
+          v-if="(location.accuracy || 0) > 100"
+          :class="[
+            'mt-3 p-2 rounded-md bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800',
+          ]"
+        >
+          <p :class="['text-xs text-yellow-800 dark:text-yellow-200']">
+            💡 For better accuracy: Enable location services, move to an open
+            area, or wait a few moments for GPS to stabilize.
+          </p>
+        </div>
       </div>
     </div>
 
     <!-- Error State -->
     <div v-else-if="error" :class="contentSpacing">
       <div :class="errorContainerClasses">
-        <p :class="errorMessageClasses">{{ getErrorMessage(error) }}</p>
-        <p v-if="error.type === 'PERMISSION_DENIED'" :class="errorHelpClasses">
-          You can enable location access in your browser settings to use
-          distance sorting.
-        </p>
-      </div>
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <BodyElement
+              :copy="getErrorMessage(error)"
+              as="p"
+              size="sm"
+              weight="medium"
+              color="error"
+            />
+            <BodyElement
+              v-if="error.type === 'PERMISSION_DENIED'"
+              copy="You can enable location access in your browser settings to use distance sorting."
+              as="p"
+              size="sm"
+              color="error"
+              :class="errorHelpClasses"
+            />
+          </div>
 
-      <button :class="retryButtonClasses" @click="retry">
-        <svg
-          class="w-3 h-3 mr-1"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-          />
-        </svg>
-        Try Again
-      </button>
+          <!-- Error Action -->
+          <div class="ml-4">
+            <button
+              :class="[
+                'text-xs px-3 py-1 rounded bg-red-600 text-white hover:bg-red-700 dark:bg-red-700 dark:hover:bg-red-600 transition-colors',
+              ]"
+              @click="retry"
+            >
+              Try Again
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Default State - Enable Location -->
     <div v-else :class="contentSpacing">
-      <p :class="descriptionClasses">
-        Enable location access to sort meetings by distance from your current
-        location.
-      </p>
-      <button
-        :class="primaryButtonClasses"
-        :disabled="!isSupported"
-        @click="enable"
-      >
-        <svg
-          class="w-4 h-4 mr-2"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-          />
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M15 11a3 3 0 11-6 0 3 3 0 616 0z"
-          />
-        </svg>
-        {{ isSupported ? 'Enable Location' : 'Location Not Supported' }}
-      </button>
+      <div :class="locationInfoClasses">
+        <div class="flex items-start justify-between">
+          <div class="flex-1">
+            <BodyElement
+              copy="Enable location access to sort meetings by distance from your current location."
+              as="p"
+              size="sm"
+              theme-color-variant="secondary"
+            />
+          </div>
+
+          <!-- Enable Action -->
+          <div class="ml-4">
+            <button
+              :class="[
+                'px-4 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed',
+              ]"
+              :disabled="!isSupported"
+              @click="enable"
+            >
+              Enable Location
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Distance Sorting Info -->
     <div v-if="hasLocationAccess && showDistanceInfo" :class="footerClasses">
       <div :class="distanceInfoClasses">
-        <p :class="distanceTextClasses">Distance sorting available</p>
+        <BodyElement
+          copy="Distance sorting available"
+          as="p"
+          size="sm"
+          theme-color-variant="muted"
+        />
         <button :class="sortButtonClasses" @click="$emit('sort-by-distance')">
           Sort by distance
         </button>
