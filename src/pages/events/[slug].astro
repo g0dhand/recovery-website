@@ -125,8 +125,8 @@ const getCategoryDisplayName = (category: string): string => {
     client:load
     headline={event.title}
     subheadline={`${formatEventDate(event)} • ${formatEventTime(event)}`}
-    theme="light"
-    variant='compact'
+    theme={{ variant: "full", componentType: "hero" }}
+    
   />
 
   <!-- Main Content -->
@@ -176,8 +176,6 @@ const getCategoryDisplayName = (category: string): string => {
               client:load
               headline="About This Event"
               copy={event.description}
-              headlineSize="2xl"
-              copySize="lg"
             />
           )}
 

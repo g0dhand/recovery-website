@@ -2,10 +2,6 @@
   "hero": {
     "headline": "AA Events & Activities",
     "subheadline": "Connect, Learn, and Grow Together",
-    "variant": "small",
-    "theme": "dark",
-    "headlineThemeVariant": "primary",
-    "subheadlineThemeVariant": "secondary",
     "image": {
       "src": "/images/aa-fellowship-gathering.jpg",
       "alt": "Community fellowship gathering representing AA events, picnics, and social activities where people come together in recovery",
@@ -18,18 +14,21 @@
         "href": "/event-form",
         "variant": "primary",
         "themeVariant": "primary",
-        "theme": "dark",
-        "icon": "calendar"
+        "theme": "dark"
       },
       {
         "copy": "Event Submission Guidelines",
         "href": "/meeting-finder",
         "variant": "secondary",
         "themeVariant": "secondary",
-        "theme": "dark",
-        "icon": "map-pin"
+        "theme": "dark"
       }
-    ]
+    ],
+    "theme": {
+      "componentType": "hero",
+      "mode": "dark",
+      "variant": "small"
+    }
   },
   "contentBlock": {
     "headline": "Find Events",

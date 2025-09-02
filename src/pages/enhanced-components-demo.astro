@@ -19,9 +19,8 @@ const seoData: SEOProps = {
   <HeroResponsive
     headline="Headless Theme Control Demo"
     subheadline="This hero demonstrates explicit theme control. The parent component now decides the theming strategy, not the component itself. Perfect for headless design systems."
-    variant="full"
     backgroundColor="bg-gradient-to-br from-teal-500 to-blue-600"
-    theme="dark"
+    theme={{ mode: "dark", componentType: "hero" }}
     headline-theme-variant="accent"
     subheadline-theme-variant="primary"
     image={{
@@ -49,17 +48,9 @@ const seoData: SEOProps = {
   <HeroResponsive
     headline="Auto Theme Detection"
     subheadline="This hero uses theme='auto' to intelligently choose themes based on context. No background image = light theme automatically."
-    variant="small"
-    theme="auto"
+    theme={{ mode: "auto", componentType: "hero" }}
     headline-theme-variant="primary"
     subheadline-theme-variant="secondary"
-    ctas={[
-      {
-        href: "/enhanced-components-demo",
-        copy: "Smart Theming",
-        variant: "primary"
-      }
-    ]}
     client:load
   />
 
@@ -69,7 +60,7 @@ const seoData: SEOProps = {
     sub-headline="Parent-Controlled Theme Variants"
     copy="This content block explicitly uses light theme with custom color variants. The parent component has full control over how the child text components are themed, making it perfect for design systems."
     layout="image-right"
-    theme="light"
+    theme={{ mode: "light", componentType: "contentBlock" }}
     headline-theme-variant="primary"
     sub-headline-theme-variant="accent"
     copy-theme-variant="secondary"
@@ -95,7 +86,7 @@ const seoData: SEOProps = {
       headline="Dark Theme Content Block"
       copy="This content block uses an explicit dark theme and demonstrates how the parent component controls all theming decisions. The text components receive their theme props and render accordingly."
       layout="image-left"
-      theme="dark"
+      theme={{ mode: "dark", componentType: "contentBlock" }}
       headline-theme-variant="primary"
       copy-theme-variant="secondary"
       image={{
@@ -121,7 +112,7 @@ const seoData: SEOProps = {
     sub-headline="Smart Default Behavior"
     copy="This content block uses theme='auto' which defaults to light theme for content blocks. The component makes intelligent decisions when the parent doesn't specify explicit theming."
     layout="image-right"
-    theme="auto"
+    theme={{ mode: "auto", componentType: "contentBlock" }}
     headline-theme-variant="secondary"
     sub-headline-theme-variant="accent"
     copy-theme-variant="muted"

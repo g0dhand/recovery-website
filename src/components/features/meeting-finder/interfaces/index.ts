@@ -1,8 +1,8 @@
 // Meeting Finder Interfaces - Following Interface Segregation Principle
 
 // Import types from main meeting types
-import type { Meeting, MeetingSearchFilters } from '../../../types/meeting';
-import type { Coordinates } from '../../../utils/DistanceCalculator';
+import type { Meeting, MeetingSearchFilters } from '../../../../types/meeting';
+import type { Coordinates } from '../../../../utils/DistanceCalculator';
 
 export interface IMeetingDataService {
   getAllMeetings(): Promise<Meeting[]>;

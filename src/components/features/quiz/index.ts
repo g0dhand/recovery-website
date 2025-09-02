@@ -6,8 +6,8 @@ export { default as QuizElementResponsive } from './QuizElementResponsive.vue';
 export type {
   QuizAnswer,
   QuizContainerProps,
-} from '../../types/QuizContainerProps';
+} from '../../../types/QuizContainerProps';
 export type {
   QuizQuestion,
   QuizElementProps,
-} from '../../types/QuizElementProps';
+} from '../../../types/QuizElementProps';
