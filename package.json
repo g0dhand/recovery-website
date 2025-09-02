@@ -12,9 +12,12 @@
     "lint:imports": "eslint . --fix --rule 'import/order: error'",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "normalize-line-endings": "prettier --write . --end-of-line lf"
+    "normalize-line-endings": "prettier --write . --end-of-line lf",
+    "type-check": "astro check",
+    "type-check:build": "astro check"
   },
   "dependencies": {
+    "@astrojs/check": "^0.9.4",
     "@astrojs/vue": "^5.1.0",
     "@fullcalendar/core": "^6.1.18",
     "@fullcalendar/daygrid": "^6.1.18",
