@@ -1,6 +1,9 @@
 {
   "headline": "Is A.A. right for you?",
   "subheadline": "Take the self-assessment.",
-  "variant": "small",
-  "backgroundColor": "bg-stone-300"
+  "backgroundColor": "bg-stone-300",
+  "theme": {
+    "componentType": "hero",
+    "variant": "small"
+  }
 }

@@ -1,8 +1,11 @@
 {
   "headline": "Find a Meeting",
   "subheadline": "You are not alone.\nConnect with local A.A. members.\n Find support in your recovery journey.",
-  "variant": "small",
   "backgroundColor": "bg-stone-300",
+  "theme": {
+    "componentType": "hero",
+    "variant": "small"
+  },
   "image": {
     "src": "/images/group-therapy-session.jpg",
     "alt": "A diverse group of people participating in a supportive group therapy session, sitting in a circle and sharing their experiences in recovery",

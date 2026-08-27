@@ -10,7 +10,7 @@
     "in-person meetings",
     "recovery meetings"
   ],
-  "jsonLd": [
+  "structuredData": [
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",

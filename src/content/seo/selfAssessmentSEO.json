@@ -10,7 +10,7 @@
     "Connecticut recovery",
     "addiction screening"
   ],
-  "jsonLd": {
+  "structuredData": {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Recovery Self-Assessment",

@@ -11,7 +11,7 @@
     "addiction support",
     "twelve steps"
   ],
-  "jsonLd": {
+  "structuredData": {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "CT Area 11 Recovery",
